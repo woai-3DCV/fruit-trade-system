@@ -88,22 +88,24 @@
 
       {% for addr in addresses %}
       <div class="addr-card {{ 'default' if addr.is_default }}">
-        <div class="addr-info">
-          <div class="addr-receiver">
-            {{ addr.receiver }} <span class="addr-phone">{{ addr.phone }}</span>
-            {% if addr.is_default %}<span class="addr-tag">默认</span>{% endif %}
+        <div class="addr-main">
+          <div class="addr-info">
+            <div class="addr-receiver">
+              {{ addr.receiver }} <span class="addr-phone">{{ addr.phone }}</span>
+              {% if addr.is_default %}<span class="addr-tag">默认</span>{% endif %}
+            </div>
+            <div class="addr-detail">{{ addr.detail }}</div>
           </div>
-          <div class="addr-detail">{{ addr.detail }}</div>
-        </div>
-        <div class="addr-actions">
-          {% if not addr.is_default %}
-          <form method="post" action="/user/address/{{ addr.id }}/default" style="margin:0;">
-            <button type="submit" class="btn btn-outline" style="padding:5px 12px;font-size:12px;">设为默认</button>
-          </form>
-          {% endif %}
-          <form method="post" action="/user/address/{{ addr.id }}/delete" style="margin:0;" onsubmit="return confirm('确定删除该地址吗？');">
-            <button type="submit" class="btn btn-danger" style="padding:5px 12px;font-size:12px;">删除</button>
-          </form>
+          <div class="addr-actions">
+            {% if not addr.is_default %}
+            <form method="post" action="/user/address/{{ addr.id }}/default" style="margin:0;">
+              <button type="submit" class="btn btn-outline btn-sm">设为默认</button>
+            </form>
+            {% endif %}
+            <form method="post" action="/user/address/{{ addr.id }}/delete" class="addr-del-form" style="margin:0;">
+              <button type="submit" class="btn btn-danger btn-sm btn-del">删除</button>
+            </form>
+          </div>
         </div>
       </div>
       {% else %}
@@ -237,6 +239,26 @@
   // 点遮罩关闭
   [avatarModal, addrModal].forEach(function(m){
     m.addEventListener('click', function(e){ if (e.target === m) m.style.display = 'none'; });
+  });
+
+  // 删除地址：二次确认（不依赖原生 confirm 弹窗）
+  document.querySelectorAll('.addr-del-form').forEach(function(form){
+    var btn = form.querySelector('button');
+    var timer = null;
+    form.addEventListener('submit', function(e){
+      if (!form.dataset.confirmed) {
+        e.preventDefault();
+        form.dataset.confirmed = '1';
+        btn.textContent = '确认删除？';
+        btn.classList.add('btn-confirm');
+        if (timer) clearTimeout(timer);
+        timer = setTimeout(function(){
+          delete form.dataset.confirmed;
+          btn.textContent = '删除';
+          btn.classList.remove('btn-confirm');
+        }, 3000);
+      }
+    });
   });
 </script>
 {% endblock %}
