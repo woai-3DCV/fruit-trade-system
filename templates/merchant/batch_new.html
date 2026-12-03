@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}录入批次 - 商家端{% endblock %}
+
+{% block content_extra %}{% include "merchant/_merchant_style.html" %}{% endblock %}
+{% block nav %}
+<a href="/merchant/">工作台</a>
+  <a href="/merchant/fruits" class="active">商品</a>
+  <a href="/merchant/stock">库存</a>
+  <a href="/merchant/orders">订单</a>
+  <a href="/merchant/aftersale">售后</a>
+  <a href="/merchant/report">报表</a>
+  <a href="/merchant/profile">个人中心</a>
+{% endblock %}
+
+
+{% block content %}
+<div class="card">
+  <div class="card-title">录入新批次</div>
+  {% if my_fruits %}
+  <form method="post" style="max-width:560px;">
+    <div class="form-group">
+      <label>关联商品 *</label>
+      <select name="fruit_id" required>
+        {% for f in my_fruits %}<option value="{{ f.id }}">{{ f.emoji }} {{ f.name }}（当前库存 {{ f.stock or 0 }}）</option>{% endfor %}
+      </select>
+    </div>
+    <div class="form-group">
+      <label>批次号 *</label>
+      <input type="text" name="batch_no" placeholder="如 B20261201" required>
+    </div>
+    <div class="form-group">
+      <label>产地</label>
+      <input type="text" name="origin" placeholder="如 山东烟台">
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <div class="form-group">
+        <label>采摘日期</label>
+        <input type="date" name="pick_date">
+      </div>
+      <div class="form-group">
+        <label>到期日期 *</label>
+        <input type="date" name="expire_date" required>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>入库数量 *</label>
+      <input type="number" min="1" name="quantity" required>
+      <div style="font-size:12px;color:var(--text-light);margin-top:4px;">入库成功后，商品总库存将 +{{ "quantity" }}。</div>
+    </div>
+    <div style="display:flex;gap:10px;">
+      <button type="submit" class="btn btn-primary">录入</button>
+      <a href="/merchant/batches" class="btn btn-outline">取消</a>
+    </div>
+  </form>
+  {% else %}
+  <p style="color:var(--text-light);">请先在商品管理中创建至少一个商品后再录入批次。</p>
+  <a href="/merchant/fruits/new" class="btn btn-primary">去上架商品</a>
+  {% endif %}
+</div>
+{% endblock %}

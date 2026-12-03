@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}批次入库 - 商家端{% endblock %}
+
+{% block content_extra %}{% include "merchant/_merchant_style.html" %}{% endblock %}
+{% block nav %}
+<a href="/merchant/">工作台</a>
+  <a href="/merchant/fruits" class="active">商品</a>
+  <a href="/merchant/stock">库存</a>
+  <a href="/merchant/orders">订单</a>
+  <a href="/merchant/aftersale">售后</a>
+  <a href="/merchant/report">报表</a>
+  <a href="/merchant/profile">个人中心</a>
+{% endblock %}
+
+
+{% block content %}
+<div class="card">
+  <div class="card-title">批次库存列表</div>
+  <div style="margin-bottom:14px;">
+    <a href="/merchant/batches/new" class="btn btn-primary">+ 录入新批次</a>
+  </div>
+  <table class="table">
+    <thead>
+      <tr><th>批次号</th><th>商品</th><th>产地</th><th>采摘日期</th><th>到期日期</th><th>库存</th><th>距到期</th></tr>
+    </thead>
+    <tbody>
+      {% for b in batches %}
+      <tr>
+        <td><strong>{{ b.batch_no }}</strong></td>
+        <td>{{ b.fruit.emoji }} {{ b.fruit.name }}</td>
+        <td>{{ b.origin or '-' }}</td>
+        <td>{{ b.pick_date.strftime('%Y-%m-%d') if b.pick_date else '-' }}</td>
+        <td>{{ b.expire_date.strftime('%Y-%m-%d') if b.expire_date else '-' }}</td>
+        <td>{{ b.stock }}</td>
+        <td>
+          {% if b.expire_date %}
+            {% set days = (b.expire_date - now).days %}
+            {% if days < 0 %}
+              <span class="badge badge-red">已过期 {{ -days }} 天</span>
+            {% elif days <= 7 %}
+              <span class="badge badge-red">剩 {{ days }} 天</span>
+            {% else %}
+              <span class="badge badge-green">剩 {{ days }} 天</span>
+            {% endif %}
+          {% else %}-{% endif %}
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="7" style="text-align:center;color:var(--text-light);padding:40px;">暂无批次，点击上方录入</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

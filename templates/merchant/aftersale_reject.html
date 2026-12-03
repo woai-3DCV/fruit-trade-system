@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}拒绝售后 #{{ record.id }} - 商家端{% endblock %}
+
+{% block content_extra %}{% include "merchant/_merchant_style.html" %}{% endblock %}
+{% block nav %}
+<a href="/merchant/">工作台</a>
+  <a href="/merchant/fruits">商品</a>
+  <a href="/merchant/stock">库存</a>
+  <a href="/merchant/orders">订单</a>
+  <a href="/merchant/aftersale" class="active">售后</a>
+  <a href="/merchant/report">报表</a>
+  <a href="/merchant/profile">个人中心</a>
+{% endblock %}
+
+
+{% block content %}
+<div class="card" style="border-color:var(--danger);border-width:1px;">
+  <div class="card-title" style="color:var(--danger);">拒绝售后申请 #{{ record.id }}</div>
+  <p><strong>订单：</strong>#{{ record.order_id }}
+  <strong>商品：</strong>{{ record.order.fruit.emoji if record.order and record.order.fruit else '🍎' }} {{ record.order.fruit.name if record.order and record.order.fruit else '-' }}
+  <strong>用户申请原因：</strong>{{ record.reason or '用户未填写' }}</p>
+</div>
+
+<div class="card">
+  <div class="card-title">填写拒绝理由</div>
+  <form method="post" style="max-width:560px;">
+    <div class="form-group">
+      <label>拒绝理由 *（必填，将通过私信通知用户）</label>
+      <textarea name="reason" rows="4" required placeholder="如：商品签收已超过 7 天保质期，且非商品质量问题；或实物与订单不符需提交照片证据等。"></textarea>
+    </div>
+    <button type="submit" class="btn btn-danger">确认拒绝</button>
+    <a href="/merchant/aftersale" class="btn btn-outline">返回</a>
+  </form>
+  <p style="color:var(--text-light);font-size:12px;margin-top:12px;">
+    说明：AfterSale 表无商家回复字段，拒绝理由会通过 Message 表以商家私信形式发送给申请用户。
+  </p>
+</div>
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}{{ '编辑商品' if fruit else '上架新商品' }} - 商家端{% endblock %}
+
+{% block content_extra %}{% include "merchant/_merchant_style.html" %}{% endblock %}
+{% block nav %}
+<a href="/merchant/">工作台</a>
+  <a href="/merchant/fruits" class="active">商品</a>
+  <a href="/merchant/stock">库存</a>
+  <a href="/merchant/orders">订单</a>
+  <a href="/merchant/aftersale">售后</a>
+  <a href="/merchant/report">报表</a>
+  <a href="/merchant/profile">个人中心</a>
+{% endblock %}
+
+
+{% block content %}
+<div class="card">
+  <div class="card-title">{{ '编辑商品' if fruit else '上架新商品' }}</div>
+  <form method="post" style="max-width:600px;">
+    <div class="form-group">
+      <label>商品名称 *</label>
+      <input type="text" name="name" value="{{ fruit.name if fruit else '' }}" required>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <div class="form-group">
+        <label>大分类</label>
+        <input type="text" name="category" value="{{ fruit.category if fruit else '水果' }}" placeholder="水果/蔬菜/肉禽">
+      </div>
+      <div class="form-group">
+        <label>细分类</label>
+        <input type="text" name="sub_category" value="{{ fruit.sub_category if fruit else '' }}" placeholder="苹果/莓果">
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <div class="form-group">
+        <label>展示图标（emoji）</label>
+        <input type="text" name="emoji" value="{{ fruit.emoji if fruit else '🍎' }}" placeholder="🍎🍓🍌">
+      </div>
+      <div class="form-group">
+        <label>产地</label>
+        <input type="text" name="origin" value="{{ fruit.origin if fruit else '' }}" placeholder="山东烟台">
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <div class="form-group">
+        <label>单价（元）*</label>
+        <input type="number" step="0.01" min="0" name="price" value="{{ fruit.price if fruit else '' }}" required>
+      </div>
+      <div class="form-group">
+        <label>初始库存</label>
+        <input type="number" min="0" name="stock" value="{{ fruit.stock if fruit else 0 }}" required>
+      </div>
+    </div>
+    <div class="form-group">
+      <label><input type="checkbox" name="is_on_sale" {% if not fruit or fruit.is_on_sale %}checked{% endif %}> 立即上架</label>
+    </div>
+    <div style="display:flex;gap:10px;">
+      <button type="submit" class="btn btn-primary">保存</button>
+      <a href="/merchant/fruits" class="btn btn-outline">取消</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

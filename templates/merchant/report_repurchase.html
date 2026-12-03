@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}复购分析 - 商家端{% endblock %}
+
+{% block content_extra %}{% include "merchant/_merchant_style.html" %}{% endblock %}
+{% block nav %}
+<a href="/merchant/">工作台</a>
+  <a href="/merchant/fruits">商品</a>
+  <a href="/merchant/stock">库存</a>
+  <a href="/merchant/orders">订单</a>
+  <a href="/merchant/aftersale">售后</a>
+  <a href="/merchant/report" class="active">报表</a>
+  <a href="/merchant/profile">个人中心</a>
+{% endblock %}
+
+{% block content %}
+<div class="m-tabs">
+  <a href="/merchant/report" class="m-tab">销售统计</a>
+  <a href="/merchant/report/aftersale" class="m-tab">售后统计</a>
+  <a href="/merchant/report/stagnant" class="m-tab">滞销分析</a>
+  <a href="/merchant/report/repurchase" class="m-tab active">复购分析</a>
+</div>
+
+<div class="card" style="background:var(--primary-light);border-color:var(--primary);">
+  <div style="font-size:14px;color:var(--primary-dark);">近 {{ window_days }} 天客户复购分析（复购阈值 ≥ {{ repurchase_min }} 次）</div>
+</div>
+
+<div class="m-grid-2">
+  <div class="card">
+    <div class="card-title">复购用户排行</div>
+    {% if repurchase_users %}
+    <table class="table">
+      <thead><tr><th style="width:40px;">#</th><th>用户</th><th style="text-align:right;">购买次数</th></tr></thead>
+      <tbody>
+        {% for uid, cnt in repurchase_users[:20] %}
+        <tr><td>{{ loop.index }}</td><td>用户 #{{ uid }}</td><td style="text-align:right;"><strong>{{ cnt }}</strong></td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}<div class="m-empty">暂无复购用户</div>{% endif %}
+  </div>
+
+  <div class="card">
+    <div class="card-title">商品复购率 Top</div>
+    {% if fruit_repurchase %}
+    <table class="table">
+      <thead><tr><th style="width:40px;">#</th><th>商品</th><th style="text-align:right;">总购买用户</th><th style="text-align:right;">复购用户</th><th style="text-align:right;">复购率</th></tr></thead>
+      <tbody>
+        {% for item in fruit_repurchase[:10] %}
+        <tr>
+          <td>{{ loop.index }}</td>
+          <td><strong>{{ item.fruit.name if item.fruit else '-' }}</strong></td>
+          <td style="text-align:right;">{{ item.total_buyers }}</td>
+          <td style="text-align:right;">{{ item.repeat_buyers }}</td>
+          <td style="text-align:right;"><strong>{{ item.rate }}%</strong></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}<div class="m-empty">暂无数据</div>{% endif %}
+  </div>
+</div>
+{% endblock %}

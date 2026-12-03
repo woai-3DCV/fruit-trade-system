@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}用户评价 - 商家端{% endblock %}
+{% block content_extra %}{% include "merchant/_merchant_style.html" %}{% endblock %}
+{% block nav %}
+<a href="/merchant/">工作台</a>
+  <a href="/merchant/fruits">商品</a>
+  <a href="/merchant/stock">库存</a>
+  <a href="/merchant/orders">订单</a>
+  <a href="/merchant/aftersale">售后</a>
+  <a href="/merchant/report">报表</a>
+  <a href="/merchant/profile">个人中心</a>
+{% endblock %}
+
+{% block content %}
+<div class="card">
+  <div class="card-title">用户评价 <span class="m-toolbar-sub">按 Fruit.merchant_id 隔离</span></div>
+
+  <!-- 汇总统计 -->
+  <div class="m-grid-4" style="margin-bottom:18px;">
+    <div class="m-stat"><div class="m-stat-label">全部评价</div><div class="m-stat-num">{{ total }}</div></div>
+    <div class="m-stat">
+      <div class="m-stat-label">平均评分</div>
+      <div class="m-stat-num warn">{{ avg_rating }}<span style="font-size:14px;"> / 5</span></div>
+    </div>
+    <div class="m-stat"><div class="m-stat-label">好评率（≥4星）</div>
+      <div class="m-stat-num success">{% if total %}{{ ((rating_dist[5] + rating_dist[4]) / total * 100)|round(0)|int }}%{% else %}—{% endif %}</div></div>
+    <div class="m-stat"><div class="m-stat-label">差评数（1-2星）</div><div class="m-stat-num danger">{{ rating_dist[1] + rating_dist[2] }}</div></div>
+  </div>
+
+  <!-- 筛选器 -->
+  <div class="m-btn-group" style="margin-bottom:16px;align-items:center;">
+    <span style="font-size:13px;color:var(--text-light);">按水果筛选：</span>
+    <a href="/merchant/reviews" class="btn btn-outline" style="{% if not current_fruit_id %}border-color:var(--primary);color:var(--primary);background:#f0f9ff;{% endif %}text-decoration:none;">全部</a>
+    {% for f in my_fruits %}
+      <a href="/merchant/reviews?fruit_id={{ f.id }}" class="btn btn-outline" style="{% if current_fruit_id == f.id|string %}border-color:var(--primary);color:var(--primary);background:#f0f9ff;{% endif %}text-decoration:none;">{{ f.name }}</a>
+    {% endfor %}
+  </div>
+
+  <!-- 评价列表 -->
+  {% if reviews %}
+    {% for r in reviews %}
+    <div style="padding:14px 16px;border:1px solid var(--border);border-radius:8px;margin-bottom:12px;background:#fff;">
+      <div style="display:flex;gap:12px;align-items:center;margin-bottom:8px;">
+        <div style="width:36px;height:36px;border-radius:50%;background:#e6f7ff;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;color:var(--primary);">
+          {{ (r._u.nickname or r._u.username or '?')[0] if r._u else '?' }}
+        </div>
+        <div style="flex:1;min-width:0;">
+          <div style="font-weight:bold;">{{ r._u.nickname or r._u.username if r._u else '未知用户' }}</div>
+          <div style="font-size:11px;color:var(--text-light);">@{{ r._u.username if r._u else '-' }} · {{ r.created_at.strftime('%Y-%m-%d %H:%M') if r.created_at else '' }}</div>
+        </div>
+        <div style="font-size:16px;color:#faad14;white-space:nowrap;">
+          {% for _ in range(r.rating or 0) %}★{% endfor %}{% for _ in range(5 - (r.rating or 0)) %}☆{% endfor %}
+          <span style="font-size:12px;color:var(--text-light);">({{ r.rating or 0 }}/5)</span>
+        </div>
+      </div>
+      <div style="font-size:14px;line-height:1.6;color:#333;margin:6px 0 10px;">{{ r.content or '（无内容）' }}</div>
+      <div class="m-btn-group" style="font-size:12px;color:var(--text-light);">
+        {% if r._f %}<span class="m-badge orange">{{ r._f.name }}</span>{% endif %}
+        <span>订单 #{{ r.order_id }}</span>
+      </div>
+    </div>
+    {% endfor %}
+  {% else %}
+    <div class="m-empty">还没有任何评价——鼓励用户下单后评价吧！</div>
+  {% endif %}
+</div>
+{% endblock %}

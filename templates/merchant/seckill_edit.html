@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block title %}{{ '创建' if not activity else '编辑' }}秒杀活动 - 商家端{% endblock %}
+{% block content_extra %}{% include "merchant/_merchant_style.html" %}{% endblock %}
+{% block nav %}
+<a href="/merchant/">工作台</a>
+  <a href="/merchant/fruits">商品</a>
+  <a href="/merchant/stock">库存</a>
+  <a href="/merchant/orders">订单</a>
+  <a href="/merchant/aftersale">售后</a>
+  <a href="/merchant/report">报表</a>
+  <a href="/merchant/profile">个人中心</a>
+{% endblock %}
+
+{% block content %}
+
+<div class="card">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+    <div class="card-title" style="margin:0;">{{ '创建' if not activity else '编辑' }}秒杀活动</div>
+    <a href="/merchant/seckill" class="btn btn-outline" style="text-decoration:none;padding:4px 12px;font-size:13px;">返回列表</a>
+  </div>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="flash-msg" style="background:{{ '#fff1f0' if category=='error' else '#f6ffed' }};border:1px solid {{ '#ffa39e' if category=='error' else '#b7eb8f' }};color:{{ '#cf1322' if category=='error' else '#389e0d' }};padding:10px 14px;border-radius:6px;margin-bottom:14px;font-size:14px;">
+          {{ message }}
+        </div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  {% if my_fruits or activity %}
+  <form method="post">
+    <!-- 选择水果（编辑时只读展示） -->
+    <div class="form-row">
+      <label class="form-label">秒杀水果 *</label>
+      {% if not activity %}
+        <select name="fruit_id" required style="flex:1;">
+          <option value="">-- 请选择要参与秒杀的水果 --</option>
+          {% for f in my_fruits %}
+            <option value="{{ f.id }}">{{ f.emoji or '🍎' }} {{ f.name }} · 原价 ¥{{ f.price }} · 库存 {{ f.stock }}</option>
+          {% endfor %}
+        </select>
+      {% else %}
+        <input type="text" value="{{ activity.fruit.emoji if activity.fruit else '🍎' }} {{ activity.fruit.name if activity.fruit else '（已删除）' }} · 原价 ¥{{ activity.fruit.price if activity.fruit else '-' }}" disabled style="background:#f5f5f5;flex:1;">
+      {% endif %}
+    </div>
+
+    <div class="form-row">
+      <label class="form-label">秒杀价 ¥ *</label>
+      <input type="number" name="seckill_price" min="0.01" step="0.01" value="{{ activity.seckill_price if activity else '' }}" required
+             placeholder="必须小于水果原价" style="flex:1;">
+    </div>
+
+    {% if not activity %}
+    <div class="form-row">
+      <label class="form-label">秒杀库存 *</label>
+      <input type="number" name="total_stock" min="1" step="1" value="" required
+             placeholder="不能超过水果当前总库存" style="flex:1;">
+    </div>
+    {% endif %}
+
+    <div class="form-row">
+      <label class="form-label">每人限购（件）</label>
+      <input type="number" name="limit_per_user" min="1" value="{{ activity.limit_per_user if activity else 1 }}" required style="flex:1;">
+    </div>
+
+    <div class="form-row">
+      <label class="form-label">开始时间 *</label>
+      <input type="datetime-local" name="start_time" value="{{ activity.start_time.strftime('%Y-%m-%dT%H:%M') if activity else '' }}" required
+             style="flex:1;">
+    </div>
+
+    <div class="form-row">
+      <label class="form-label">结束时间 *</label>
+      <input type="datetime-local" name="end_time" value="{{ activity.end_time.strftime('%Y-%m-%dT%H:%M') if activity else '' }}" required
+             style="flex:1;">
+    </div>
+
+    {% if activity %}
+    <div style="background:#fff7e6;border:1px solid #ffd591;border-radius:6px;padding:10px 14px;font-size:13px;color:#d46b08;margin-bottom:14px;">
+      💡 秒杀库存 / 水果 / 时间范围在创建后不可修改，只能修改秒杀价、限购、时间窗口
+    </div>
+    {% endif %}
+
+    <div style="display:flex;gap:10px;margin-top:10px;">
+      <button type="submit" class="btn btn-primary" style="flex:1;">🚀 {{ '创建' if not activity else '保存修改' }}</button>
+      <a href="/merchant/seckill" class="btn btn-outline" style="text-decoration:none;padding:0 20px;">取消</a>
+    </div>
+  </form>
+  {% else %}
+  <div style="text-align:center;padding:30px;color:var(--text-light);">
+    <p>⚠️ 当前没有已上架的水果可供创建秒杀</p>
+    <a href="/merchant/fruits/new" class="btn btn-primary" style="text-decoration:none;display:inline-block;margin-top:10px;">先上架水果 →</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  setTimeout(function(){
+    document.querySelectorAll('.flash-msg').forEach(function(el){
+      el.style.transition = 'opacity .4s';
+      el.style.opacity = '0';
+      setTimeout(function(){ el.remove(); }, 420);
+    });
+  }, 2500);
+</script>
+{% endblock %}

@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}销售报表 - 商家端{% endblock %}
+
+{% block content_extra %}{% include "merchant/_merchant_style.html" %}{% endblock %}
+{% block nav %}
+<a href="/merchant/">工作台</a>
+  <a href="/merchant/fruits">商品</a>
+  <a href="/merchant/stock">库存</a>
+  <a href="/merchant/orders">订单</a>
+  <a href="/merchant/aftersale">售后</a>
+  <a href="/merchant/report" class="active">报表</a>
+  <a href="/merchant/profile">个人中心</a>
+{% endblock %}
+
+{% block content %}
+<div class="m-tabs">
+  <a href="/merchant/report" class="m-tab active">销售统计</a>
+  <a href="/merchant/report/aftersale" class="m-tab">售后统计</a>
+  <a href="/merchant/report/stagnant" class="m-tab">滞销分析</a>
+  <a href="/merchant/report/repurchase" class="m-tab">复购分析</a>
+</div>
+
+<div class="card">
+  <div class="card-title">时间筛选</div>
+  <form method="get" class="m-btn-group" style="align-items:flex-end;">
+    <label style="font-size:13px;color:var(--text-light);display:flex;flex-direction:column;gap:4px;">起始日期
+      <input type="date" name="start" value="{{ start_str }}" style="padding:8px;border:1px solid var(--border);border-radius:4px;">
+    </label>
+    <label style="font-size:13px;color:var(--text-light);display:flex;flex-direction:column;gap:4px;">结束日期
+      <input type="date" name="end" value="{{ end_str }}" style="padding:8px;border:1px solid var(--border);border-radius:4px;">
+    </label>
+    <button type="submit" class="btn btn-primary">查询</button>
+    <a href="/merchant/report" class="btn btn-outline" style="text-decoration:none;">重置</a>
+  </form>
+</div>
+
+<div class="m-grid-4" style="margin-bottom:16px;">
+  <div class="m-stat"><div class="m-stat-label">销售额</div><div class="m-stat-num danger">¥{{ "%.2f"|format(total_sales) }}</div></div>
+  <div class="m-stat"><div class="m-stat-label">订单数</div><div class="m-stat-num">{{ order_count }}</div></div>
+  <div class="m-stat"><div class="m-stat-label">总销量</div><div class="m-stat-num">{{ total_qty }}</div></div>
+  <div class="m-stat"><div class="m-stat-label">优惠让利</div><div class="m-stat-num warn">¥{{ "%.2f"|format(total_discount) }}</div></div>
+</div>
+
+<div class="m-grid-2">
+  <div class="card">
+    <div class="card-title">订单细分</div>
+    <table class="table">
+      <tr><td>秒杀订单</td><td style="text-align:right;">{{ seckill_count }} / {{ order_count }}（{{ "%.1f"|format(seckill_pct) }}%）</td></tr>
+      <tr><td>客单价</td><td style="text-align:right;"><strong>¥{{ "%.2f"|format(avg_price) }}</strong></td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <div class="card-title">热销商品 Top5</div>
+    <table class="table">
+      <thead><tr><th style="width:40px;">#</th><th>商品</th><th style="text-align:right;">销量</th></tr></thead>
+      <tbody>
+        {% for item in top5 %}
+        <tr><td>{{ loop.index }}</td><td><strong>{{ item.fruit.name }}</strong></td><td style="text-align:right;"><strong>{{ item.qty }}</strong></td></tr>
+        {% else %}<tr><td colspan="3" class="m-empty" style="padding:24px;">暂无数据</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">品类占比（按销售额）</div>
+  <table class="table">
+    <thead><tr><th>品类</th><th style="text-align:right;">销售额</th><th style="width:40%;">占比</th></tr></thead>
+    <tbody>
+      {% for cat, val in cat_list %}
+      <tr>
+        <td>{{ cat }}</td>
+        <td style="text-align:right;">¥{{ "%.2f"|format(val) }}</td>
+        <td>
+          {% if total_sales > 0 %}
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div style="flex:1;background:#f0f0f0;border-radius:4px;height:8px;"><div style="background:var(--primary);height:100%;border-radius:4px;width:{{ (val/total_sales*100)|round(0) }}%;"></div></div>
+            <span style="font-size:12px;white-space:nowrap;">{{ "%.1f"|format(val/total_sales*100) }}%</span>
+          </div>
+          {% else %}-{% endif %}
+        </td>
+      </tr>
+      {% else %}<tr><td colspan="3" class="m-empty" style="padding:24px;">暂无数据</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
