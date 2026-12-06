@@ -3,15 +3,21 @@
 {% block content_extra %}{% include "merchant/_merchant_style.html" %}{% endblock %}
 {% block nav %}
   <a href="/merchant/">工作台</a>
-  <a href="/merchant/fruits">商品</a>
+  <a href="/merchant/fruits" class="active">商品</a>
   <a href="/merchant/stock">库存</a>
   <a href="/merchant/orders">订单</a>
-  <a href="/merchant/aftersale">售后</a>
+  <a href="/merchant/chat">私信</a>
   <a href="/merchant/report">报表</a>
   <a href="/merchant/profile">个人中心</a>
 {% endblock %}
 
 {% block content %}
+
+<!-- 二级 tab：商品列表 / 秒杀活动 -->
+<div class="tab-bar" style="margin-bottom:16px;">
+  <button type="button" class="tab-item" onclick="location.href='/merchant/fruits'">商品列表</button>
+  <button type="button" class="tab-item active" onclick="location.href='/merchant/seckill'">秒杀活动</button>
+</div>
 
 {% with messages = get_flashed_messages(with_categories=true) %}
   {% if messages %}

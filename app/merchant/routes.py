@@ -33,6 +33,7 @@ SAFETY_DAYS = 2                     # FR-09 安全天数
 SALES_WINDOW_DAYS = 30              # 销量统计窗口
 REPURCHASE_WINDOW_DAYS = 30         # FR-14 复购统计窗口
 REPURCHASE_MIN = 2                  # FR-14 复购判定次数
+REVIEW_REPLY_MARKER = "【商家回复】"  # 评价内商家回复的标记（Review 无回复字段，追加进 content）
 
 
 merchant_bp = Blueprint("merchant", __name__, url_prefix="/merchant")
@@ -322,6 +323,79 @@ def fruit_toggle(fruit_id):
     return redirect(url_for("merchant.fruits_list"))
 
 
+def _split_review_content(r):
+    """把评价正文拆成「用户原文 + 商家回复列表」（回复以标记追加在 content 里）。"""
+    parts = (r.content or "").split(REVIEW_REPLY_MARKER)
+    r._main_content = parts[0].strip()
+    r._replies = [p.strip() for p in parts[1:] if p.strip()]
+
+
+@merchant_bp.route("/fruits/<int:fruit_id>/detail")
+def fruit_detail(fruit_id):
+    """商家视角的商品详情 + 评价（结构与用户端商品详情页一致，增加回复评价）。"""
+    mid = _require_merchant()
+    if mid is None:
+        return redirect(url_for("auth.login"))
+
+    fruit = Fruit.query.filter_by(id=fruit_id, merchant_id=mid).first()
+    if not fruit:
+        flash("商品不存在或不属于本店", "error")
+        return redirect(url_for("merchant.fruits_list"))
+
+    reviews = (Review.query.filter_by(fruit_id=fruit.id)
+               .order_by(Review.created_at.desc()).all())
+    total = len(reviews)
+    avg_rating = round(sum(r.rating or 0 for r in reviews) / total, 1) if total else 0
+    rating_dist = {n: sum(1 for r in reviews if (r.rating or 0) == n) for n in [5, 4, 3, 2, 1]}
+
+    user_ids = {r.user_id for r in reviews}
+    u_map = {u.id: u for u in User.query.filter(User.id.in_(user_ids)).all()} if user_ids else {}
+    for r in reviews:
+        r._u = u_map.get(r.user_id)
+        _split_review_content(r)
+
+    return render_template(
+        "merchant/fruit_detail.html",
+        fruit=fruit, reviews=reviews,
+        total=total, avg_rating=avg_rating, rating_dist=rating_dist,
+    )
+
+
+@merchant_bp.route("/reviews/<int:review_id>/reply", methods=["POST"])
+def review_reply(review_id):
+    """回复用户评价：Review 表无回复字段，通过 Message 私信发送给评价用户。"""
+    mid = _require_merchant()
+    if mid is None:
+        return redirect(url_for("auth.login"))
+
+    review = (Review.query.join(Fruit)
+              .filter(Review.id == review_id, Fruit.merchant_id == mid).first())
+    if not review:
+        flash("评价不存在或不属于本店", "error")
+        return redirect(url_for("merchant.reviews"))
+
+    content = (request.form.get("content") or "").strip()
+    if not content:
+        flash("回复内容不能为空", "error")
+        return redirect(url_for("merchant.fruit_detail", fruit_id=review.fruit_id))
+
+    msg = Message(
+        user_id=review.user_id,
+        merchant_id=mid,
+        fruit_id=review.fruit_id,
+        sender_role="merchant",
+        content=f"【回复你的评价】{content}",
+    )
+    db.session.add(msg)
+
+    # 同时追加进评价正文（带标记），让用户端商品详情页等公开展示处也能看到商家回复
+    review.content = (review.content or "").rstrip() + "\n" + REVIEW_REPLY_MARKER + content
+
+    db.session.commit()
+    flash("回复已发送：私信已通知用户，评价下也已公开展示", "success")
+    return redirect(url_for("merchant.fruit_detail", fruit_id=review.fruit_id))
+
+
 # ============================================================
 # UC3 录入水果批次
 # ============================================================
@@ -476,32 +550,69 @@ def stock_view():
 # ============================================================
 
 @merchant_bp.route("/orders")
-def orders_pending():
+def orders_list():
+    """商家端订单中心：按状态 tab 切换，支持全部/待发货/运输中/已完成/已取消/超时预警。"""
     mid = _require_merchant()
     if mid is None:
         return redirect(url_for("auth.login"))
 
-    tab = request.args.get("tab", "pending")  # pending = 全部待发货, timeout = 只看超时
+    tab = request.args.get("tab", "all")
     now = _now()
 
-    orders = (Order.query.join(Fruit).filter(
-        Fruit.merchant_id == mid, Order.status == "待发货"
-    ).order_by(Order.created_at.desc()).all())
+    base_q = Order.query.join(Fruit).filter(Fruit.merchant_id == mid)
 
-    # 给每单计算等待时长与超时等级
+    # tab 过滤
+    if tab == "pending":
+        q = base_q.filter(Order.status == "待发货")
+    elif tab == "shipping":
+        q = base_q.filter(Order.status == "运输中")
+    elif tab == "completed":
+        q = base_q.filter(Order.status == "已完成")
+    elif tab == "cancelled":
+        q = base_q.filter(Order.status == "已取消")
+    elif tab == "unpaid":
+        q = base_q.filter(Order.status == "待支付")
+    elif tab == "timeout":
+        # 超时预警 = 待发货 + 等待时长 ≥ 48h
+        pending_all = base_q.filter(Order.status == "待发货").order_by(Order.created_at.desc()).all()
+        enriched_all = []
+        for o in pending_all:
+            wait_hours = (now - (o.paid_at or o.created_at)).total_seconds() / 3600
+            if wait_hours >= SHIP_TIMEOUT_GENERAL_HOURS:
+                level = "严重超时" if wait_hours >= SHIP_TIMEOUT_SEVERE_HOURS else "一般超时"
+                enriched_all.append({"order": o, "wait_hours": round(wait_hours, 1), "level": level,
+                                     "timeout_flag": True})
+        # 聚合 aftersale
+        _attach_aftersale(enriched_all, mid)
+        return render_template(
+            "merchant/orders.html",
+            orders=enriched_all, tab=tab,
+            timeout_general_hours=SHIP_TIMEOUT_GENERAL_HOURS,
+            timeout_severe_hours=SHIP_TIMEOUT_SEVERE_HOURS,
+            batch_ship_max=BATCH_SHIP_MAX,
+            status_counts=_count_statuses(mid, now),
+        )
+    else:
+        q = base_q
+
+    orders = q.order_by(Order.created_at.desc()).all()
+
+    # 给每个订单统一挂 enrich 字段
     enriched = []
     for o in orders:
-        wait_hours = (now - (o.paid_at or o.created_at)).total_seconds() / 3600
-        level = "正常"
-        if wait_hours >= SHIP_TIMEOUT_SEVERE_HOURS:
-            level = "严重超时"
-        elif wait_hours >= SHIP_TIMEOUT_GENERAL_HOURS:
-            level = "一般超时"
-        enriched.append({"order": o, "wait_hours": round(wait_hours, 1), "level": level})
+        e = {"order": o, "wait_hours": 0, "level": "-", "timeout_flag": False}
+        if o.status == "待发货":
+            wait_hours = (now - (o.paid_at or o.created_at)).total_seconds() / 3600
+            e["wait_hours"] = round(wait_hours, 1)
+            if wait_hours >= SHIP_TIMEOUT_SEVERE_HOURS:
+                e["level"] = "严重超时"
+            elif wait_hours >= SHIP_TIMEOUT_GENERAL_HOURS:
+                e["level"] = "一般超时"
+            else:
+                e["level"] = "正常"
+        enriched.append(e)
 
-    # 超时时：只保留一般/严重超时时
-    if tab == "timeout":
-        enriched = [e for e in enriched if e["level"] != "正常"]
+    _attach_aftersale(enriched, mid)
 
     return render_template(
         "merchant/orders.html",
@@ -509,7 +620,37 @@ def orders_pending():
         timeout_general_hours=SHIP_TIMEOUT_GENERAL_HOURS,
         timeout_severe_hours=SHIP_TIMEOUT_SEVERE_HOURS,
         batch_ship_max=BATCH_SHIP_MAX,
+        status_counts=_count_statuses(mid, now),
     )
+
+
+def _count_statuses(mid, now):
+    """商家各状态订单计数（tab 上显示用）。"""
+    base_q = Order.query.join(Fruit).filter(Fruit.merchant_id == mid)
+    counts = {}
+    for s in ["待支付", "待发货", "运输中", "已完成", "已取消"]:
+        counts[s] = base_q.filter(Order.status == s).count()
+    # 超时 = 待发货且等待时长 ≥ 阈值
+    pending_all = base_q.filter(Order.status == "待发货").all()
+    timeout_cnt = 0
+    for o in pending_all:
+        wait_hours = (now - (o.paid_at or o.created_at)).total_seconds() / 3600
+        if wait_hours >= SHIP_TIMEOUT_GENERAL_HOURS:
+            timeout_cnt += 1
+    counts["超时"] = timeout_cnt
+    counts["全部"] = sum(counts[s] for s in ["待支付", "待发货", "运输中", "已完成", "已取消"])
+    return counts
+
+
+def _attach_aftersale(enriched, mid):
+    """给 enriched 列表每个 order 挂 _aftersale（该订单的售后记录，如存在）。"""
+    if not enriched:
+        return
+    oids = [e["order"].id for e in enriched]
+    rows = AfterSale.query.filter(AfterSale.order_id.in_(oids)).all()
+    m = {r.order_id: r for r in rows}
+    for e in enriched:
+        e["aftersale"] = m.get(e["order"].id)
 
 
 # ============================================================
@@ -527,7 +668,7 @@ def order_ship(order_id):
     ).first()
     if not order:
         flash("订单不存在或不是待发货状态", "error")
-        return redirect(url_for("merchant.orders_pending"))
+        return redirect(url_for("merchant.orders_list", tab="pending"))
 
     # FIFO 批次列表：到期时间升序，再按采摘时间、批次 id
     fifo_batches = (FruitBatch.query
@@ -535,6 +676,22 @@ def order_ship(order_id):
         .filter(FruitBatch.stock > 0)
         .order_by(FruitBatch.expire_date.asc(), FruitBatch.pick_date.asc(), FruitBatch.id.asc())
         .all())
+
+    # 兜底：如果 Fruit.stock > 0 但 FruitBatch 没有任何记录，自动建一个默认批次
+    # 防止商家漏录批次导致 FIFO 发货逻辑卡壳
+    if not fifo_batches and (order.fruit.stock or 0) > 0:
+        default = FruitBatch(
+            fruit_id=order.fruit.id,
+            batch_no=(order.fruit.name or "商品") + "-默认B001",
+            origin=order.fruit.origin or order.fruit.category or "本地",
+            pick_date=_now(),
+            expire_date=_now() + timedelta(days=365),
+            stock=order.fruit.stock,
+        )
+        db.session.add(default)
+        db.session.commit()
+        fifo_batches = [default]
+
     total_batch_stock = sum(b.stock for b in fifo_batches)
 
     if request.method == "POST":
@@ -557,7 +714,7 @@ def order_ship(order_id):
         db.session.add(logi)
         db.session.commit()
         flash(f"订单 #{order.id} 已发货 ✅", "success")
-        return redirect(url_for("merchant.orders_pending"))
+        return redirect(url_for("merchant.orders_list", tab="pending"))
 
     return render_template(
         "merchant/order_ship.html",
@@ -568,14 +725,55 @@ def order_ship(order_id):
 
 
 # ============================================================
-# UC13 批量发货（POST）
+# UC13 批量发货（GET 确认页 / POST 执行）
 # ============================================================
 
-@merchant_bp.route("/orders/batch-ship", methods=["POST"])
+@merchant_bp.route("/orders/batch-ship", methods=["GET", "POST"])
 def orders_batch_ship():
     mid = _require_merchant()
     if mid is None:
         return redirect(url_for("auth.login"))
+
+    # GET：批量发货确认页（与单笔发货页同款：订单信息 + FIFO 批次 + 配送员）
+    if request.method == "GET":
+        ids = []
+        for x in (request.args.get("ids") or "").split(","):
+            try:
+                ids.append(int(x))
+            except ValueError:
+                pass
+        if not ids:
+            flash("请先勾选要批量发货的订单", "error")
+            return redirect(url_for("merchant.orders_list", tab="pending"))
+        if len(ids) > BATCH_SHIP_MAX:
+            flash(f"单次批量发货不超过 {BATCH_SHIP_MAX} 笔", "error")
+            return redirect(url_for("merchant.orders_list", tab="pending"))
+
+        rows = (Order.query.join(Fruit)
+                .filter(Fruit.merchant_id == mid, Order.id.in_(ids), Order.status == "待发货")
+                .order_by(Order.id.asc()).all())
+        entries = []
+        for o in rows:
+            fifo = (FruitBatch.query.filter_by(fruit_id=o.fruit_id)
+                    .filter(FruitBatch.stock > 0)
+                    .order_by(FruitBatch.expire_date.asc(),
+                              FruitBatch.pick_date.asc(), FruitBatch.id.asc())
+                    .all())
+            total = sum(b.stock for b in fifo)
+            entries.append({
+                "order": o, "batches": fifo,
+                "total": total, "ok": total >= o.quantity,
+            })
+        if not entries:
+            flash("选中订单不存在或不是待发货状态", "error")
+            return redirect(url_for("merchant.orders_list", tab="pending"))
+
+        return render_template(
+            "merchant/batch_ship.html",
+            entries=entries,
+            ids=[e["order"].id for e in entries],
+            all_ok=all(e["ok"] for e in entries),
+        )
 
     ids_raw = request.form.getlist("order_ids")
     ids = []
@@ -587,10 +785,10 @@ def orders_batch_ship():
 
     if not ids:
         flash("请先勾选要批量发货的订单", "error")
-        return redirect(url_for("merchant.orders_pending"))
+        return redirect(url_for("merchant.orders_list", tab="pending"))
     if len(ids) > BATCH_SHIP_MAX:
         flash(f"单次批量发货不超过 {BATCH_SHIP_MAX} 笔", "error")
-        return redirect(url_for("merchant.orders_pending"))
+        return redirect(url_for("merchant.orders_list", tab="pending"))
 
     success = 0
     failed = []
@@ -633,7 +831,7 @@ def orders_batch_ship():
     if failed:
         flash(f"{len(failed)} 笔失败：" + "；".join(f"#{o} ({r})" for o, r in failed[:3]) +
               ("……" if len(failed) > 3 else ""), "error")
-    return redirect(url_for("merchant.orders_pending"))
+    return redirect(url_for("merchant.orders_list", tab="pending"))
 
 
 # ============================================================
@@ -684,8 +882,22 @@ def aftersale_approve(as_id):
         return redirect(url_for("merchant.aftersale_list"))
 
     record.status = "已同意"
+
+    # 待发货订单退款通过：取消订单并回补商品库存
+    # （下单时已扣 Fruit.stock，尚未发货所以没有扣批次库存）
+    order = record.order
+    cancelled = False
+    if order and order.status == "待发货":
+        order.status = "已取消"
+        cancelled = True
+        if order.fruit:
+            order.fruit.stock = (order.fruit.stock or 0) + (order.quantity or 0)
+
     db.session.commit()
-    flash(f"已同意售后申请 #{record.id}", "success")
+    if cancelled:
+        flash(f"已同意售后申请 #{record.id}，订单 #{order.id} 已取消，库存已回补", "success")
+    else:
+        flash(f"已同意售后申请 #{record.id}", "success")
     return redirect(url_for("merchant.aftersale_list"))
 
 
@@ -783,19 +995,78 @@ def report_sales():
         top5.append({"fruit": f, "qty": fruit_sales[f.id]})
     top5.sort(key=lambda x: -x["qty"])
 
-    # 品类占比
+    # 品类占比：优先按大分类；若商品都填了同一个大分类（如都叫"水果"），
+    # 则退化为按细分类展示，保证环形图有区分度
     cat_sales = {}
     for o in all_orders:
         cat = o.fruit.category if o.fruit else "其他"
         cat_sales[cat] = cat_sales.get(cat, 0) + (o.total_price or 0)
+    sub_sales = {}
+    for o in all_orders:
+        sub = (o.fruit.sub_category if o.fruit else None) or "其他"
+        sub_sales[sub] = sub_sales.get(sub, 0) + (o.total_price or 0)
+    if len(cat_sales) <= 1 and len(sub_sales) > 1:
+        cat_sales = sub_sales
+        cat_dim = "细分类"
+    else:
+        cat_dim = "大分类"
     cat_list = sorted(cat_sales.items(), key=lambda x: -x[1])
+
+    # ---- 图表数据 ----
+    # 1) 每日销售趋势（折线图）：按支付/下单日期归集，最多展示最近 31 天
+    day_sales = {}
+    for o in all_orders:
+        dt = o.paid_at or o.created_at
+        if not dt:
+            continue
+        k = dt.date()
+        day_sales[k] = day_sales.get(k, 0) + (o.total_price or 0)
+    days = sorted(day_sales.items())
+    if len(days) > 31:
+        days = days[-31:]
+    chart_max = max([v for _, v in days], default=0)
+    chart_points = []          # [(x, y)]，SVG viewBox 0 0 100 40
+    chart_labels = []          # [(x, 'MM-DD')]
+    chart_area = ""
+    if days:
+        n = len(days)
+        max_v = chart_max or 1
+        for i, (d, v) in enumerate(days):
+            x = 8 + i * (84 / (n - 1)) if n > 1 else 50
+            y = 34 - (v / max_v) * 26
+            chart_points.append((round(x, 2), round(y, 2)))
+            chart_labels.append((round(x, 2), d.strftime("%m-%d")))
+        chart_area = "8,36 " + " ".join("%s,%s" % p for p in chart_points) + \
+                     " %s,36" % chart_points[-1][0]
+    label_step = max(1, len(chart_labels) // 6)
+
+    # 2) 品类销售额占比（环形图）
+    palette = ["#ff7a45", "#36cfc9", "#597ef7", "#ffc53d",
+               "#9254de", "#73d13d", "#ff85c0", "#8c8c8c"]
+    donut = []
+    offset = 0
+    for i, (cat, val) in enumerate(cat_list):
+        pct = (val / total_sales * 100) if total_sales else 0
+        donut.append({
+            "cat": cat, "val": val, "pct": pct,
+            "color": palette[i % len(palette)],
+            "dash": "%.2f %.2f" % (pct, 100 - pct),
+            "offset": "%.2f" % (-offset),
+        })
+        offset += pct
+
+    # 3) Top5 条形图比例基准
+    top5_max = max([x["qty"] for x in top5], default=0)
 
     return render_template(
         "merchant/report.html",
         total_sales=total_sales, order_count=order_count, total_qty=total_qty,
         total_discount=total_discount, seckill_count=seckill_count,
         avg_price=avg_price, seckill_pct=(seckill_count / order_count * 100) if order_count else 0,
-        top5=top5, cat_list=cat_list,
+        top5=top5, cat_list=cat_list, cat_dim=cat_dim,
+        chart_points=chart_points, chart_labels=chart_labels,
+        chart_area=chart_area, chart_max=chart_max, label_step=label_step,
+        donut=donut, top5_max=top5_max,
         start_str=start_str, end_str=end_str,
     )
 
@@ -1077,7 +1348,16 @@ def chat_detail(user_id):
 
     msgs = (Message.query.filter_by(merchant_id=mid, user_id=user_id)
             .order_by(Message.created_at.asc()).all())
-    return render_template("merchant/chat.html", target=target, msgs=msgs)
+
+    # 头部显示关联咨询商品（取最新用户消息带的 fruit_id）
+    related_fruit = None
+    for m in reversed(msgs):
+        if m.fruit_id and m.sender_role == "user":
+            related_fruit = Fruit.query.get(m.fruit_id)
+            break
+
+    return render_template("merchant/chat.html",
+                           target=target, msgs=msgs, related_fruit=related_fruit)
 
 
 @merchant_bp.route("/chat/<int:user_id>/send", methods=["POST"])
@@ -1146,6 +1426,7 @@ def reviews():
     for r in all_reviews:
         setattr(r, "_u", u_map.get(r.user_id))
         setattr(r, "_f", f_map.get(r.fruit_id))
+        _split_review_content(r)
 
     return render_template(
         "merchant/reviews.html",

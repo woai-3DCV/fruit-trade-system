@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}批量发货确认 - 商家端{% endblock %}
+
+{% block content_extra %}{% include "merchant/_merchant_style.html" %}{% endblock %}
+{% block nav %}
+<a href="/merchant/">工作台</a>
+  <a href="/merchant/fruits">商品</a>
+  <a href="/merchant/stock">库存</a>
+  <a href="/merchant/orders" class="active">订单</a>
+  <a href="/merchant/chat">私信</a>
+  <a href="/merchant/report">报表</a>
+  <a href="/merchant/profile">个人中心</a>
+{% endblock %}
+
+{% block content %}
+<div class="card">
+  <div class="card-title">📦 批量发货确认（共 {{ entries|length }} 笔）</div>
+
+  <table class="table">
+    <thead>
+      <tr>
+        <th>订单号</th>
+        <th>商品</th>
+        <th>数量</th>
+        <th>收货地址</th>
+        <th>批次库存 / 需求</th>
+        <th>检查</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for e in entries %}
+      {% set o = e.order %}
+      <tr>
+        <td>#{{ o.id }}{% if o.is_seckill %} <span class="m-badge orange" style="margin-left:4px;">秒杀</span>{% endif %}</td>
+        <td>{{ o.fruit.emoji }} {{ o.fruit.name }}</td>
+        <td>{{ o.quantity }}</td>
+        <td style="max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="{{ o.address or '-' }}">{{ o.address or '-' }}</td>
+        <td>{{ e.total }} / 需 {{ o.quantity }}</td>
+        <td>
+          {% if e.ok %}<span class="m-badge green">✅ 充足</span>
+          {% else %}<span class="m-badge red">❌ 不足</span>{% endif %}
+        </td>
+      </tr>
+      {% if e.batches %}
+      <tr>
+        <td colspan="6" style="padding-top:0;background:#fafafa;">
+          <details>
+            <summary style="cursor:pointer;font-size:12px;color:var(--text-light);outline:none;">
+              批次明细（{{ e.batches|length }} 个）
+            </summary>
+            <table class="table" style="margin-top:6px;background:#fff;">
+              <thead><tr><th>批次号</th><th>产地</th><th>到期日</th><th>剩余库存</th></tr></thead>
+              <tbody>
+                {% for b in e.batches %}
+                <tr>
+                  <td>{{ b.batch_no }}</td>
+                  <td>{{ b.origin or '-' }}</td>
+                  <td>{{ b.expire_date.strftime('%Y-%m-%d') if b.expire_date else '-' }}</td>
+                  <td>{{ b.stock }}</td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </details>
+        </td>
+      </tr>
+      {% endif %}
+      {% endfor %}
+    </tbody>
+  </table>
+
+  {% if not all_ok %}
+  <div class="m-flash error" style="margin-top:14px;">
+    部分订单批次库存不足（标红的不会发货），可直接提交，系统将跳过不足的订单，其余正常发货。
+  </div>
+  {% endif %}
+</div>
+
+<div class="card">
+  <div class="card-title">确认发货</div>
+  <form method="post" action="/merchant/orders/batch-ship" style="max-width:480px;">
+    {% for oid in ids %}<input type="hidden" name="order_ids" value="{{ oid }}">{% endfor %}
+    <div class="form-group">
+      <label>配送员</label>
+      <input type="text" name="courier" placeholder="如 张师傅">
+    </div>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+      <button type="submit" class="btn btn-primary"
+              onclick="return confirm('确认批量发货 {{ entries|length }} 笔订单？发货后将扣减批次库存，订单状态变为运输中');">
+        ✅ 确认批量发货（{{ entries|length }} 笔）
+      </button>
+      <a href="/merchant/orders?tab=pending" class="btn btn-outline">取消</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

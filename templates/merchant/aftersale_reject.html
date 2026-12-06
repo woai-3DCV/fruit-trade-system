@@ -7,14 +7,19 @@
 <a href="/merchant/">工作台</a>
   <a href="/merchant/fruits">商品</a>
   <a href="/merchant/stock">库存</a>
-  <a href="/merchant/orders">订单</a>
-  <a href="/merchant/aftersale" class="active">售后</a>
+  <a href="/merchant/orders" class="active">订单</a>
+  <a href="/merchant/chat">私信</a>
   <a href="/merchant/report">报表</a>
   <a href="/merchant/profile">个人中心</a>
 {% endblock %}
 
-
 {% block content %}
+<!-- 二级 tab：订单列表 / 售后申请 -->
+<div class="tab-bar" style="margin-bottom:16px;">
+  <button type="button" class="tab-item" onclick="location.href='/merchant/orders'">订单列表</button>
+  <button type="button" class="tab-item active" onclick="location.href='/merchant/aftersale'">售后申请</button>
+</div>
+
 <div class="card" style="border-color:var(--danger);border-width:1px;">
   <div class="card-title" style="color:var(--danger);">拒绝售后申请 #{{ record.id }}</div>
   <p><strong>订单：</strong>#{{ record.order_id }}

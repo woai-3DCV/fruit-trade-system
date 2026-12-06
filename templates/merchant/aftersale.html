@@ -7,22 +7,28 @@
 <a href="/merchant/">工作台</a>
   <a href="/merchant/fruits">商品</a>
   <a href="/merchant/stock">库存</a>
-  <a href="/merchant/orders">订单</a>
-  <a href="/merchant/aftersale" class="active">售后</a>
+  <a href="/merchant/orders" class="active">订单</a>
+  <a href="/merchant/chat">私信</a>
   <a href="/merchant/report">报表</a>
   <a href="/merchant/profile">个人中心</a>
 {% endblock %}
 
-
 {% block content %}
 <div class="card">
   <div class="card-title">售后申请列表</div>
-  <div class="tab-bar" style="margin-bottom:16px;">
-    <button type="button" class="tab-item {% if current_status == '全部' %}active{% endif %}" onclick="location.href='/merchant/aftersale?status=全部'">全部 ({{ status_counts['待处理']+status_counts['已同意']+status_counts['已拒绝']+status_counts['已完成'] }})</button>
-    <button type="button" class="tab-item {% if current_status == '待处理' %}active{% endif %}" onclick="location.href='/merchant/aftersale?status=待处理'">待处理 <span class="tab-badge" style="background:var(--danger);">{{ status_counts['待处理'] }}</span></button>
-    <button type="button" class="tab-item {% if current_status == '已同意' %}active{% endif %}" onclick="location.href='/merchant/aftersale?status=已同意'">已同意 ({{ status_counts['已同意'] }})</button>
-    <button type="button" class="tab-item {% if current_status == '已拒绝' %}active{% endif %}" onclick="location.href='/merchant/aftersale?status=已拒绝'">已拒绝 ({{ status_counts['已拒绝'] }})</button>
-    <button type="button" class="tab-item {% if current_status == '已完成' %}active{% endif %}" onclick="location.href='/merchant/aftersale?status=已完成'">已完成 ({{ status_counts['已完成'] }})</button>
+  <!-- 二级 tab：订单列表 / 售后申请 -->
+  <div class="tab-bar" style="margin-bottom:12px;">
+    <button type="button" class="tab-item" onclick="location.href='/merchant/orders'">订单列表</button>
+    <button type="button" class="tab-item active" onclick="location.href='/merchant/aftersale'">售后申请</button>
+  </div>
+
+  <!-- 三级状态筛选 -->
+  <div class="m-subtabs">
+    <button type="button" class="m-subtab {% if current_status == '全部' %}active{% endif %}" onclick="location.href='/merchant/aftersale?status=全部'">全部 ({{ status_counts['待处理']+status_counts['已同意']+status_counts['已拒绝']+status_counts['已完成'] }})</button>
+    <button type="button" class="m-subtab {% if current_status == '待处理' %}active{% endif %}" onclick="location.href='/merchant/aftersale?status=待处理'">待处理 {% if status_counts['待处理'] > 0 %}<span class="tab-badge" style="background:var(--danger);">{{ status_counts['待处理'] }}</span>{% endif %}</button>
+    <button type="button" class="m-subtab {% if current_status == '已同意' %}active{% endif %}" onclick="location.href='/merchant/aftersale?status=已同意'">已同意 ({{ status_counts['已同意'] }})</button>
+    <button type="button" class="m-subtab {% if current_status == '已拒绝' %}active{% endif %}" onclick="location.href='/merchant/aftersale?status=已拒绝'">已拒绝 ({{ status_counts['已拒绝'] }})</button>
+    <button type="button" class="m-subtab {% if current_status == '已完成' %}active{% endif %}" onclick="location.href='/merchant/aftersale?status=已完成'">已完成 ({{ status_counts['已完成'] }})</button>
   </div>
 
   {% if records %}

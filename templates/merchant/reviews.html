@@ -6,7 +6,7 @@
   <a href="/merchant/fruits">商品</a>
   <a href="/merchant/stock">库存</a>
   <a href="/merchant/orders">订单</a>
-  <a href="/merchant/aftersale">售后</a>
+  <a href="/merchant/chat">私信</a>
   <a href="/merchant/report">报表</a>
   <a href="/merchant/profile">个人中心</a>
 {% endblock %}
@@ -18,10 +18,7 @@
   <!-- 汇总统计 -->
   <div class="m-grid-4" style="margin-bottom:18px;">
     <div class="m-stat"><div class="m-stat-label">全部评价</div><div class="m-stat-num">{{ total }}</div></div>
-    <div class="m-stat">
-      <div class="m-stat-label">平均评分</div>
-      <div class="m-stat-num warn">{{ avg_rating }}<span style="font-size:14px;"> / 5</span></div>
-    </div>
+    <div class="m-stat"><div class="m-stat-label">平均评分</div><div class="m-stat-num warn">{{ avg_rating }}<span style="font-size:14px;"> / 5</span></div></div>
     <div class="m-stat"><div class="m-stat-label">好评率（≥4星）</div>
       <div class="m-stat-num success">{% if total %}{{ ((rating_dist[5] + rating_dist[4]) / total * 100)|round(0)|int }}%{% else %}—{% endif %}</div></div>
     <div class="m-stat"><div class="m-stat-label">差评数（1-2星）</div><div class="m-stat-num danger">{{ rating_dist[1] + rating_dist[2] }}</div></div>
@@ -36,27 +33,35 @@
     {% endfor %}
   </div>
 
-  <!-- 评价列表 -->
+  <!-- 评价列表：结构与用户端水果详情页评价区一致 -->
   {% if reviews %}
     {% for r in reviews %}
-    <div style="padding:14px 16px;border:1px solid var(--border);border-radius:8px;margin-bottom:12px;background:#fff;">
-      <div style="display:flex;gap:12px;align-items:center;margin-bottom:8px;">
-        <div style="width:36px;height:36px;border-radius:50%;background:#e6f7ff;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;color:var(--primary);">
+    <div style="padding:14px 0;border-top:1px solid #f0f0f0;">
+      <!-- 顶部：用户 + 星级 + 日期 -->
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+        <div style="width:32px;height:32px;border-radius:50%;background:#e6f7ff;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--primary);flex-shrink:0;">
           {{ (r._u.nickname or r._u.username or '?')[0] if r._u else '?' }}
         </div>
-        <div style="flex:1;min-width:0;">
-          <div style="font-weight:bold;">{{ r._u.nickname or r._u.username if r._u else '未知用户' }}</div>
-          <div style="font-size:11px;color:var(--text-light);">@{{ r._u.username if r._u else '-' }} · {{ r.created_at.strftime('%Y-%m-%d %H:%M') if r.created_at else '' }}</div>
-        </div>
-        <div style="font-size:16px;color:#faad14;white-space:nowrap;">
-          {% for _ in range(r.rating or 0) %}★{% endfor %}{% for _ in range(5 - (r.rating or 0)) %}☆{% endfor %}
-          <span style="font-size:12px;color:var(--text-light);">({{ r.rating or 0 }}/5)</span>
-        </div>
+        <span style="font-size:14px;font-weight:bold;">{{ r._u.nickname or r._u.username if r._u else '未知用户' }}</span>
+        <span style="color:#faad14;font-size:14px;">{{ '★' * (r.rating or 0) }}{{ '☆' * (5 - (r.rating or 0)) }}</span>
+        <span style="font-size:12px;color:#bbb;margin-left:auto;">{{ r.created_at.strftime('%Y-%m-%d') if r.created_at else '' }}</span>
       </div>
-      <div style="font-size:14px;line-height:1.6;color:#333;margin:6px 0 10px;">{{ r.content or '（无内容）' }}</div>
-      <div class="m-btn-group" style="font-size:12px;color:var(--text-light);">
-        {% if r._f %}<span class="m-badge orange">{{ r._f.name }}</span>{% endif %}
-        <span>订单 #{{ r.order_id }}</span>
+      <!-- 正文（用户原文） -->
+      {% if r._main_content %}<div style="font-size:14px;color:#555;line-height:1.6;margin:4px 0;">{{ r._main_content }}</div>{% endif %}
+      <!-- 商家回复（公开展示） -->
+      {% for rep in r._replies %}
+      <div style="margin:6px 0;padding:8px 12px;background:#fffbe6;border-left:3px solid #faad14;border-radius:4px;font-size:13px;color:#666;line-height:1.6;">
+        <strong style="color:#d46b08;">商家回复：</strong>{{ rep }}
+      </div>
+      {% endfor %}
+      <!-- 底部：关联水果 + 订单号 + 回复按钮 -->
+      <div style="display:flex;align-items:center;gap:12px;margin-top:8px;">
+        {% if r._f %}
+          <span style="font-size:12px;color:var(--text-light);">{{ r._f.emoji or '🍎' }} {{ r._f.name }}</span>
+        {% endif %}
+        {% if r.order_id %}<span style="font-size:12px;color:var(--text-light);">订单 #{{ r.order_id }}</span>{% endif %}
+        <a href="/merchant/chat/{{ r.user_id }}" class="btn btn-outline"
+           style="padding:4px 12px;font-size:12px;margin-left:auto;text-decoration:none;">回复</a>
       </div>
     </div>
     {% endfor %}

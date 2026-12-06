@@ -8,11 +8,10 @@
   <a href="/merchant/fruits">商品</a>
   <a href="/merchant/stock">库存</a>
   <a href="/merchant/orders" class="active">订单</a>
-  <a href="/merchant/aftersale">售后</a>
+  <a href="/merchant/chat">私信</a>
   <a href="/merchant/report">报表</a>
   <a href="/merchant/profile">个人中心</a>
 {% endblock %}
-
 
 {% block content %}
 <div class="card">
@@ -28,7 +27,7 @@
       <p><strong>收货地址：</strong>{{ order.address or '-' }}</p>
     </div>
     <div>
-      <h4 style="margin-bottom:8px;color:var(--primary-dark);">FIFO 批次库存（将按到期顺序扣减）</h4>
+      <h4 style="margin-bottom:8px;color:var(--primary-dark);">批次库存</h4>
       {% if fifo_batches %}
       <table class="table">
         <thead><tr><th>批次</th><th>到期</th><th>库存</th></tr></thead>
@@ -70,7 +69,7 @@
 {% else %}
 <div class="card" style="border-color:var(--danger);border-width:1px;">
   <div style="color:var(--danger);font-weight:bold;">❌ 无法发货</div>
-  <p style="margin-top:8px;">批次库存不足，无法按 FIFO 满足订单数量 {{ need_qty }}。请先录入新批次。</p>
+  <p style="margin-top:8px;">批次库存不足，无法满足订单数量 {{ need_qty }}。请先录入新批次。</p>
   <a href="/merchant/batches/new" class="btn btn-primary">去录入批次</a>
   <a href="/merchant/orders" class="btn btn-outline">返回待发货列表</a>
 </div>

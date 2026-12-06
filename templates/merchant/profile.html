@@ -8,11 +8,10 @@
   <a href="/merchant/fruits">商品</a>
   <a href="/merchant/stock">库存</a>
   <a href="/merchant/orders">订单</a>
-  <a href="/merchant/aftersale">售后</a>
+  <a href="/merchant/chat">私信</a>
   <a href="/merchant/report">报表</a>
   <a href="/merchant/profile" class="active">个人中心</a>
 {% endblock %}
-
 
 {% block content %}
 
@@ -38,7 +37,6 @@
     <div style="display:flex;gap:8px;flex-shrink:0;">
       <a href="/merchant/report" class="btn btn-outline" style="padding:6px 14px;font-size:13px;text-decoration:none;">销售报表</a>
       <a href="/merchant/orders" class="btn btn-outline" style="padding:6px 14px;font-size:13px;text-decoration:none;">订单发货</a>
-      <a href="/merchant/aftersale" class="btn btn-outline" style="padding:6px 14px;font-size:13px;text-decoration:none;">售后处理</a>
     </div>
   </div>
 
@@ -122,19 +120,14 @@
           <div style="font-size:12px;color:var(--text-light);">累计销售额</div>
           <div style="font-size:22px;font-weight:bold;color:var(--primary);">¥{{ "%.2f"|format(sales_total) }}</div>
         </div>
-        <div style="text-align:center;padding:14px;background:#fff1f0;border-radius:8px;">
-          <div style="font-size:12px;color:var(--text-light);">售后待处理</div>
-          <div style="font-size:22px;font-weight:bold;color:var(--danger);">{{ pending_aftersale }}</div>
-        </div>
         <div style="text-align:center;padding:14px;background:#f5f5f5;border-radius:8px;">
           <div style="font-size:12px;color:var(--text-light);">待处理事项</div>
-          <div style="font-size:22px;font-weight:bold;color:var(--text);">{{ pending_order_count + pending_aftersale }}</div>
+          <div style="font-size:22px;font-weight:bold;color:var(--text);">{{ pending_order_count }}</div>
         </div>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <a href="/merchant/stock" class="btn btn-outline" style="text-decoration:none;">库存预警</a>
         <a href="/merchant/orders" class="btn btn-outline" style="text-decoration:none;">处理待发货</a>
-        <a href="/merchant/aftersale" class="btn btn-outline" style="text-decoration:none;">处理售后</a>
         <a href="/merchant/report" class="btn btn-outline" style="text-decoration:none;">详细报表</a>
       </div>
     </div>

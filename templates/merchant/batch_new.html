@@ -5,16 +5,22 @@
 {% block content_extra %}{% include "merchant/_merchant_style.html" %}{% endblock %}
 {% block nav %}
 <a href="/merchant/">工作台</a>
-  <a href="/merchant/fruits" class="active">商品</a>
-  <a href="/merchant/stock">库存</a>
+  <a href="/merchant/fruits">商品</a>
+  <a href="/merchant/stock" class="active">库存</a>
   <a href="/merchant/orders">订单</a>
-  <a href="/merchant/aftersale">售后</a>
+  <a href="/merchant/chat">私信</a>
   <a href="/merchant/report">报表</a>
   <a href="/merchant/profile">个人中心</a>
 {% endblock %}
 
-
 {% block content %}
+<!-- 二级 tab：库存预警 / 批次列表 / 录入批次 -->
+<div class="tab-bar" style="margin-bottom:16px;">
+  <button type="button" class="tab-item" onclick="location.href='/merchant/stock'">库存预警</button>
+  <button type="button" class="tab-item" onclick="location.href='/merchant/batches'">批次列表</button>
+  <button type="button" class="tab-item active" onclick="location.href='/merchant/batches/new'">录入批次</button>
+</div>
+
 <div class="card">
   <div class="card-title">录入新批次</div>
   {% if my_fruits %}

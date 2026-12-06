@@ -8,7 +8,7 @@
   <a href="/merchant/fruits">商品</a>
   <a href="/merchant/stock">库存</a>
   <a href="/merchant/orders">订单</a>
-  <a href="/merchant/aftersale">售后</a>
+  <a href="/merchant/chat">私信</a>
   <a href="/merchant/report" class="active">报表</a>
   <a href="/merchant/profile">个人中心</a>
 {% endblock %}
@@ -23,9 +23,6 @@
 
 <div class="card">
   <div class="card-title">滞销商品分析</div>
-  <p style="color:var(--text-light);font-size:12px;margin-bottom:12px;">
-    判定规则（满足任一）：① 近 30 天销量 ≤ 5 且库存 ≥ 20；② 周转天数 = 库存 ÷ max(日均销量, 0.1)，周转天数 > 30。
-  </p>
   {% if stagnant %}
   <table class="table">
     <thead><tr><th>商品</th><th style="text-align:right;">当前库存</th><th style="text-align:right;">近30天销量</th><th style="text-align:right;">周转天数</th><th>判定依据</th><th style="text-align:center;">建议</th><th style="text-align:right;">操作</th></tr></thead>

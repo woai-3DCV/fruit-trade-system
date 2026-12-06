@@ -75,6 +75,23 @@
 .m-tab:hover { color: var(--primary); }
 .m-tab.active { color: var(--primary); border-bottom-color: var(--primary); font-weight: bold; }
 
+/* 三级状态子 tab（模块内状态筛选，胶囊样式） */
+.m-subtabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+.m-subtab {
+  padding: 5px 14px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: #fff;
+  color: var(--text-light);
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.m-subtab:hover { color: var(--primary); border-color: var(--primary); }
+.m-subtab.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+.m-subtab .tab-badge { background: rgba(255,255,255,0.9); }
+
 /* 按钮组 */
 .m-btn-group { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .m-btn-group.right { justify-content: flex-end; }
