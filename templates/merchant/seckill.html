@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% block title %}秒杀活动管理 - 商家端{% endblock %}
+{% block content_extra %}{% include "merchant/_merchant_style.html" %}{% endblock %}
+{% block nav %}
+  <a href="/merchant/">工作台</a>
+  <a href="/merchant/fruits" class="active">商品</a>
+  <a href="/merchant/stock">库存</a>
+  <a href="/merchant/orders">订单</a>
+  <a href="/merchant/chat">私信</a>
+  <a href="/merchant/report">报表</a>
+  <a href="/merchant/profile">个人中心</a>
+{% endblock %}
+
+{% block content %}
+
+<!-- 二级 tab：商品列表 / 秒杀活动 -->
+<div class="tab-bar" style="margin-bottom:16px;">
+  <button type="button" class="tab-item" onclick="location.href='/merchant/fruits'">商品列表</button>
+  <button type="button" class="tab-item active" onclick="location.href='/merchant/seckill'">秒杀活动</button>
+</div>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <div class="flash-msg" style="background:{{ '#fff1f0' if category=='error' else '#f6ffed' }};border:1px solid {{ '#ffa39e' if category=='error' else '#b7eb8f' }};color:{{ '#cf1322' if category=='error' else '#389e0d' }};padding:10px 14px;border-radius:6px;margin-bottom:14px;font-size:14px;">
+        {{ message }}
+      </div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+<div class="card">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+    <div class="card-title" style="margin:0;">秒杀活动管理</div>
+    <a href="/merchant/seckill/new" class="btn btn-primary" style="text-decoration:none;">+ 创建秒杀活动</a>
+  </div>
+
+  {% if activities %}
+  <table class="table">
+    <thead>
+      <tr>
+        <th>水果</th>
+        <th style="text-align:right;">原价</th>
+        <th style="text-align:right;">秒杀价</th>
+        <th style="text-align:center;">已售 / 总量</th>
+        <th style="text-align:center;">限购</th>
+        <th>开始时间</th>
+        <th>结束时间</th>
+        <th style="text-align:center;">状态</th>
+        <th style="text-align:right;">操作</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for a in activities %}
+      <tr>
+        <td style="white-space:nowrap;font-weight:bold;">{{ a.fruit.name if a.fruit else '（已删除）' }}</td>
+        <td style="text-align:right;white-space:nowrap;text-decoration:line-through;color:var(--text-light);">¥{{ a.fruit.price if a.fruit else '-' }}</td>
+        <td style="text-align:right;white-space:nowrap;color:var(--danger);font-weight:bold;">¥{{ a.seckill_price }}</td>
+        <td style="text-align:center;white-space:nowrap;">{{ a.total_stock - a.stock }} / {{ a.total_stock }}</td>
+        <td style="text-align:center;white-space:nowrap;">{{ a.limit_per_user }} 件/人</td>
+        <td style="white-space:nowrap;">{{ a.start_time.strftime('%Y-%m-%d %H:%M') if a.start_time else '' }}</td>
+        <td style="white-space:nowrap;">{{ a.end_time.strftime('%Y-%m-%d %H:%M') if a.end_time else '' }}</td>
+        <td style="text-align:center;white-space:nowrap;">
+          {% if a._real_status == '进行中' %}
+            <span class="badge" style="background:#f6ffed;color:#389e0d;border:1px solid #b7eb8f;">进行中</span>
+          {% elif a._real_status == '未开始' %}
+            <span class="badge" style="background:#e6f7ff;color:#096dd9;border:1px solid #91d5ff;">未开始</span>
+          {% elif a._real_status == '已结束' %}
+            <span class="badge" style="background:#f5f5f5;color:#8c8c8c;border:1px solid #d9d9d9;">已结束</span>
+          {% elif a._real_status == '已售罄' %}
+            <span class="badge" style="background:#fff1f0;color:#cf1322;border:1px solid #ffa39e;">已售罄</span>
+          {% endif %}
+        </td>
+        <td style="text-align:right;white-space:nowrap;">
+          <a href="/merchant/seckill/{{ a.id }}/edit" class="btn btn-outline" style="padding:4px 12px;font-size:13px;text-decoration:none;margin-right:6px;">编辑</a>
+          <form method="post" action="/merchant/seckill/{{ a.id }}/toggle" style="display:inline;"
+                onsubmit="return confirm('确认{{ '下架' if a.status in ['进行中','未开始'] else '重新上架' }}该秒杀活动？');">
+            <button type="submit" class="btn btn-{{ 'danger' if a.status in ['进行中','未开始'] else 'primary' }}" style="padding:4px 12px;font-size:13px;">
+              {{ '下架' if a.status in ['进行中','未开始'] else '上架' }}
+            </button>
+          </form>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div style="padding:40px;text-align:center;color:var(--text-light);">
+    还没有任何秒杀活动，点击右上角「+ 创建秒杀活动」开始吧
+  </div>
+  {% endif %}
+
+  {% if not my_fruits %}
+  <div style="margin-top:14px;padding:12px;background:#fff1f0;border:1px solid #ffa39e;border-radius:6px;color:#cf1322;font-size:13px;">
+    请先到「商品管理」上架至少一个水果后再创建秒杀活动
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  setTimeout(function(){
+    document.querySelectorAll('.flash-msg').forEach(function(el){
+      el.style.transition = 'opacity .4s';
+      el.style.opacity = '0';
+      setTimeout(function(){ el.remove(); }, 420);
+    });
+  }, 2500);
+</script>
+{% endblock %}

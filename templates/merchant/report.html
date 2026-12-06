@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+
+{% block title %}销售报表 - 商家端{% endblock %}
+
+{% block content_extra %}{% include "merchant/_merchant_style.html" %}{% endblock %}
+{% block nav %}
+<a href="/merchant/">工作台</a>
+  <a href="/merchant/fruits">商品</a>
+  <a href="/merchant/stock">库存</a>
+  <a href="/merchant/orders">订单</a>
+  <a href="/merchant/chat">私信</a>
+  <a href="/merchant/report" class="active">报表</a>
+  <a href="/merchant/profile">个人中心</a>
+{% endblock %}
+
+{% block content %}
+<div class="m-tabs">
+  <a href="/merchant/report" class="m-tab active">销售统计</a>
+  <a href="/merchant/report/aftersale" class="m-tab">售后统计</a>
+  <a href="/merchant/report/stagnant" class="m-tab">滞销分析</a>
+  <a href="/merchant/report/repurchase" class="m-tab">复购分析</a>
+</div>
+
+<div class="card">
+  <div class="card-title">时间筛选</div>
+  <form method="get" class="m-btn-group" style="align-items:flex-end;">
+    <label style="font-size:13px;color:var(--text-light);display:flex;flex-direction:column;gap:4px;">起始日期
+      <input type="date" name="start" value="{{ start_str }}" style="padding:8px;border:1px solid var(--border);border-radius:4px;">
+    </label>
+    <label style="font-size:13px;color:var(--text-light);display:flex;flex-direction:column;gap:4px;">结束日期
+      <input type="date" name="end" value="{{ end_str }}" style="padding:8px;border:1px solid var(--border);border-radius:4px;">
+    </label>
+    <button type="submit" class="btn btn-primary">查询</button>
+    <a href="/merchant/report" class="btn btn-outline" style="text-decoration:none;">重置</a>
+  </form>
+</div>
+
+<div class="m-grid-4" style="margin-bottom:16px;">
+  <div class="m-stat"><div class="m-stat-label">销售额</div><div class="m-stat-num danger">¥{{ "%.2f"|format(total_sales) }}</div></div>
+  <div class="m-stat"><div class="m-stat-label">订单数</div><div class="m-stat-num">{{ order_count }}</div></div>
+  <div class="m-stat"><div class="m-stat-label">总销量</div><div class="m-stat-num">{{ total_qty }}</div></div>
+  <div class="m-stat"><div class="m-stat-label">优惠让利</div><div class="m-stat-num warn">¥{{ "%.2f"|format(total_discount) }}</div></div>
+</div>
+
+<!-- 每日销售趋势（折线图） -->
+<div class="card" style="margin-bottom:16px;">
+  <div class="card-title">每日销售趋势
+    {% if chart_max %}<span class="m-toolbar-sub" style="margin-left:8px;">峰值 ¥{{ "%.2f"|format(chart_max) }}</span>{% endif %}
+  </div>
+  {% if chart_points %}
+  <svg viewBox="0 0 100 40" style="width:100%;height:220px;display:block;">
+    <defs>
+      <linearGradient id="salesFill" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#ff7a45" stop-opacity="0.30"/>
+        <stop offset="100%" stop-color="#ff7a45" stop-opacity="0.02"/>
+      </linearGradient>
+    </defs>
+    {% for gy in [10, 18, 26, 34] %}
+    <line x1="8" y1="{{ gy }}" x2="92" y2="{{ gy }}" stroke="#f0f0f0" stroke-width="0.3"/>
+    {% endfor %}
+    <polygon points="{{ chart_area }}" fill="url(#salesFill)" stroke="none"/>
+    <polyline points="{% for x, y in chart_points %}{{ x }},{{ y }} {% endfor %}"
+              fill="none" stroke="#ff7a45" stroke-width="0.8"
+              stroke-linejoin="round" stroke-linecap="round"/>
+    {% for x, y in chart_points %}
+    <circle cx="{{ x }}" cy="{{ y }}" r="0.6" fill="#fff" stroke="#ff7a45" stroke-width="0.5"/>
+    {% endfor %}
+  </svg>
+  <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-light);padding:0 4px;">
+    {% for x, label in chart_labels %}{% if loop.index0 % label_step == 0 %}<span>{{ label }}</span>{% endif %}{% endfor %}
+  </div>
+  {% else %}
+  <div class="m-empty">所选时间段暂无销售数据</div>
+  {% endif %}
+</div>
+
+<div class="m-grid-2" style="margin-bottom:16px;">
+  <!-- 品类销售额占比（环形图） -->
+  <div class="card">
+    <div class="card-title">品类销售额占比（按{{ cat_dim }}）</div>
+    {% if donut %}
+    <div style="display:flex;align-items:center;gap:24px;flex-wrap:wrap;">
+      <svg viewBox="0 0 42 42" style="width:180px;height:180px;flex:none;">
+        <circle cx="21" cy="21" r="15.9155" fill="none" stroke="#f2f2f2" stroke-width="7"/>
+        {% for seg in donut %}
+        <circle cx="21" cy="21" r="15.9155" fill="none" stroke="{{ seg.color }}" stroke-width="7"
+                pathLength="100" stroke-dasharray="{{ seg.dash }}" stroke-dashoffset="{{ seg.offset }}"
+                transform="rotate(-90 21 21)"/>
+        {% endfor %}
+        <text x="21" y="20" text-anchor="middle" font-size="4.2" fill="#999">销售额</text>
+        <text x="21" y="25" text-anchor="middle" font-size="4.6" font-weight="bold" fill="#333">¥{{ "%.0f"|format(total_sales) }}</text>
+      </svg>
+      <div style="flex:1;min-width:200px;">
+        {% for seg in donut %}
+        <div style="display:flex;align-items:center;gap:8px;padding:5px 0;font-size:13px;">
+          <span style="width:10px;height:10px;border-radius:2px;background:{{ seg.color }};flex:none;"></span>
+          <span style="flex:1;">{{ seg.cat }}</span>
+          <span style="color:var(--text-light);">¥{{ "%.2f"|format(seg.val) }}</span>
+          <strong style="width:52px;text-align:right;">{{ "%.1f"|format(seg.pct) }}%</strong>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% else %}
+    <div class="m-empty">暂无数据</div>
+    {% endif %}
+  </div>
+
+  <!-- 热销 Top5（条形图） -->
+  <div class="card">
+    <div class="card-title">热销商品 Top5</div>
+    {% if top5 %}
+      {% for item in top5 %}
+      <div style="margin-bottom:12px;">
+        <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;">
+          <span>{{ loop.index }}. {{ item.fruit.name }}</span>
+          <strong>{{ item.qty }} 件</strong>
+        </div>
+        <div style="background:#f5f5f5;border-radius:4px;height:10px;overflow:hidden;">
+          <div style="width:{{ (item.qty / top5_max * 100)|round(1) if top5_max else 0 }}%;height:100%;background:var(--primary);border-radius:4px;"></div>
+        </div>
+      </div>
+      {% endfor %}
+    {% else %}
+    <div class="m-empty">暂无数据</div>
+    {% endif %}
+  </div>
+</div>
+
+<!-- 订单细分 -->
+<div class="card">
+  <div class="card-title">订单细分</div>
+  <table class="table">
+    <tr><td>秒杀订单</td><td style="text-align:right;">{{ seckill_count }} / {{ order_count }}（{{ "%.1f"|format(seckill_pct) }}%）</td></tr>
+    <tr><td>客单价</td><td style="text-align:right;"><strong>¥{{ "%.2f"|format(avg_price) }}</strong></td></tr>
+    <tr><td>优惠让利</td><td style="text-align:right;">¥{{ "%.2f"|format(total_discount) }}</td></tr>
+  </table>
+</div>
+{% endblock %}

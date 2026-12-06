@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}售后处理 - 商家端{% endblock %}
+
+{% block content_extra %}{% include "merchant/_merchant_style.html" %}{% endblock %}
+{% block nav %}
+<a href="/merchant/">工作台</a>
+  <a href="/merchant/fruits">商品</a>
+  <a href="/merchant/stock">库存</a>
+  <a href="/merchant/orders" class="active">订单</a>
+  <a href="/merchant/chat">私信</a>
+  <a href="/merchant/report">报表</a>
+  <a href="/merchant/profile">个人中心</a>
+{% endblock %}
+
+{% block content %}
+<div class="card">
+  <div class="card-title">售后申请列表</div>
+  <!-- 二级 tab：订单列表 / 售后申请 -->
+  <div class="tab-bar" style="margin-bottom:12px;">
+    <button type="button" class="tab-item" onclick="location.href='/merchant/orders'">订单列表</button>
+    <button type="button" class="tab-item active" onclick="location.href='/merchant/aftersale'">售后申请</button>
+  </div>
+
+  <!-- 三级状态筛选 -->
+  <div class="m-subtabs">
+    <button type="button" class="m-subtab {% if current_status == '全部' %}active{% endif %}" onclick="location.href='/merchant/aftersale?status=全部'">全部 ({{ status_counts['待处理']+status_counts['已同意']+status_counts['已拒绝']+status_counts['已完成'] }})</button>
+    <button type="button" class="m-subtab {% if current_status == '待处理' %}active{% endif %}" onclick="location.href='/merchant/aftersale?status=待处理'">待处理 {% if status_counts['待处理'] > 0 %}<span class="tab-badge" style="background:var(--danger);">{{ status_counts['待处理'] }}</span>{% endif %}</button>
+    <button type="button" class="m-subtab {% if current_status == '已同意' %}active{% endif %}" onclick="location.href='/merchant/aftersale?status=已同意'">已同意 ({{ status_counts['已同意'] }})</button>
+    <button type="button" class="m-subtab {% if current_status == '已拒绝' %}active{% endif %}" onclick="location.href='/merchant/aftersale?status=已拒绝'">已拒绝 ({{ status_counts['已拒绝'] }})</button>
+    <button type="button" class="m-subtab {% if current_status == '已完成' %}active{% endif %}" onclick="location.href='/merchant/aftersale?status=已完成'">已完成 ({{ status_counts['已完成'] }})</button>
+  </div>
+
+  {% if records %}
+  <table class="table">
+    <thead><tr><th>售后号</th><th>类型</th><th>商品</th><th>原因</th><th>时间</th><th>状态</th><th>操作</th></tr></thead>
+    <tbody>
+      {% for r in records %}
+      <tr>
+        <td>#{{ r.id }}</td>
+        <td>{{ r.type or '-' }}</td>
+        <td>{{ r.order.fruit.emoji if r.order and r.order.fruit else '🍎' }} {{ r.order.fruit.name if r.order and r.order.fruit else '-' }}</td>
+        <td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="{{ r.reason or '' }}">{{ r.reason or '-' }}</td>
+        <td>{{ r.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+        <td>
+          {% if r.status == '待处理' %}<span class="badge badge-red">{{ r.status }}</span>
+          {% elif r.status == '已同意' %}<span class="badge badge-green">{{ r.status }}</span>
+          {% elif r.status == '已拒绝' %}<span class="badge" style="background:#f5f5f5;color:var(--text-light);">{{ r.status }}</span>
+          {% else %}<span class="badge badge-green">{{ r.status }}</span>{% endif %}
+        </td>
+        <td>
+          {% if r.status == '待处理' %}
+          <div style="display:flex;gap:6px;">
+            <form method="post" action="/merchant/aftersale/{{ r.id }}/approve" onsubmit="return confirm('确认同意该售后申请？');">
+              <button type="submit" class="btn btn-primary" style="padding:4px 10px;font-size:12px;">同意</button>
+            </form>
+            <a href="/merchant/aftersale/{{ r.id }}/reject" class="btn btn-danger" style="padding:4px 10px;font-size:12px;">拒绝</a>
+          </div>
+          {% else %}
+          <span style="color:var(--text-light);font-size:12px;">已处理</span>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p style="color:var(--text-light);text-align:center;padding:40px;">暂无售后申请</p>
+  {% endif %}
+</div>
+{% endblock %}

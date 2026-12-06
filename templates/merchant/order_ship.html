@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}订单发货 #{{ order.id }} - 商家端{% endblock %}
+
+{% block content_extra %}{% include "merchant/_merchant_style.html" %}{% endblock %}
+{% block nav %}
+<a href="/merchant/">工作台</a>
+  <a href="/merchant/fruits">商品</a>
+  <a href="/merchant/stock">库存</a>
+  <a href="/merchant/orders" class="active">订单</a>
+  <a href="/merchant/chat">私信</a>
+  <a href="/merchant/report">报表</a>
+  <a href="/merchant/profile">个人中心</a>
+{% endblock %}
+
+{% block content %}
+<div class="card">
+  <div class="card-title">订单 #{{ order.id }} 发货</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+    <div>
+      <h4 style="margin-bottom:8px;color:var(--primary-dark);">订单信息</h4>
+      <p><strong>商品：</strong>{{ order.fruit.emoji }} {{ order.fruit.name }}</p>
+      <p><strong>数量：</strong>{{ order.quantity }}</p>
+      <p><strong>实付金额：</strong>¥{{ "%.2f"|format((order.total_price or 0) - (order.discount or 0)) }}</p>
+      <p><strong>下单时间：</strong>{{ order.created_at.strftime('%Y-%m-%d %H:%M:%S') }}</p>
+      {% if order.paid_at %}<p><strong>支付时间：</strong>{{ order.paid_at.strftime('%Y-%m-%d %H:%M:%S') }}</p>{% endif %}
+      <p><strong>收货地址：</strong>{{ order.address or '-' }}</p>
+    </div>
+    <div>
+      <h4 style="margin-bottom:8px;color:var(--primary-dark);">批次库存</h4>
+      {% if fifo_batches %}
+      <table class="table">
+        <thead><tr><th>批次</th><th>到期</th><th>库存</th></tr></thead>
+        <tbody>
+          {% for b in fifo_batches %}
+          <tr>
+            <td>{{ b.batch_no }}</td>
+            <td>{{ b.expire_date.strftime('%Y-%m-%d') if b.expire_date else '-' }}</td>
+            <td>{{ b.stock }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <p style="color:var(--text-light);">暂无有效批次</p>
+      {% endif %}
+      <p style="margin-top:8px;">可用批次库存合计：<strong>{{ total_batch_stock }}</strong>，订单需要：<strong>{{ need_qty }}</strong>
+      {% if total_batch_stock >= need_qty %}
+        <span class="badge badge-green">✅ 充足</span>
+      {% else %}
+        <span class="badge badge-red">❌ 不足</span>
+      {% endif %}</p>
+    </div>
+  </div>
+</div>
+
+{% if total_batch_stock >= need_qty %}
+<div class="card">
+  <div class="card-title">确认发货</div>
+  <form method="post" style="max-width:400px;">
+    <div class="form-group">
+      <label>配送员</label>
+      <input type="text" name="courier" placeholder="如 张师傅">
+    </div>
+    <button type="submit" class="btn btn-primary" onclick="return confirm('确认发货？发货后将扣减批次库存，订单状态变为运输中');">✅ 确认发货</button>
+    <a href="/merchant/orders" class="btn btn-outline">取消</a>
+  </form>
+</div>
+{% else %}
+<div class="card" style="border-color:var(--danger);border-width:1px;">
+  <div style="color:var(--danger);font-weight:bold;">❌ 无法发货</div>
+  <p style="margin-top:8px;">批次库存不足，无法满足订单数量 {{ need_qty }}。请先录入新批次。</p>
+  <a href="/merchant/batches/new" class="btn btn-primary">去录入批次</a>
+  <a href="/merchant/orders" class="btn btn-outline">返回待发货列表</a>
+</div>
+{% endif %}
+{% endblock %}

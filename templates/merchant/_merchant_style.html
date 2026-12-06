@@ -1,0 +1,114 @@
+<style>
+/* ============================================================
+   商家端专属布局辅助类（仅 merchant 模板加载，不影响其他端）
+   参考淘宝千牛 / 京东商家后台规范
+   ============================================================ */
+
+/* 页面工具栏：左标题 + 右操作 */
+.m-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.m-toolbar-title { font-size: 16px; font-weight: bold; margin: 0; }
+.m-toolbar-sub { font-size: 12px; color: var(--text-light); font-weight: normal; }
+
+/* 栅格 */
+.m-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.m-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.m-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+/* 统计卡片 */
+.m-stat {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 18px;
+  text-align: center;
+  transition: box-shadow 0.2s, transform 0.15s;
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+.m-stat:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.08); transform: translateY(-1px); }
+.m-stat .m-stat-icon { font-size: 24px; margin-bottom: 6px; line-height: 1; }
+.m-stat .m-stat-num { font-size: 26px; font-weight: bold; color: var(--primary-dark); line-height: 1.3; }
+.m-stat .m-stat-num.danger { color: var(--danger); }
+.m-stat .m-stat-num.warn { color: var(--warn); }
+.m-stat .m-stat-num.success { color: #389e0d; }
+.m-stat .m-stat-label { color: var(--text-light); font-size: 13px; margin-top: 4px; }
+
+/* 空状态 */
+.m-empty { text-align: center; padding: 48px 20px; color: var(--text-light); font-size: 14px; }
+.m-empty .m-empty-icon { font-size: 36px; margin-bottom: 10px; opacity: 0.5; }
+
+/* flash 提示（统一） */
+.m-flash {
+  padding: 10px 14px;
+  border-radius: 6px;
+  margin-bottom: 14px;
+  font-size: 14px;
+  border: 1px solid;
+}
+.m-flash.success { background: #f6ffed; border-color: #b7eb8f; color: #389e0d; }
+.m-flash.error   { background: #fff1f0; border-color: #ffa39e; color: #cf1322; }
+
+/* 页内 tab 导航 */
+.m-tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 16px;
+}
+.m-tab {
+  padding: 9px 18px;
+  text-decoration: none;
+  color: var(--text-light);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  font-size: 14px;
+  transition: color 0.15s;
+}
+.m-tab:hover { color: var(--primary); }
+.m-tab.active { color: var(--primary); border-bottom-color: var(--primary); font-weight: bold; }
+
+/* 三级状态子 tab（模块内状态筛选，胶囊样式） */
+.m-subtabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+.m-subtab {
+  padding: 5px 14px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: #fff;
+  color: var(--text-light);
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.m-subtab:hover { color: var(--primary); border-color: var(--primary); }
+.m-subtab.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+.m-subtab .tab-badge { background: rgba(255,255,255,0.9); }
+
+/* 按钮组 */
+.m-btn-group { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.m-btn-group.right { justify-content: flex-end; }
+
+/* 表格内小按钮 */
+.table .btn { padding: 4px 12px; font-size: 12px; }
+
+/* 小徽章状态色（统一） */
+.m-badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 12px; border: 1px solid; }
+.m-badge.green   { background: #f6ffed; color: #389e0d; border-color: #b7eb8f; }
+.m-badge.red     { background: #fff1f0; color: #cf1322; border-color: #ffa39e; }
+.m-badge.orange  { background: #fff7e6; color: #d46b08; border-color: #ffd591; }
+.m-badge.blue    { background: #e6f7ff; color: #096dd9; border-color: #91d5ff; }
+.m-badge.gray    { background: #f5f5f5; color: #8c8c8c; border-color: #d9d9d9; }
+
+/* 响应式 */
+@media (max-width: 768px) {
+  .m-grid-3, .m-grid-4 { grid-template-columns: repeat(2, 1fr); }
+}
+</style>

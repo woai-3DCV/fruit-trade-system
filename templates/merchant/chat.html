@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}与 {{ target.nickname or target.username }} 的对话 - 商家端{% endblock %}
+{% block content_extra %}{% include "merchant/_merchant_style.html" %}{% endblock %}
+{% block nav %}
+<a href="/merchant/">工作台</a>
+  <a href="/merchant/fruits">商品</a>
+  <a href="/merchant/stock">库存</a>
+  <a href="/merchant/orders">订单</a>
+  <a href="/merchant/chat" class="active">私信</a>
+  <a href="/merchant/report">报表</a>
+  <a href="/merchant/profile">个人中心</a>
+{% endblock %}
+
+{% block content %}
+
+<div class="card" style="max-width:640px;margin:0 auto;display:flex;flex-direction:column;height:calc(100vh - 160px);min-height:480px;">
+  <!-- 头部 -->
+  <div style="display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid #f0f0f0;">
+    <a href="/merchant/chat" style="font-size:20px;text-decoration:none;color:inherit;" title="返回收件箱">‹</a>
+    <div style="width:40px;height:40px;border-radius:50%;background:#e6f7ff;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--primary);">
+      {{ (target.nickname or target.username or '?')[0] }}
+    </div>
+    <div style="flex:1;">
+      <div style="font-weight:bold;font-size:15px;">{{ target.nickname or target.username }}</div>
+      {% if related_fruit %}<div style="font-size:12px;color:#999;">{{ related_fruit.emoji }} 咨询商品：{{ related_fruit.name }}</div>{% endif %}
+    </div>
+  </div>
+
+  <!-- 消息区 -->
+  <div id="msg-area" style="flex:1;overflow-y:auto;padding:16px 4px;">
+    {% for m in msgs %}
+    <div style="display:flex;justify-content:{{ 'flex-end' if m.sender_role == 'merchant' else 'flex-start' }};margin-bottom:12px;">
+      <div style="max-width:70%;padding:10px 14px;border-radius:12px;font-size:14px;line-height:1.5;
+               {{ 'background:var(--primary);color:#fff;border-bottom-right-radius:2px;' if m.sender_role == 'merchant'
+                  else 'background:#f5f5f5;color:#333;border-bottom-left-radius:2px;' }}">
+        {{ m.content }}
+      </div>
+    </div>
+    {% else %}
+    <div style="text-align:center;color:#999;padding:40px 0;font-size:14px;">👋 用户还没发消息，等等他</div>
+    {% endfor %}
+  </div>
+
+  <!-- 输入区 -->
+  <form method="post" action="/merchant/chat/{{ target.id }}/send" style="display:flex;gap:8px;padding-top:12px;border-top:1px solid #f0f0f0;">
+    <input type="text" name="content" placeholder="输入回复内容..." autocomplete="off" required
+           style="flex:1;padding:10px 14px;border:1px solid var(--border);border-radius:20px;font-size:14px;">
+    <button type="submit" class="btn btn-primary" style="padding:10px 20px;border-radius:20px;font-size:14px;">发送</button>
+  </form>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+  var area = document.getElementById('msg-area');
+  if (area) area.scrollTop = area.scrollHeight;
+</script>
+{% endblock %}

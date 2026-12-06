@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block title %}{{ fruit.name }} - 商品评价详情 - 商家端{% endblock %}
+
+{% block content_extra %}{% include "merchant/_merchant_style.html" %}{% endblock %}
+{% block nav %}
+<a href="/merchant/">工作台</a>
+  <a href="/merchant/fruits" class="active">商品</a>
+  <a href="/merchant/stock">库存</a>
+  <a href="/merchant/orders">订单</a>
+  <a href="/merchant/chat">私信</a>
+  <a href="/merchant/report">报表</a>
+  <a href="/merchant/profile">个人中心</a>
+{% endblock %}
+
+{% block content %}
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <div class="m-flash {{ 'error' if category == 'error' else 'success' }}">{{ message }}</div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+<!-- 商品信息：与用户端商品详情页一致的结构 -->
+<div class="card">
+  <div class="card-title">{{ fruit.emoji or '🍓' }} {{ fruit.name }}
+    <span class="m-toolbar-sub" style="margin-left:8px;">商家视角 · 商品评价详情</span>
+  </div>
+  <table class="table">
+    <tbody>
+      <tr><th style="width:120px;">分类</th><td>{{ fruit.category or '-' }} · {{ fruit.sub_category or '-' }}</td></tr>
+      <tr><th>产地</th><td>{{ fruit.origin or '-' }}</td></tr>
+      <tr><th>价格</th><td style="color:var(--primary);font-weight:bold;">¥{{ "%.2f"|format(fruit.price or 0) }}/斤</td></tr>
+      <tr><th>销量</th><td>已售 {{ fruit.sales or 0 }} 件</td></tr>
+      <tr><th>库存</th><td>{% if (fruit.stock or 0) > 0 %}剩余 {{ fruit.stock }} 件{% else %}已售罄{% endif %}</td></tr>
+      <tr><th>状态</th><td>{{ '在售' if fruit.is_on_sale else '已下架' }}</td></tr>
+    </tbody>
+  </table>
+  <div style="margin-top:16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+    <a href="/merchant/fruits" class="btn btn-outline" style="text-decoration:none;">返回商品列表</a>
+    <a href="/merchant/fruits/{{ fruit.id }}/edit" class="btn btn-outline" style="text-decoration:none;">编辑商品</a>
+    <form method="post" action="/merchant/fruits/{{ fruit.id }}/toggle" style="margin:0;" onsubmit="return confirm('确认{{ '下架' if fruit.is_on_sale else '上架' }}「{{ fruit.name }}」？');">
+      <button type="submit" class="btn {{ 'btn-danger' if fruit.is_on_sale else 'btn-primary' }}">{{ '下架商品' if fruit.is_on_sale else '上架商品' }}</button>
+    </form>
+  </div>
+</div>
+
+<!-- 商品评价（与用户端商品详情页评价区一致，增加回复） -->
+<div class="card" style="margin-top:16px;">
+  <div class="card-title">⭐ 商品评价
+    <span style="font-size:13px;color:#faad14;">{{ avg_rating }}/5</span>
+    <span class="m-toolbar-sub" style="margin-left:8px;">共 {{ total }} 条</span>
+  </div>
+
+  <!-- 统计条 -->
+  <div class="m-grid-3" style="margin-bottom:18px;">
+    <div class="m-stat">
+      <div class="m-stat-label">全部评价</div>
+      <div class="m-stat-num" style="font-size:22px;">{{ total }}</div>
+    </div>
+    <div class="m-stat">
+      <div class="m-stat-label">好评率（≥4星）</div>
+      <div class="m-stat-num success" style="font-size:22px;">
+        {% if total %}{{ ((rating_dist[5] + rating_dist[4]) / total * 100)|round(0)|int }}%{% else %}—{% endif %}
+      </div>
+    </div>
+    <div class="m-stat">
+      <div class="m-stat-label">差评数（1-2星）</div>
+      <div class="m-stat-num danger" style="font-size:22px;">{{ rating_dist[1] + rating_dist[2] }}</div>
+    </div>
+  </div>
+
+  {% if reviews %}
+    {% for r in reviews %}
+    <div style="padding:14px 0;border-top:1px solid #f0f0f0;">
+      <!-- 顶部：用户 + 星级 + 日期（用户端同款布局） -->
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+        <span style="font-size:14px;font-weight:bold;">{{ r._u.nickname or r._u.username if r._u else '未知用户' }}</span>
+        <span style="color:#faad14;font-size:14px;">{{ '★' * (r.rating or 0) }}{{ '☆' * (5 - (r.rating or 0)) }}</span>
+        <span style="font-size:12px;color:#bbb;margin-left:auto;">{{ r.created_at.strftime('%Y-%m-%d') if r.created_at else '' }}</span>
+      </div>
+      <!-- 正文（用户原文） -->
+      {% if r._main_content %}<div style="font-size:14px;color:#555;line-height:1.6;margin:4px 0;">{{ r._main_content }}</div>{% endif %}
+
+      <!-- 商家回复（公开展示，其他用户可见） -->
+      {% for rep in r._replies %}
+      <div style="margin:6px 0;padding:8px 12px;background:#fffbe6;border-left:3px solid #faad14;border-radius:4px;font-size:13px;color:#666;line-height:1.6;">
+        <strong style="color:#d46b08;">商家回复：</strong>{{ rep }}
+      </div>
+      {% endfor %}
+
+      <!-- 回复评价（商家端独有） -->
+      <details style="margin-top:8px;">
+        <summary style="cursor:pointer;font-size:13px;color:var(--primary);outline:none;">↩ 回复该评价</summary>
+        <form method="post" action="/merchant/reviews/{{ r.id }}/reply"
+              style="margin-top:8px;display:flex;gap:8px;align-items:flex-start;">
+          <textarea name="content" rows="2" required placeholder="回复将以下方私信形式发送给 {{ r._u.nickname or r._u.username if r._u else '该用户' }}..."
+                    style="flex:1;padding:8px 12px;border:1px solid var(--border);border-radius:6px;font-size:13px;resize:vertical;"></textarea>
+          <button type="submit" class="btn btn-primary" style="white-space:nowrap;padding:8px 16px;">发送回复</button>
+        </form>
+      </details>
+    </div>
+    {% endfor %}
+  {% else %}
+    <div class="m-empty">还没有用户评价——鼓励下单用户评价吧！</div>
+  {% endif %}
+</div>
+{% endblock %}

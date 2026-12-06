@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}售后统计 - 商家端{% endblock %}
+
+{% block content_extra %}{% include "merchant/_merchant_style.html" %}{% endblock %}
+{% block nav %}
+<a href="/merchant/">工作台</a>
+  <a href="/merchant/fruits">商品</a>
+  <a href="/merchant/stock">库存</a>
+  <a href="/merchant/orders">订单</a>
+  <a href="/merchant/chat">私信</a>
+  <a href="/merchant/report" class="active">报表</a>
+  <a href="/merchant/profile">个人中心</a>
+{% endblock %}
+
+{% block content %}
+<div class="m-tabs">
+  <a href="/merchant/report" class="m-tab">销售统计</a>
+  <a href="/merchant/report/aftersale" class="m-tab active">售后统计</a>
+  <a href="/merchant/report/stagnant" class="m-tab">滞销分析</a>
+  <a href="/merchant/report/repurchase" class="m-tab">复购分析</a>
+</div>
+
+<div class="card">
+  <div class="card-title">时间筛选</div>
+  <form method="get" class="m-btn-group" style="align-items:flex-end;">
+    <label style="font-size:13px;color:var(--text-light);display:flex;flex-direction:column;gap:4px;">起始日期
+      <input type="date" name="start" value="{{ start_str }}" style="padding:8px;border:1px solid var(--border);border-radius:4px;">
+    </label>
+    <label style="font-size:13px;color:var(--text-light);display:flex;flex-direction:column;gap:4px;">结束日期
+      <input type="date" name="end" value="{{ end_str }}" style="padding:8px;border:1px solid var(--border);border-radius:4px;">
+    </label>
+    <button type="submit" class="btn btn-primary">查询</button>
+    <a href="/merchant/report/aftersale" class="btn btn-outline" style="text-decoration:none;">重置</a>
+  </form>
+</div>
+
+<div class="m-grid-3" style="margin-bottom:16px;">
+  <div class="m-stat"><div class="m-stat-label">售后总数</div><div class="m-stat-num danger">{{ total }}</div></div>
+  <div class="m-stat"><div class="m-stat-label">退货率</div><div class="m-stat-num warn">{{ return_rate }}%</div>
+    <div style="font-size:12px;color:var(--text-light);margin-top:4px;">完成售后 {{ completed }} / 已完成订单 {{ completed_orders_count }}</div></div>
+  <div class="m-stat"><div class="m-stat-label">涉及金额</div><div class="m-stat-num">¥{{ "%.2f"|format(related_total) }}</div></div>
+</div>
+
+<div class="m-grid-2">
+  <div class="card">
+    <div class="card-title">状态分布</div>
+    <table class="table">
+      <thead><tr><th>状态</th><th style="text-align:right;">数量</th></tr></thead>
+      <tbody>
+        <tr><td><span class="m-badge orange">待处理</span></td><td style="text-align:right;">{{ pending }}</td></tr>
+        <tr><td><span class="m-badge blue">已同意</span></td><td style="text-align:right;">{{ approved }}</td></tr>
+        <tr><td><span class="m-badge red">已拒绝</span></td><td style="text-align:right;">{{ rejected }}</td></tr>
+        <tr><td><span class="m-badge green">已完成</span></td><td style="text-align:right;">{{ completed }}</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <div class="card-title">售后原因 Top5</div>
+    {% if top_reasons %}
+    <table class="table">
+      <thead><tr><th style="width:40px;">#</th><th>原因</th><th style="text-align:right;">次数</th></tr></thead>
+      <tbody>
+        {% for reason, cnt in top_reasons %}
+        <tr><td>{{ loop.index }}</td><td style="max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="{{ reason }}">{{ reason }}</td><td style="text-align:right;">{{ cnt }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}<div class="m-empty">暂无数据</div>{% endif %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}滞销分析 - 商家端{% endblock %}
+
+{% block content_extra %}{% include "merchant/_merchant_style.html" %}{% endblock %}
+{% block nav %}
+<a href="/merchant/">工作台</a>
+  <a href="/merchant/fruits">商品</a>
+  <a href="/merchant/stock">库存</a>
+  <a href="/merchant/orders">订单</a>
+  <a href="/merchant/chat">私信</a>
+  <a href="/merchant/report" class="active">报表</a>
+  <a href="/merchant/profile">个人中心</a>
+{% endblock %}
+
+{% block content %}
+<div class="m-tabs">
+  <a href="/merchant/report" class="m-tab">销售统计</a>
+  <a href="/merchant/report/aftersale" class="m-tab">售后统计</a>
+  <a href="/merchant/report/stagnant" class="m-tab active">滞销分析</a>
+  <a href="/merchant/report/repurchase" class="m-tab">复购分析</a>
+</div>
+
+<div class="card">
+  <div class="card-title">滞销商品分析</div>
+  {% if stagnant %}
+  <table class="table">
+    <thead><tr><th>商品</th><th style="text-align:right;">当前库存</th><th style="text-align:right;">近30天销量</th><th style="text-align:right;">周转天数</th><th>判定依据</th><th style="text-align:center;">建议</th><th style="text-align:right;">操作</th></tr></thead>
+    <tbody>
+      {% for item in stagnant %}
+      <tr>
+        <td><strong>{{ item.fruit.name }}</strong></td>
+        <td style="text-align:right;">{{ item.stock }}</td>
+        <td style="text-align:right;">{{ item.sales_30d }}</td>
+        <td style="text-align:right;">{{ item.turnover_days }} 天</td>
+        <td style="font-size:12px;color:var(--danger);">{{ item.reason }}</td>
+        <td style="text-align:center;"><span class="m-badge red">{{ item.suggestion }}</span></td>
+        <td style="text-align:right;"><a href="/merchant/fruits/{{ item.fruit.id }}/edit" class="btn btn-outline">编辑</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="m-empty">暂无滞销商品</div>
+  {% endif %}
+</div>
+{% endblock %}
