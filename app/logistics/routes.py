@@ -19,6 +19,7 @@
   GET  /logistics/track                         track()
   GET  /logistics/temperature                   temperature()
 """
+from datetime import datetime
 from functools import wraps
 
 from flask import Blueprint, abort, flash, redirect, request, session, url_for
@@ -233,11 +234,17 @@ def complete_delivery(logistics_id):
 
     try:
         task.status = rules.STATUS_FINISHED
-        # 默认不写 Order.status / Order.completed_at（用户端 order_confirm 已有写入方）
-        # 【需组长确认后启用】
-        # order = services.get_order(task.order_id)
-        # order.status = "已完成"
-        # order.completed_at = datetime.now()
+        # 【组长确认启用】配送完成时同步订单状态为「已完成」，
+        # 使物流端、商家端、用户端三端状态一致（否则用户端订单会一直停在「运输中」）。
+        # 用户端「确认收货」仍保留，作为用户手动确认的兜底（已完成后幂等，不重复累加销量）。
+        order = services.get_order(task.order_id)
+        if order is not None and order.status != "已完成":
+            order.status = "已完成"
+            if order.completed_at is None:
+                order.completed_at = datetime.now()
+            # 与用户端「确认收货」保持一致：订单首次完成时累加商品销量（支撑热销榜/推荐）
+            if order.fruit is not None:
+                order.fruit.sales = (order.fruit.sales or 0) + order.quantity
         db.session.commit()
     except Exception:
         db.session.rollback()

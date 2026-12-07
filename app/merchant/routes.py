@@ -710,6 +710,8 @@ def order_ship(order_id):
 
         order.status = "运输中"
         order.paid_at = order.paid_at or _now()
+        # 物流单初始状态为「待发货」（语义 = 待配送员接单，非「待商家发货」），
+        # 后续由物流端执行「接单→运输中→完成配送」，完成时同步订单为「已完成」。
         logi = Logistics(order_id=order.id, status="待发货", courier=courier)
         db.session.add(logi)
         db.session.commit()
@@ -821,6 +823,7 @@ def orders_batch_ship():
         order.status = "运输中"
         order.paid_at = order.paid_at or _now()
         courier = request.form.get("courier") or "批量配送员"
+        # 同上：物流单「待发货」= 待接单，由物流端接单后进入运输中
         logi = Logistics(order_id=order.id, status="待发货", courier=courier)
         db.session.add(logi)
         success += 1

@@ -657,6 +657,10 @@ def order_batch_pay():
             expired += 1
         else:
             order.status = "待发货"
+            # 与单笔支付口径一致：记录支付方式与支付时间，
+            # 否则商家端「超时预警」会用 created_at 替代 paid_at，误判已支付订单为超时
+            order.payment_method = request.form.get("payment_method", "余额")
+            order.paid_at = datetime.now()
             paid += 1
     db.session.commit()
     if paid:
