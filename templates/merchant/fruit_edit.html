@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}{{ '编辑商品' if fruit else '上架新商品' }} - 商家端{% endblock %}
+
+{% block content_extra %}{% include "merchant/_merchant_style.html" %}{% endblock %}
+{% block nav %}
+<a href="/merchant/">工作台</a>
+  <a href="/merchant/fruits" class="active">商品</a>
+  <a href="/merchant/stock">库存</a>
+  <a href="/merchant/orders">订单</a>
+  <a href="/merchant/chat">私信</a>
+  <a href="/merchant/report">报表</a>
+  <a href="/merchant/profile">个人中心</a>
+{% endblock %}
+
+{% block content %}
+<div class="card">
+  <div class="card-title">{{ '编辑商品' if fruit else '上架新商品' }}</div>
+  <form method="post" style="max-width:600px;" autocomplete="off">
+    <div class="form-group">
+      <label>商品名称 *</label>
+      <input type="text" name="name" value="{{ fruit.name if fruit else '' }}" required>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <div class="form-group">
+        <label>大分类（品种）</label>
+        {% set cat_opts = ['仁果类', '柑橘类', '浆果类', '核果类', '热带水果', '瓜果类', '其他'] %}
+        {% set cur_cat = fruit.category if fruit else '' %}
+        <select name="category">
+          <option value="" {% if not cur_cat %}selected{% endif %}>请选择大分类</option>
+          {% if cur_cat and cur_cat not in cat_opts %}
+          <option value="{{ cur_cat }}" selected>{{ cur_cat }}（当前值）</option>
+          {% endif %}
+          {% for c in cat_opts %}
+          <option value="{{ c }}" {% if cur_cat == c %}selected{% endif %}>{{ c }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-group">
+        <label>细分类（形态）</label>
+        {% set sub_opts = ['整果', '果切', '礼盒', '果干果脯', '果汁'] %}
+        {% set cur_sub = fruit.sub_category if fruit else '' %}
+        <select name="sub_category">
+          <option value="" {% if not cur_sub %}selected{% endif %}>请选择细分类</option>
+          {% if cur_sub and cur_sub not in sub_opts %}
+          <option value="{{ cur_sub }}" selected>{{ cur_sub }}（当前值）</option>
+          {% endif %}
+          {% for s in sub_opts %}
+          <option value="{{ s }}" {% if cur_sub == s %}selected{% endif %}>{{ s }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <div class="form-group">
+        <label>展示图标（emoji）</label>
+        <input type="text" name="emoji" value="{{ fruit.emoji if fruit else '🍎' }}" placeholder="🍎🍓🍌">
+      </div>
+      <div class="form-group">
+        <label>产地</label>
+        <input type="text" name="origin" value="{{ fruit.origin if fruit else '' }}" placeholder="山东烟台">
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <div class="form-group">
+        <label>单价（元）*</label>
+        <input type="number" step="0.01" min="0" name="price" value="{{ fruit.price if fruit else '' }}" required>
+      </div>
+      <div class="form-group">
+        <label>初始库存</label>
+        <input type="number" min="0" name="stock" value="{{ fruit.stock if fruit else 0 }}" required>
+      </div>
+    </div>
+    <div class="form-group">
+      <label><input type="checkbox" name="is_on_sale" {% if not fruit or fruit.is_on_sale %}checked{% endif %}> 立即上架</label>
+    </div>
+    <div style="display:flex;gap:10px;">
+      <button type="submit" class="btn btn-primary">保存</button>
+      <a href="/merchant/fruits" class="btn btn-outline">取消</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

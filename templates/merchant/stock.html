@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% block title %}库存预警 - 商家端{% endblock %}
+
+{% block content_extra %}{% include "merchant/_merchant_style.html" %}{% endblock %}
+{% block nav %}
+<a href="/merchant/">工作台</a>
+  <a href="/merchant/fruits">商品</a>
+  <a href="/merchant/stock" class="active">库存</a>
+  <a href="/merchant/orders">订单</a>
+  <a href="/merchant/chat">私信</a>
+  <a href="/merchant/report">报表</a>
+  <a href="/merchant/profile">个人中心</a>
+{% endblock %}
+
+{% block content %}
+<!-- 二级 tab：库存预警 / 批次列表 / 录入批次 -->
+<div class="tab-bar" style="margin-bottom:16px;">
+  <button type="button" class="tab-item active" onclick="location.href='/merchant/stock'">库存预警</button>
+  <button type="button" class="tab-item" onclick="location.href='/merchant/batches'">批次列表</button>
+  <button type="button" class="tab-item" onclick="location.href='/merchant/batches/new'">录入批次</button>
+</div>
+
+<div class="card">
+  <div class="card-title">库存不足提醒（库存 ≤ {{ safety_stock_default }}）</div>
+  {% if low_stock %}
+  <table class="table">
+    <thead><tr><th>商品</th><th style="text-align:right;">当前库存</th><th style="text-align:center;">状态</th><th style="text-align:right;">操作</th></tr></thead>
+    <tbody>
+      {% for f in low_stock %}
+      <tr>
+        <td><strong>{{ f.name }}</strong></td>
+        <td style="text-align:right;"><span class="m-badge red">{{ f.stock or 0 }}</span></td>
+        <td style="text-align:center;"><span class="m-badge red">库存不足</span></td>
+        <td style="text-align:right;"><a href="/merchant/fruits/{{ f.id }}/edit" class="btn btn-outline">编辑</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="m-empty">所有商品库存充足</div>
+  {% endif %}
+</div>
+
+{% if expired_batches %}
+<div class="card" style="border-color:var(--danger);">
+  <div class="card-title" style="color:var(--danger);border-bottom-color:var(--danger);">已过期批次</div>
+  <table class="table">
+    <thead><tr><th>商品</th><th>批次号</th><th style="text-align:center;">剩余天数</th><th style="text-align:right;">当前库存</th></tr></thead>
+    <tbody>
+      {% for item in expired_batches %}
+      <tr>
+        <td>{{ item.fruit_name }}</td>
+        <td>{{ item.batch.batch_no }}</td>
+        <td style="text-align:center;"><span class="m-badge red">已过期 {{ -item.left_days }} 天</span></td>
+        <td style="text-align:right;">{{ item.batch.stock }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endif %}
+
+{% if expiring_batches %}
+<div class="card">
+  <div class="card-title">临期提醒（剩余 ≤ {{ expiring_warn_days }} 天）</div>
+  <table class="table">
+    <thead><tr><th>商品</th><th>批次号</th><th>到期日期</th><th style="text-align:center;">剩余天数</th><th style="text-align:right;">当前库存</th></tr></thead>
+    <tbody>
+      {% for item in expiring_batches %}
+      <tr>
+        <td>{{ item.fruit_name }}</td>
+        <td>{{ item.batch.batch_no }}</td>
+        <td>{{ item.batch.expire_date.strftime('%Y-%m-%d') if item.batch.expire_date else '-' }}</td>
+        <td style="text-align:center;">
+          {% if item.left_days <= 3 %}<span class="m-badge red">{{ item.left_days }} 天</span>
+          {% else %}<span class="m-badge green">{{ item.left_days }} 天</span>{% endif %}
+        </td>
+        <td style="text-align:right;">{{ item.batch.stock }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endif %}
+
+<div class="card">
+  <div class="card-title">智能补货建议</div>
+  <p style="color:var(--text-light);font-size:12px;margin-bottom:12px;">
+    算法：日均销量 = 近 30 天销量 ÷ 30；建议补货量 = max(0, ceil(日均销量 × 5) − 当前库存)。仅供参考，不自动生成采购单。
+  </p>
+  <table class="table">
+    <thead><tr><th>商品</th><th style="text-align:right;">当前库存</th><th style="text-align:right;">近30天销量</th><th style="text-align:right;">日均销量</th><th style="text-align:right;">建议补货量</th><th style="text-align:center;">紧急度</th></tr></thead>
+    <tbody>
+      {% for item in replenish %}
+      <tr>
+        <td><strong>{{ item.fruit.name }}</strong></td>
+        <td style="text-align:right;">{{ item.current_stock }}</td>
+        <td style="text-align:right;">{{ item.last_30_days_sales }}</td>
+        <td style="text-align:right;">{{ item.avg_daily }}</td>
+        <td style="text-align:right;"><strong>{{ item.suggested }}</strong></td>
+        <td style="text-align:center;">
+          {% if item.level == '紧急' %}<span class="m-badge red">紧急</span>
+          {% elif item.level == '一般' %}<span class="m-badge orange">一般</span>
+          {% else %}<span class="m-badge green">充足</span>{% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

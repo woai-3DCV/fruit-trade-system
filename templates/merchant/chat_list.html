@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}私信收件箱 - 商家端{% endblock %}
+{% block content_extra %}{% include "merchant/_merchant_style.html" %}{% endblock %}
+{% block nav %}
+<a href="/merchant/">工作台</a>
+  <a href="/merchant/fruits">商品</a>
+  <a href="/merchant/stock">库存</a>
+  <a href="/merchant/orders">订单</a>
+  <a href="/merchant/chat" class="active">私信</a>
+  <a href="/merchant/report">报表</a>
+  <a href="/merchant/profile">个人中心</a>
+{% endblock %}
+
+{% block content %}
+
+<div class="card">
+  <div class="card-title">私信收件箱</div>
+
+  {% if sessions %}
+  <table class="table">
+    <thead>
+      <tr>
+        <th>咨询用户</th>
+        <th style="text-align:center;">关联水果</th>
+        <th>最后消息</th>
+        <th>时间</th>
+        <th style="text-align:right;">操作</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for s in sessions %}
+      <tr>
+        <td style="white-space:nowrap;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div style="width:32px;height:32px;border-radius:50%;background:#e6f7ff;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;">
+              {{ (s.user.nickname or s.user.username or '?')[0] }}
+            </div>
+            <div>
+              <div style="font-weight:bold;">{{ s.user.nickname or s.user.username }}</div>
+              <div style="font-size:12px;color:var(--text-light);">@{{ s.user.username }}</div>
+            </div>
+          </div>
+        </td>
+        <td style="text-align:center;white-space:nowrap;">
+          {% if s.fruit %}
+            <span class="badge" style="background:#fff7e6;color:#d46b08;">{{ s.fruit.name }}</span>
+          {% else %}
+            <span style="color:var(--text-light);">—</span>
+          {% endif %}
+        </td>
+        <td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+          {% if s.last.sender_role == 'merchant' %}<span style="color:var(--primary);">我：</span>{% endif %}
+          {{ s.last.content }}
+        </td>
+        <td style="white-space:nowrap;color:var(--text-light);">
+          {{ s.last.created_at.strftime('%m-%d %H:%M') if s.last.created_at else '' }}
+        </td>
+        <td style="text-align:right;white-space:nowrap;">
+          <a href="/merchant/chat/{{ s.user.id }}" class="btn btn-outline" style="padding:4px 12px;font-size:13px;text-decoration:none;">对话</a>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty" style="padding:40px;text-align:center;color:var(--text-light);">
+    📭 暂无用户咨询消息
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
