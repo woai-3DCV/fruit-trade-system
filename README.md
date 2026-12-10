@@ -18,8 +18,8 @@
 ## 技术栈
 
 - 后端：Python + Flask + SQLAlchemy
-- 数据库：MySQL + Redis（秒杀扣库存）
-- 前端：Vue 3 + Element Plus（或简单 HTML）
+- 数据库：SQLite（默认，开箱即用）+ Redis（秒杀扣库存，可选）
+- 前端：HTML + Jinja2 模板 + ECharts
 
 ## 目录结构
 
@@ -48,22 +48,44 @@ fruit-trade-system/
 
 ## 启动方式
 
-```bash
-# 1. 创建虚拟环境
-python -m venv venv
-# Windows 激活
-venv\Scripts\activate
-# macOS / Linux 激活
-source venv/bin/activate
+> 数据库文件（`instance/*.db`）**不会**提交到 Git，首次 clone 后需先初始化数据，否则页面是空的。
 
-# 2. 安装依赖
+### 一键初始化（推荐）
+
+在项目根目录执行一次，自动完成「建库 + 测试账号 + 演示数据 + 秒杀活动 + 商品归属」：
+
+```bash
+# 1. 安装依赖
 pip install -r requirements.txt
+
+# 2. 一键初始化数据
+python setup.py
 
 # 3. 启动
 python run.py
 ```
 
+### 分步初始化（可选）
+
+如果只想单独造某类数据，可分别执行：
+
+```bash
+python init_db.py          # 建库 + 4 个测试账号
+python seed_data.py        # 17 个水果 + 2 个秒杀活动
+python seed_seckill.py     # 6 个覆盖三种状态的秒杀活动
+python fix_merchant_data.py # 商品归属商家账号（四端联动必需）
+```
+
 启动后访问 http://127.0.0.1:5000
+
+### 测试账号
+
+| 身份 | 用户名 | 密码 |
+|---|---|---|
+| 普通用户 | user | 123456 |
+| 商家 | merchant | 123456 |
+| 平台管理员 | admin | admin123 |
+| 物流配送 | logistics | 123456 |
 
 ## 协作约定
 

@@ -379,15 +379,21 @@ class TestCompleteDelivery:
         assert "不允许直接完成配送" in resp.get_data(as_text=True)
         assert task_snapshot(app, task_id)["status"] == "已完成"
 
-    def test_complete_does_not_write_order(self, app, client, sample):
-        """V2 2.2：默认不同步 Order.status / completed_at（写入需组长确认）。"""
+    def test_complete_syncs_order_status(self, app, client, sample):
+        """完成配送时同步订单状态为「已完成」并记录完成时间（组长已确认启用）。
+
+        这是四端联动的关键：否则用户端订单会一直停在「运输中」。
+        用户端「确认收货」仍保留为兜底，且已完成订单幂等、不重复累加销量。
+        """
         login(client, "logistics")
         task_id = sample["task_shipping"]
         order_id = sample["order_shipping_id"]
         before = order_snapshot(app, order_id)
+        assert before["status"] == "运输中"          # 前置条件：订单当前在运输中
         client.post(f"/logistics/task/{task_id}/complete")
         after = order_snapshot(app, order_id)
-        assert after == before
+        assert after["status"] == "已完成"           # 状态已同步
+        assert after["completed_at"] is not None     # 完成时间已记录
 
     def test_finished_task_cannot_restart(self, client, app, sample):
         login(client, "logistics")
