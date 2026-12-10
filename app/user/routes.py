@@ -3,13 +3,11 @@
 模块：浏览分类、商品详情、购物车、下单支付、订单、售后，
 以及创新点：限时秒杀、智能推荐。
 """
-from flask import Blueprint, render_template, request, redirect, url_for, flash
+from flask import Blueprint, render_template, request, redirect, url_for, session, flash
 from datetime import datetime, timedelta
 from werkzeug.security import generate_password_hash, check_password_hash
 
-from app.auth import activate_role_session
-from app.models import db, User, Fruit, Cart, Order, SeckillActivity, BrowseHistory, Address, Message, AfterSale, Review, Favorite, Coupon, Complaint
-from app.user.services import submit_after_sale_dispute
+from app.models import db, User, Fruit, Cart, Order, SeckillActivity, BrowseHistory, Address, Message, AfterSale, Review, Favorite, Coupon
 from app.user.seckill_service import seckill_service
 from app.user.recommend_service import recommend_service
 from app.user import ai_service
@@ -30,7 +28,7 @@ user_bp = Blueprint("user", __name__, url_prefix="/user")
 
 
 def current_user_id():
-    return activate_role_session("user")
+    return session.get("user_id")
 
 
 @user_bp.route("/")
@@ -531,13 +529,6 @@ def orders():
     else:
         my_orders = all_orders
 
-    # 订单卡片同步显示售后处理进度；申请后不再显示可重复点击的申请按钮。
-    order_ids = [o.id for o in my_orders]
-    aftersale_by_order = {
-        record.order_id: record
-        for record in AfterSale.query.filter(AfterSale.order_id.in_(order_ids)).all()
-    } if order_ids else {}
-
     # 各状态数量（用于标签页显示）
     status_counts = {}
     for s in ["全部", "待支付", "待发货", "运输中", "已完成", "已取消"]:
@@ -549,7 +540,6 @@ def orders():
     return render_template(
         "user/orders.html",
         orders=my_orders,
-        aftersale_by_order=aftersale_by_order,
         current_status=status,
         status_counts=status_counts,
         timeout_minutes=PAY_TIMEOUT_MINUTES,
@@ -940,35 +930,7 @@ def aftersale_list():
     if user is None:
         return redirect(url_for("auth.login"))
     records = AfterSale.query.filter_by(user_id=user.id).order_by(AfterSale.created_at.desc()).all()
-    record_ids = {record.id for record in records}
-    merchant_ids = {
-        record.order.fruit.merchant_id
-        for record in records
-        if record.order and record.order.fruit and record.order.fruit.merchant_id
-    }
-    participant_ids = merchant_ids | {user.id}
-    dispute_results = {}
-    user_dispute_ids = set()
-    disputes = Complaint.query.filter(
-        Complaint.user_id.in_(participant_ids),
-        Complaint.content.like("【售后争议#%"),
-    ).order_by(Complaint.id.asc()).all() if participant_ids else []
-    for complaint in disputes:
-        marker = complaint.content.split("】", 1)[0].removeprefix("【售后争议#")
-        if marker.isdigit() and int(marker) in record_ids:
-            after_sale_id = int(marker)
-            side = "用户" if complaint.user_id == user.id else "商家"
-            dispute_results.setdefault(after_sale_id, []).append({
-                "side": side,
-                "status": complaint.status,
-                "resolution": complaint.content.partition("【平台处理】")[2],
-            })
-            if side == "用户":
-                user_dispute_ids.add(after_sale_id)
-    return render_template(
-        "user/aftersale.html", records=records,
-        dispute_results=dispute_results, user_dispute_ids=user_dispute_ids,
-    )
+    return render_template("user/aftersale.html", records=records)
 
 
 @user_bp.route("/order/<int:order_id>/aftersale/apply", methods=["POST"])
@@ -1003,26 +965,6 @@ def aftersale_apply(order_id):
     db.session.add(record)
     db.session.commit()
     flash("售后申请已提交，商家会尽快处理", "success")
-    return redirect(url_for("user.aftersale_list"))
-
-
-@user_bp.route("/aftersale/<int:after_sale_id>/dispute", methods=["POST"])
-def aftersale_dispute(after_sale_id):
-    user = _require_login()
-    if user is None:
-        return redirect(url_for("auth.login"))
-    record = AfterSale.query.filter_by(id=after_sale_id, user_id=user.id).first_or_404()
-    if record.status not in ("已同意", "已拒绝", "已完成"):
-        flash("商家尚未处理完售后，暂不能提交平台投诉", "error")
-        return redirect(url_for("user.aftersale_list"))
-    try:
-        submit_after_sale_dispute(
-            user.id, record.id, request.form.get("category"),
-            request.form.get("details"), request.files.getlist("evidence_images"),
-        )
-        flash("平台投诉已提交，管理员将查看证据并处理", "success")
-    except ValueError as exc:
-        flash(str(exc), "error")
     return redirect(url_for("user.aftersale_list"))
 
 

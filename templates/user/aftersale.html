@@ -1,46 +1,57 @@
 {% extends "base.html" %}
+
 {% block title %}售后申请 - 水果交易智能管理系统{% endblock %}
-{% block content_extra %}<style>
-.user-dispute-open{margin-top:12px;padding:8px 14px;border:1px solid #58a348;border-radius:8px;background:#fff;color:#438d35;font-size:13px;cursor:pointer;transition:.18s}.user-dispute-open:hover{background:#f1faed;transform:translateY(-1px)}
-.user-dispute-result{margin-top:12px;padding:12px 14px;border:1px solid #e3ecdf;border-radius:9px;background:#fafdf8;color:#536553;font-size:13px}.user-dispute-result b{color:#438d35}.user-dispute-result p{margin:7px 0 0;line-height:1.6;white-space:pre-wrap}
-.dispute-mask{position:fixed;inset:0;z-index:1200;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(26,39,27,.48);backdrop-filter:blur(3px)}.dispute-mask.open{display:flex}.dispute-dialog{width:min(590px,100%);max-height:min(90vh,780px);overflow:auto;border:1px solid #e9eee7;border-radius:18px;background:#fff;box-shadow:0 24px 80px rgba(25,45,24,.24);animation:dispute-in .18s ease-out}@keyframes dispute-in{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
-.dispute-head{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;padding:23px 26px 18px;border-bottom:1px solid #edf1eb;background:linear-gradient(135deg,#f5fbf1,#fff)}.dispute-title{margin:0;color:#26372a;font-size:20px}.dispute-subtitle{margin:6px 0 0;color:#819080;font-size:13px}.dispute-close{width:32px;height:32px;border:0;border-radius:50%;background:#edf4ea;color:#566653;font-size:20px;cursor:pointer}.dispute-body{padding:22px 26px 24px}.dispute-field{margin-bottom:17px}.dispute-field label{display:block;margin-bottom:8px;color:#344536;font-size:13px;font-weight:700}.dispute-field label em{color:#df6655;font-style:normal}.dispute-select,.dispute-details{width:100%;box-sizing:border-box;border:1px solid #dfe8dc;border-radius:9px;background:#fff;color:#334334;font:inherit;font-size:14px;outline:none;transition:border-color .15s,box-shadow .15s}.dispute-select{height:42px;padding:0 12px}.dispute-details{min-height:72px;height:auto;padding:11px 12px;resize:none;overflow:hidden;line-height:1.6}.dispute-select:focus,.dispute-details:focus{border-color:#6bad59;box-shadow:0 0 0 3px rgba(89,164,70,.12)}.dispute-hint{display:block;margin-top:7px;color:#929c91;font-size:11px}.dispute-upload{padding:12px 14px;border:1px dashed #bfd7b8;border-radius:10px;background:#fbfef9}.dispute-upload-main{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.dispute-upload-title{color:#475747;font-size:13px}.dispute-file-input{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;clip-path:inset(50%)}.dispute-file-button{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid #b9d9b0;border-radius:7px;background:#fff;color:#438d35;font-size:12px;font-weight:600;cursor:pointer}.dispute-file-button:hover{background:#f0f8ed}.dispute-file-name{color:#758275;font-size:12px}.dispute-previews{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}.dispute-preview{width:72px;height:72px;object-fit:cover;border:1px solid #e2e9df;border-radius:8px}.dispute-footer{display:flex;justify-content:flex-end;gap:9px;margin-top:22px}.dispute-cancel,.dispute-submit{min-width:92px;padding:10px 17px;border-radius:8px;font-size:13px;cursor:pointer}.dispute-cancel{border:1px solid #dce5d9;background:#fff;color:#60705f}.dispute-submit{border:1px solid #4d9a3d;background:#4d9a3d;color:#fff;font-weight:700;box-shadow:0 4px 10px rgba(77,154,61,.18)}.dispute-submit:hover{background:#438b35}@media(max-width:560px){.dispute-mask{padding:10px}.dispute-head{padding:19px 18px 15px}.dispute-body{padding:18px}}
-</style>{% endblock %}
+
 {% block nav %}
-  <a href="/user/">首页</a><a href="/user/seckill">限时秒杀</a><a href="/user/cart">购物车</a><a href="/user/orders">我的订单</a><a href="/user/profile">个人中心</a>
+  <a href="/user/">首页</a>
+  <a href="/user/seckill">限时秒杀</a>
+  <a href="/user/cart">购物车</a>
+  <a href="/user/orders">我的订单</a>
+  <a href="/user/profile">个人中心</a>
 {% endblock %}
+
+
 {% block content %}
-  {% with messages = get_flashed_messages(with_categories=true) %}{% for category, message in messages %}
-    <div style="display:flex;align-items:center;gap:8px;background:{{ '#fff1f0' if category=='error' else '#f0f9eb' }};border:1px solid {{ '#ffccc7' if category=='error' else '#b7eb8f' }};color:{{ '#cf1322' if category=='error' else '#389e0d' }};padding:10px 14px;border-radius:6px;margin-bottom:14px;font-size:14px;"><span>{{ '⚠️' if category=='error' else '✅' }}</span><span>{{ message }}</span></div>
-  {% endfor %}{% endwith %}
-  <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;"><span style="font-size:20px;font-weight:bold;">🛠️ 售后申请</span><a href="/user/orders" style="font-size:13px;color:var(--primary);text-decoration:none;">返回订单 ›</a></div>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div style="display:flex;align-items:center;gap:8px;background:{{ '#fff1f0' if category=='error' else '#f0f9eb' }};border:1px solid {{ '#ffccc7' if category=='error' else '#b7eb8f' }};color:{{ '#cf1322' if category=='error' else '#389e0d' }};padding:10px 14px;border-radius:6px;margin-bottom:14px;font-size:14px;">
+          <span>{{ '⚠️' if category=='error' else '✅' }}</span><span>{{ message }}</span>
+        </div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+    <span style="font-size:20px;font-weight:bold;">🛠️ 售后申请</span>
+    <a href="/user/orders" style="font-size:13px;color:var(--primary);text-decoration:none;">返回订单 ›</a>
+  </div>
+
   {% if records %}
     {% for r in records %}
-    {% set disputes = dispute_results.get(r.id, []) %}
     <div class="card" style="margin-bottom:12px;">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;"><div style="font-weight:bold;font-size:15px;">{{ r.order.fruit.emoji if r.order and r.order.fruit else '🍓' }} {{ r.order.fruit.name if r.order and r.order.fruit else '订单#' ~ r.order_id }}</div>{% set st = {'待处理':'#faad14','已同意':'#1890ff','已拒绝':'#ff4d4f','已完成':'#52c41a'} %}<span style="font-size:13px;font-weight:bold;color:{{ st.get(r.status,'#999') }};">{{ r.status }}</span></div>
-      <div style="font-size:13px;color:#666;margin-bottom:6px;">类型：<span style="color:#333;font-weight:bold;">{{ r.type }}</span><span style="margin-left:12px;color:#999;">{{ r.created_at.strftime('%Y-%m-%d %H:%M') if r.created_at else '' }}</span></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+        <div style="font-weight:bold;font-size:15px;">
+          {{ r.order.fruit.emoji if r.order and r.order.fruit else '🍓' }} {{ r.order.fruit.name if r.order and r.order.fruit else '订单#' ~ r.order_id }}
+        </div>
+        {% set st = {'待处理':'#faad14','已同意':'#1890ff','已拒绝':'#ff4d4f','已完成':'#52c41a'} %}
+        <span style="font-size:13px;font-weight:bold;color:{{ st.get(r.status,'#999') }};">{{ r.status }}</span>
+      </div>
+      <div style="font-size:13px;color:#666;margin-bottom:6px;">
+        类型：<span style="color:#333;font-weight:bold;">{{ r.type }}</span>
+        <span style="margin-left:12px;color:#999;">{{ r.created_at.strftime('%Y-%m-%d %H:%M') if r.created_at else '' }}</span>
+      </div>
       <div style="font-size:13px;color:#666;background:#f9f9f9;padding:10px 12px;border-radius:6px;">申请原因：{{ r.reason }}</div>
-      {% if r.status in ('已同意','已拒绝','已完成') %}
-        {% for dispute in disputes %}<div class="user-dispute-result"><b>{{ dispute.side }}投诉：{{ '平台已处理' if dispute.status=='已处理' else '投诉已提交平台，等待处理' }}</b>{% if dispute.resolution %}<p>处理决定：{{ dispute.resolution }}</p>{% endif %}</div>{% endfor %}
-        {% if r.id not in user_dispute_ids %}<button type="button" class="user-dispute-open" data-dispute-url="{{ url_for('user.aftersale_dispute', after_sale_id=r.id) }}">提交平台投诉</button>{% endif %}
-      {% endif %}
     </div>
     {% endfor %}
   {% else %}
-    <div style="text-align:center;padding:60px 20px;color:#999;"><div style="font-size:60px;margin-bottom:16px;">🛠️</div><div style="font-size:16px;margin-bottom:20px;">还没有售后申请</div><div style="font-size:13px;margin-bottom:16px;">在订单列表对已完成订单申请退款/退货</div><a href="/user/orders" class="btn btn-primary">查看订单</a></div>
+  <div style="text-align:center;padding:60px 20px;color:#999;">
+    <div style="font-size:60px;margin-bottom:16px;">🛠️</div>
+    <div style="font-size:16px;margin-bottom:20px;">还没有售后申请</div>
+    <div style="font-size:13px;margin-bottom:16px;">在订单列表对已完成订单申请退款/退货</div>
+    <a href="/user/orders" class="btn btn-primary">查看订单</a>
+  </div>
   {% endif %}
 
-  <div class="dispute-mask" id="user-dispute-mask" aria-hidden="true"><section class="dispute-dialog" role="dialog" aria-modal="true" aria-labelledby="user-dispute-title">
-    <header class="dispute-head"><div><h2 class="dispute-title" id="user-dispute-title">提交平台投诉</h2><p class="dispute-subtitle">请说明与商家的分歧并提交材料，平台核实后会记录处理结果。</p></div><button type="button" class="dispute-close" aria-label="关闭">×</button></header>
-    <form class="dispute-body" id="user-dispute-form" method="post" enctype="multipart/form-data">
-      <div class="dispute-field"><label for="user-dispute-category">纠纷分类 <em>*</em></label><select class="dispute-select" id="user-dispute-category" name="category" required><option value="" selected disabled hidden>请选择纠纷分类</option><option>商品质量问题</option><option>实物与页面描述不符</option><option>缺件或错发商品</option><option>配送延误或运输损坏</option><option>退款金额或进度争议</option><option>商家拒绝售后</option><option>其他</option></select></div>
-      <div class="dispute-field"><label for="user-dispute-images">证据图片</label><div class="dispute-upload"><div class="dispute-upload-main"><span class="dispute-upload-title">🖼️ 上传图片（最多 3 张）</span><label class="dispute-file-button" for="user-dispute-images">选择图片</label><span class="dispute-file-name" id="user-dispute-file-name">尚未选择图片</span></div><input class="dispute-file-input" id="user-dispute-images" name="evidence_images" type="file" accept="image/jpeg,image/png,image/webp" multiple></div><small class="dispute-hint">支持 JPG、PNG、WebP，单张不超过 5MB</small><div class="dispute-previews" id="user-dispute-previews"></div></div>
-      <div class="dispute-field"><label for="user-dispute-details">纠纷详情 <em>*</em></label><textarea class="dispute-details" id="user-dispute-details" name="details" minlength="5" maxlength="1200" required placeholder="请说明售后处理经过、双方分歧、相关事实，以及希望平台协助的内容（至少 5 字）"></textarea><small class="dispute-hint"><span id="user-dispute-count">0</span>/1200 字</small></div>
-      <footer class="dispute-footer"><button type="button" class="dispute-cancel">取消</button><button type="submit" class="dispute-submit">确认提交</button></footer>
-    </form>
-  </section></div>
-  <script>
-  (function(){var mask=document.getElementById('user-dispute-mask'),form=document.getElementById('user-dispute-form'),images=document.getElementById('user-dispute-images'),fileName=document.getElementById('user-dispute-file-name'),previews=document.getElementById('user-dispute-previews'),details=document.getElementById('user-dispute-details'),count=document.getElementById('user-dispute-count');if(!mask)return;function close(){mask.classList.remove('open');mask.setAttribute('aria-hidden','true');document.body.style.overflow=''}function resizeDetails(){details.style.height='auto';details.style.height=Math.max(72,details.scrollHeight)+'px'}document.querySelectorAll('.user-dispute-open').forEach(function(button){button.addEventListener('click',function(){form.action=button.dataset.disputeUrl;form.reset();previews.innerHTML='';fileName.textContent='尚未选择图片';count.textContent='0';details.style.height='auto';mask.classList.add('open');mask.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';document.getElementById('user-dispute-category').focus()})});mask.querySelector('.dispute-close').addEventListener('click',close);mask.querySelector('.dispute-cancel').addEventListener('click',close);mask.addEventListener('click',function(event){if(event.target===mask)close()});document.addEventListener('keydown',function(event){if(event.key==='Escape'&&mask.classList.contains('open'))close()});details.addEventListener('input',function(){count.textContent=details.value.length;resizeDetails()});images.addEventListener('change',function(){previews.innerHTML='';var files=Array.from(images.files||[]);if(files.length>3){alert('最多上传 3 张图片');images.value='';fileName.textContent='尚未选择图片';return}for(var i=0;i<files.length;i++){if(files[i].size>5*1024*1024){alert('每张图片不能超过 5MB');images.value='';fileName.textContent='尚未选择图片';previews.innerHTML='';return}if(!/^image\/(jpeg|png|webp)$/.test(files[i].type)){alert('请选择 JPG、PNG 或 WebP 图片');images.value='';fileName.textContent='尚未选择图片';previews.innerHTML='';return}var img=document.createElement('img');img.className='dispute-preview';img.alt='争议证据预览';img.src=URL.createObjectURL(files[i]);previews.appendChild(img)}fileName.textContent=files.length?('已选择 '+files.length+' 张图片'):'尚未选择图片'});form.addEventListener('submit',function(event){if(details.value.trim().length<5){event.preventDefault();details.focus();alert('请至少填写 5 个字的纠纷详情')}})})();
-  </script>
 {% endblock %}

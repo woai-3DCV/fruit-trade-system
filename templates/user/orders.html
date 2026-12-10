@@ -61,14 +61,7 @@
       {% set status_style = {'待支付':'#faad14','待发货':'#1890ff','运输中':'#722ed1','已完成':'#52c41a','已取消':'#999'} %}
       <span style="font-size:14px;font-weight:bold;color:{{ status_style.get(o.status,'#999') }};">{{ o.status }}</span>
       <button type="button" class="btn btn-outline order-detail-btn" data-id="{{ o.id }}" style="padding:4px 10px;font-size:12px;">查看详情</button>
-      {% if aftersale_by_order.get(o.id) %}
-        {% if aftersale_by_order[o.id].status == '待处理' %}
-        <span style="font-size:12px;font-weight:bold;color:#d48806;background:#fff7e6;padding:5px 10px;border-radius:14px;">售后待处理</span>
-        {% else %}
-        <span style="font-size:12px;font-weight:bold;color:#389e0d;background:#f0f9eb;padding:5px 10px;border-radius:14px;">售后已处理</span>
-        {% endif %}
-      {% endif %}
-      {% if o.status in ('已完成','待发货','运输中') and not aftersale_by_order.get(o.id) %}
+      {% if o.status in ('已完成','待发货','运输中') %}
       <button type="button" class="btn btn-outline aftersale-btn" data-id="{{ o.id }}" data-name="{{ o.fruit.name }}" style="padding:4px 10px;font-size:12px;">申请售后</button>
       {% endif %}
     </div>
