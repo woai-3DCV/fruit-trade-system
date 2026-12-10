@@ -7,13 +7,16 @@
 app/__init__.py 和 app/models.py 是共享文件，不能修改。
 所有样式引用 static/style.css，不要自己写配色/按钮样式。
 """
-from flask import Blueprint, render_template, request, redirect, url_for, session, flash
+from flask import Blueprint, current_app, render_template, request, redirect, url_for, flash
 from datetime import datetime, timedelta, date
 from sqlalchemy import func
 import math
 
+from app.auth import activate_role_session
+from app.merchant.services import submit_aftersale_dispute
+
 from app.models import (
-    db, User, Fruit, FruitBatch, Order, AfterSale, Logistics, Message,
+    db, User, Fruit, FruitBatch, Order, AfterSale, Complaint, Logistics, Message,
     Review, SeckillActivity,
 )
 
@@ -55,10 +58,7 @@ def _parse_dt(s):
 
 def _merchant_id():
     """当前商家 user_id；未登录或身份不符返回 None。"""
-    mid = session.get("user_id")
-    if mid is None or session.get("role") != "merchant":
-        return None
-    return mid
+    return activate_role_session("merchant")
 
 
 def _require_merchant():
@@ -853,6 +853,20 @@ def aftersale_list():
         q = q.filter(AfterSale.status == status)
     records = q.order_by(AfterSale.created_at.desc()).all()
 
+    submitted_disputes = {}
+    for complaint in Complaint.query.filter_by(user_id=mid).filter(
+        Complaint.content.like("【售后争议#%")
+    ).order_by(Complaint.id.desc()).all():
+        marker = complaint.content.split("】", 1)[0].removeprefix("【售后争议#")
+        if marker.isdigit():
+            after_sale_id = int(marker)
+            entry = submitted_disputes.setdefault(after_sale_id, {
+                "status": complaint.status,
+                "resolution": complaint.content.partition("【平台处理】")[2],
+                "count": 0,
+            })
+            entry["count"] += 1
+
     status_counts = {}
     for s in ["待处理", "已同意", "已拒绝", "已完成"]:
         status_counts[s] = AfterSale.query.join(Order).join(Fruit).filter(
@@ -861,7 +875,31 @@ def aftersale_list():
     return render_template(
         "merchant/aftersale.html",
         records=records, current_status=status, status_counts=status_counts,
+        submitted_disputes=submitted_disputes,
     )
+
+
+@merchant_bp.route("/aftersale/<int:as_id>/dispute", methods=["POST"])
+def aftersale_dispute(as_id):
+    mid = _require_merchant()
+    if mid is None:
+        return redirect(url_for("auth.login"))
+    record = AfterSale.query.join(Order).join(Fruit).filter(AfterSale.id == as_id, Fruit.merchant_id == mid).first_or_404()
+    if record.status not in ("已同意", "已拒绝", "已完成"):
+        flash("售后尚未处理完成，暂不能提交平台投诉", "error")
+        return redirect(url_for("merchant.aftersale_list"))
+    try:
+        submit_aftersale_dispute(
+            mid, record.id, request.form.get("category"),
+            request.form.get("details"), request.files.getlist("evidence_images"),
+        )
+        flash("平台投诉已提交，管理员将查看证据并处理", "success")
+    except ValueError as exc:
+        flash(str(exc), "error")
+    except Exception:
+        current_app.logger.exception("商家售后争议提交失败")
+        flash("平台投诉提交失败，请稍后重试", "error")
+    return redirect(url_for("merchant.aftersale_list"))
 
 
 # ============================================================

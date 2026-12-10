@@ -1,0 +1,1292 @@
+<mxfile host="app.diagrams.net" pages="12">
+  <diagram id="dfd0" name="0层数据流图">
+    <mxGraphModel dx="1336" dy="848" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="750" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="fOoV5Du47Uwy4J9k92yA-5" edge="1" parent="1" source="fOoV5Du47Uwy4J9k92yA-1" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.027;exitY=0.621;exitDx=0;exitDy=0;entryX=1;entryY=0.75;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;elbow=vertical;exitPerimeter=0;" target="fOoV5Du47Uwy4J9k92yA-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="fOoV5Du47Uwy4J9k92yA-6" connectable="0" parent="fOoV5Du47Uwy4J9k92yA-5" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="&lt;font style=&quot;font-size: 12px;&quot;&gt;资质审核结果&lt;/font&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.0571" y="2" as="geometry">
+            <mxPoint x="-3" y="8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fOoV5Du47Uwy4J9k92yA-10" edge="1" parent="1" source="fOoV5Du47Uwy4J9k92yA-1" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;elbow=vertical;" target="fOoV5Du47Uwy4J9k92yA-8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="fOoV5Du47Uwy4J9k92yA-11" connectable="0" parent="fOoV5Du47Uwy4J9k92yA-10" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontStyle,labelBorderWidth,labelPadding;labelPadding=0 4;labelBorderColor=none;labelBackgroundColor=none;" value="&lt;font style=&quot;font-size: 12px;&quot;&gt;待审核资质、账号列表、&lt;/font&gt;&lt;div&gt;&lt;font style=&quot;font-size: 12px;&quot;&gt;投诉列表&lt;/font&gt;&lt;span style=&quot;font-size: 12px; background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;、运营指标&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.0112" y="-1" as="geometry">
+            <mxPoint x="-28" y="-29" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fOoV5Du47Uwy4J9k92yA-14" edge="1" parent="1" source="fOoV5Du47Uwy4J9k92yA-1" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.983;exitY=0.628;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;elbow=vertical;exitPerimeter=0;" target="fOoV5Du47Uwy4J9k92yA-9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="fOoV5Du47Uwy4J9k92yA-15" connectable="0" parent="fOoV5Du47Uwy4J9k92yA-14" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontColor,fontStyle,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;labelPadding=0 4;fontSize=12;" value="投诉处理状态" vertex="1">
+          <mxGeometry relative="1" x="0.0185" y="2" as="geometry">
+            <mxPoint x="11" y="-18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fOoV5Du47Uwy4J9k92yA-1" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;aspect=fixed;" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;水果交易平台&lt;/font&gt;&lt;div&gt;&lt;font style=&quot;font-size: 14px;&quot;&gt;管理端&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="110" width="110" x="465" y="312.5" as="geometry" />
+        </mxCell>
+        <mxCell id="fOoV5Du47Uwy4J9k92yA-2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;商家&lt;/font&gt;" vertex="1">
+          <mxGeometry height="45" width="90" x="240" y="345" as="geometry" />
+        </mxCell>
+        <mxCell id="fOoV5Du47Uwy4J9k92yA-3" edge="1" parent="1" source="fOoV5Du47Uwy4J9k92yA-2" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0.02;entryY=0.412;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;elbow=vertical;" target="fOoV5Du47Uwy4J9k92yA-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="fOoV5Du47Uwy4J9k92yA-4" connectable="0" parent="fOoV5Du47Uwy4J9k92yA-3" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="&lt;font style=&quot;font-size: 12px;&quot;&gt;资质申请&lt;/font&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.091" y="1" as="geometry">
+            <mxPoint x="4" y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fOoV5Du47Uwy4J9k92yA-8" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;平台管理员&lt;/font&gt;" vertex="1">
+          <mxGeometry height="45" width="90" x="740" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="fOoV5Du47Uwy4J9k92yA-16" edge="1" parent="1" source="fOoV5Du47Uwy4J9k92yA-9" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.75;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;elbow=vertical;entryX=0.922;entryY=0.817;entryDx=0;entryDy=0;entryPerimeter=0;" target="fOoV5Du47Uwy4J9k92yA-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="fOoV5Du47Uwy4J9k92yA-17" connectable="0" parent="fOoV5Du47Uwy4J9k92yA-16" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontColor,fontStyle,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;labelPadding=0 4;fontSize=12;" value="投诉内容" vertex="1">
+          <mxGeometry relative="1" x="0.1006" y="-1" as="geometry">
+            <mxPoint y="24" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fOoV5Du47Uwy4J9k92yA-9" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;span style=&quot;font-size: 14px;&quot;&gt;消费者&lt;/span&gt;" vertex="1">
+          <mxGeometry height="45" width="90" x="740" y="435" as="geometry" />
+        </mxCell>
+        <mxCell id="fOoV5Du47Uwy4J9k92yA-12" edge="1" parent="1" source="fOoV5Du47Uwy4J9k92yA-8" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.75;exitDx=0;exitDy=0;entryX=0.956;entryY=0.311;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;elbow=vertical;" target="fOoV5Du47Uwy4J9k92yA-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="fOoV5Du47Uwy4J9k92yA-13" connectable="0" parent="fOoV5Du47Uwy4J9k92yA-12" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="&lt;font style=&quot;font-size: 12px;&quot;&gt;审核资质、管理账号、&lt;/font&gt;&lt;div&gt;&lt;font style=&quot;font-size: 12px;&quot;&gt;处理投诉、查看运营指标&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.1009" y="-4" as="geometry">
+            <mxPoint x="28" y="42" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="dfd1" name="1层数据流图">
+    <mxGraphModel dx="1113" dy="704" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="800" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="e1" edge="1" parent="1" source="dLtUIBvPnpXonSG28hmi-9" style="html=1;endArrow=block;endFill=1;strokeColor=#111111;fontColor=#111111;entryX=0.5;entryY=1;entryDx=0;entryDy=0;exitX=0.2;exitY=0.25;exitDx=0;exitDy=0;exitPerimeter=0;rounded=0;curved=0;" target="dLtUIBvPnpXonSG28hmi-1" value="审核决定">
+          <mxGeometry relative="1" x="0.1954" y="10" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="140" y="220" />
+              <mxPoint x="455" y="220" />
+            </Array>
+            <mxPoint x="189.76744186046517" y="320" as="sourcePoint" />
+            <mxPoint x="382.72269249614806" y="174.43726706430937" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="dLtUIBvPnpXonSG28hmi-9" style="html=1;endArrow=block;endFill=1;strokeColor=#111111;fontColor=#111111;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0.035;entryY=0.386;entryDx=0;entryDy=0;entryPerimeter=0;" target="dLtUIBvPnpXonSG28hmi-3" value="查询及启停操作">
+          <mxGeometry relative="1" x="0.0355" y="10" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="370" y="370" />
+            </Array>
+            <mxPoint x="210" y="338.42105263157896" as="sourcePoint" />
+            <mxPoint x="450" y="290" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="dLtUIBvPnpXonSG28hmi-9" style="html=1;endArrow=block;endFill=1;strokeColor=#111111;fontColor=#111111;exitX=0.5;exitY=1;exitDx=0;exitDy=0;rounded=0;curved=0;" target="dLtUIBvPnpXonSG28hmi-2" value="投诉处理操作">
+          <mxGeometry relative="1" x="0.156" y="10" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="170" y="500" />
+              <mxPoint x="455" y="500" />
+            </Array>
+            <mxPoint x="208.9655172413793" y="380" as="sourcePoint" />
+            <mxPoint x="460" y="500" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e16" edge="1" parent="1" source="dWHAu_84Rd4yqMk2pB8S-22" style="html=1;endArrow=block;endFill=1;strokeColor=#111111;fontColor=#111111;exitX=1.001;exitY=0.585;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;rounded=0;curved=0;" target="dWHAu_84Rd4yqMk2pB8S-1" value="资质统计数据">
+          <mxGeometry relative="1" x="-0.2041" y="13" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1015" y="143.4" />
+            </Array>
+            <mxPoint x="718.1111111111111" y="150" as="sourcePoint" />
+            <mxPoint x="873.3403714528481" y="292.3527697866075" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dLtUIBvPnpXonSG28hmi-7" edge="1" parent="1" source="dLtUIBvPnpXonSG28hmi-1" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.019;exitY=0.573;exitDx=0;exitDy=0;entryX=1;entryY=0.75;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;elbow=vertical;exitPerimeter=0;" target="dLtUIBvPnpXonSG28hmi-4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dLtUIBvPnpXonSG28hmi-8" connectable="0" parent="dLtUIBvPnpXonSG28hmi-7" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="审核结果" vertex="1">
+          <mxGeometry relative="1" x="-0.1771" y="1" as="geometry">
+            <mxPoint x="-12" y="12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dLtUIBvPnpXonSG28hmi-1" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;aspect=fixed;" value="1&amp;nbsp;&lt;div&gt;商家资质审核&lt;/div&gt;" vertex="1">
+          <mxGeometry height="90" width="90" x="410" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="dWHAu_84Rd4yqMk2pB8S-15" edge="1" parent="1" source="dLtUIBvPnpXonSG28hmi-2" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.667;exitDx=0;exitDy=0;entryX=1;entryY=0.75;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;elbow=vertical;exitPerimeter=0;" target="dWHAu_84Rd4yqMk2pB8S-12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dWHAu_84Rd4yqMk2pB8S-16" connectable="0" parent="dWHAu_84Rd4yqMk2pB8S-15" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="投诉处理状态" vertex="1">
+          <mxGeometry relative="1" x="0.1634" y="-3" as="geometry">
+            <mxPoint x="12" y="13" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dLtUIBvPnpXonSG28hmi-2" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;aspect=fixed;" value="3&lt;br&gt;&lt;div&gt;投诉处理&lt;/div&gt;" vertex="1">
+          <mxGeometry height="90" width="90" x="410" y="570" as="geometry" />
+        </mxCell>
+        <mxCell id="dWHAu_84Rd4yqMk2pB8S-2" edge="1" parent="1" source="dLtUIBvPnpXonSG28hmi-3" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.611;exitDx=0;exitDy=0;entryX=1;entryY=0.75;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;elbow=vertical;exitPerimeter=0;" target="dLtUIBvPnpXonSG28hmi-9">
+          <mxGeometry relative="1" x="0.1837" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dWHAu_84Rd4yqMk2pB8S-3" connectable="0" parent="dWHAu_84Rd4yqMk2pB8S-2" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="账号列表与操作结果" vertex="1">
+          <mxGeometry relative="1" x="0.3708" y="-3" as="geometry">
+            <mxPoint x="40" y="13" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dLtUIBvPnpXonSG28hmi-3" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;aspect=fixed;" value="&lt;br&gt;&lt;div&gt;2&lt;/div&gt;&lt;div&gt;用户账号管理&lt;br&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="90" width="90" x="410" y="335" as="geometry" />
+        </mxCell>
+        <mxCell id="dLtUIBvPnpXonSG28hmi-5" edge="1" parent="1" source="dLtUIBvPnpXonSG28hmi-4" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.25;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;elbow=vertical;entryX=0.053;entryY=0.34;entryDx=0;entryDy=0;entryPerimeter=0;" target="dLtUIBvPnpXonSG28hmi-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dLtUIBvPnpXonSG28hmi-6" connectable="0" parent="dLtUIBvPnpXonSG28hmi-5" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="资质申请" vertex="1">
+          <mxGeometry relative="1" x="0.2117" y="-3" as="geometry">
+            <mxPoint x="-14" y="-13" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dLtUIBvPnpXonSG28hmi-4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="商家" vertex="1">
+          <mxGeometry height="40" width="100" x="120" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="dLtUIBvPnpXonSG28hmi-9" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="平台管理员" vertex="1">
+          <mxGeometry height="40" width="100" x="120" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="dWHAu_84Rd4yqMk2pB8S-28" edge="1" parent="1" source="dWHAu_84Rd4yqMk2pB8S-1" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=1;exitDx=0;exitDy=0;entryX=0.75;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;elbow=vertical;" target="dLtUIBvPnpXonSG28hmi-9">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="195" y="276.82" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dWHAu_84Rd4yqMk2pB8S-30" connectable="0" parent="dWHAu_84Rd4yqMk2pB8S-28" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="平台运营指标" vertex="1">
+          <mxGeometry relative="1" x="-0.1976" y="-1" as="geometry">
+            <mxPoint x="-1" y="14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dWHAu_84Rd4yqMk2pB8S-1" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;aspect=fixed;" value="4&lt;div&gt;经营数据汇总&lt;/div&gt;" vertex="1">
+          <mxGeometry height="90" width="90" x="970" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="dWHAu_84Rd4yqMk2pB8S-4" parent="1" style="shape=partialRectangle;whiteSpace=wrap;html=1;left=0;right=0;fillColor=none;" value="用户账号表 F2" vertex="1">
+          <mxGeometry height="40" width="120" x="600" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="dWHAu_84Rd4yqMk2pB8S-6" edge="1" parent="1" source="dLtUIBvPnpXonSG28hmi-3" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.98;exitY=0.399;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;elbow=vertical;exitPerimeter=0;">
+          <mxGeometry relative="1" x="0.0085" as="geometry">
+            <Array as="points">
+              <mxPoint x="590" y="370.91" />
+            </Array>
+            <mxPoint x="597.36" y="370.91" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dWHAu_84Rd4yqMk2pB8S-9" connectable="0" parent="dWHAu_84Rd4yqMk2pB8S-6" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="账号资料与状态" vertex="1">
+          <mxGeometry relative="1" x="0.1093" y="1" as="geometry">
+            <mxPoint x="-3" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dWHAu_84Rd4yqMk2pB8S-10" edge="1" parent="1" source="dWHAu_84Rd4yqMk2pB8S-4" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.864;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.986;entryY=0.662;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;elbow=vertical;" target="dLtUIBvPnpXonSG28hmi-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dWHAu_84Rd4yqMk2pB8S-11" connectable="0" parent="dWHAu_84Rd4yqMk2pB8S-10" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="账号信息" vertex="1">
+          <mxGeometry relative="1" x="0.0654" y="-1" as="geometry">
+            <mxPoint x="5" y="17" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dWHAu_84Rd4yqMk2pB8S-13" edge="1" parent="1" source="dWHAu_84Rd4yqMk2pB8S-12" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=-0.014;entryY=0.439;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;elbow=vertical;entryPerimeter=0;" target="dLtUIBvPnpXonSG28hmi-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dWHAu_84Rd4yqMk2pB8S-14" connectable="0" parent="dWHAu_84Rd4yqMk2pB8S-13" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;rotation=0;" value="投诉内容" vertex="1">
+          <mxGeometry relative="1" x="-0.2679" y="3" as="geometry">
+            <mxPoint x="21" y="-7" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dWHAu_84Rd4yqMk2pB8S-12" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="用户" vertex="1">
+          <mxGeometry height="40" width="100" x="120" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="dWHAu_84Rd4yqMk2pB8S-32" edge="1" parent="1" source="dWHAu_84Rd4yqMk2pB8S-17" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1.028;exitY=0.464;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;elbow=vertical;" target="dWHAu_84Rd4yqMk2pB8S-1">
+          <mxGeometry relative="1" x="-0.0381" as="geometry">
+            <Array as="points">
+              <mxPoint x="1015" y="610" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dWHAu_84Rd4yqMk2pB8S-37" connectable="0" parent="dWHAu_84Rd4yqMk2pB8S-32" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="投诉统计数据" vertex="1">
+          <mxGeometry relative="1" x="-0.5466" y="-1" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dWHAu_84Rd4yqMk2pB8S-17" parent="1" style="shape=partialRectangle;whiteSpace=wrap;html=1;left=0;right=0;fillColor=none;" value="投诉记录表 F3" vertex="1">
+          <mxGeometry height="40" width="120" x="602" y="590" as="geometry" />
+        </mxCell>
+        <mxCell id="dWHAu_84Rd4yqMk2pB8S-18" edge="1" parent="1" source="dLtUIBvPnpXonSG28hmi-2" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.975;exitY=0.343;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;elbow=vertical;exitPerimeter=0;">
+          <mxGeometry relative="1" x="0.0085" as="geometry">
+            <Array as="points">
+              <mxPoint x="592" y="600.9100000000001" />
+            </Array>
+            <mxPoint x="500" y="601" as="sourcePoint" />
+            <mxPoint x="599.36" y="600.9100000000001" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dWHAu_84Rd4yqMk2pB8S-19" connectable="0" parent="dWHAu_84Rd4yqMk2pB8S-18" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="投诉记录与状态" vertex="1">
+          <mxGeometry relative="1" x="0.1093" y="1" as="geometry">
+            <mxPoint x="-3" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dWHAu_84Rd4yqMk2pB8S-20" edge="1" parent="1" source="dWHAu_84Rd4yqMk2pB8S-17" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.864;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.993;entryY=0.601;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;elbow=vertical;" target="dLtUIBvPnpXonSG28hmi-2">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="501" y="625" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dWHAu_84Rd4yqMk2pB8S-21" connectable="0" parent="dWHAu_84Rd4yqMk2pB8S-20" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="投诉信息" vertex="1">
+          <mxGeometry relative="1" x="0.0654" y="-1" as="geometry">
+            <mxPoint x="5" y="17" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dWHAu_84Rd4yqMk2pB8S-22" parent="1" style="shape=partialRectangle;whiteSpace=wrap;html=1;left=0;right=0;fillColor=none;" value="商家资质表 F1" vertex="1">
+          <mxGeometry height="40" width="120" x="600" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="dWHAu_84Rd4yqMk2pB8S-23" edge="1" parent="1" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.98;exitY=0.399;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;elbow=vertical;exitPerimeter=0;">
+          <mxGeometry relative="1" x="0.0085" as="geometry">
+            <Array as="points">
+              <mxPoint x="590" y="130.91000000000003" />
+            </Array>
+            <mxPoint x="498" y="131" as="sourcePoint" />
+            <mxPoint x="597.36" y="130.91000000000003" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dWHAu_84Rd4yqMk2pB8S-24" connectable="0" parent="dWHAu_84Rd4yqMk2pB8S-23" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="申请与审核状态" vertex="1">
+          <mxGeometry relative="1" x="0.1093" y="1" as="geometry">
+            <mxPoint x="-3" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dWHAu_84Rd4yqMk2pB8S-25" edge="1" parent="1" source="dWHAu_84Rd4yqMk2pB8S-22" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.864;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.986;entryY=0.662;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;elbow=vertical;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="499" y="155" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dWHAu_84Rd4yqMk2pB8S-26" connectable="0" parent="dWHAu_84Rd4yqMk2pB8S-25" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="资质资料" vertex="1">
+          <mxGeometry relative="1" x="0.0654" y="-1" as="geometry">
+            <mxPoint x="5" y="17" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dWHAu_84Rd4yqMk2pB8S-27" edge="1" parent="1" source="dLtUIBvPnpXonSG28hmi-9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;elbow=vertical;curved=0;" target="dWHAu_84Rd4yqMk2pB8S-1">
+          <mxGeometry relative="1" x="0.0307" as="geometry">
+            <Array as="points">
+              <mxPoint x="170" y="245" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dWHAu_84Rd4yqMk2pB8S-29" connectable="0" parent="dWHAu_84Rd4yqMk2pB8S-27" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="查看统计" vertex="1">
+          <mxGeometry relative="1" x="0.3007" y="-1" as="geometry">
+            <mxPoint x="-20" y="-16" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dWHAu_84Rd4yqMk2pB8S-33" edge="1" parent="1" source="dWHAu_84Rd4yqMk2pB8S-4" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1.007;exitY=0.437;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.302;entryY=0.984;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;elbow=vertical;" target="dWHAu_84Rd4yqMk2pB8S-1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="997.18" y="380" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dWHAu_84Rd4yqMk2pB8S-36" connectable="0" parent="dWHAu_84Rd4yqMk2pB8S-33" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="账号统计数据" vertex="1">
+          <mxGeometry relative="1" x="-0.3001" y="2" as="geometry">
+            <mxPoint x="10" y="-7" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dWHAu_84Rd4yqMk2pB8S-35" edge="1" parent="1" source="dWHAu_84Rd4yqMk2pB8S-34" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1.016;exitY=0.64;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;elbow=vertical;" target="dWHAu_84Rd4yqMk2pB8S-1">
+          <mxGeometry relative="1" x="-0.0027" as="geometry">
+            <Array as="points">
+              <mxPoint x="1080" y="705.6" />
+              <mxPoint x="1080" y="245" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dWHAu_84Rd4yqMk2pB8S-39" connectable="0" parent="dWHAu_84Rd4yqMk2pB8S-35" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="订单统计数据" vertex="1">
+          <mxGeometry relative="1" x="-0.6519" y="5" as="geometry">
+            <mxPoint y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dWHAu_84Rd4yqMk2pB8S-34" parent="1" style="shape=partialRectangle;whiteSpace=wrap;html=1;left=0;right=0;fillColor=none;" value="订单记录表 F4" vertex="1">
+          <mxGeometry height="40" width="120" x="602" y="680" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="dfd2q" name="2层数据流图-资质审核">
+    <mxGraphModel dx="772" dy="488" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="800" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="Yq_Ghx6381JR69Cl7Cw4-2" edge="1" parent="1" source="h9V6_YgJIsmkSJOFJR5v-1" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;elbow=vertical;" target="h9V6_YgJIsmkSJOFJR5v-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Yq_Ghx6381JR69Cl7Cw4-3" connectable="0" parent="Yq_Ghx6381JR69Cl7Cw4-2" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="资质审核结果" vertex="1">
+          <mxGeometry relative="1" x="0.1103" y="3" as="geometry">
+            <mxPoint x="42" y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="h9V6_YgJIsmkSJOFJR5v-1" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;aspect=fixed;" value="1.3&amp;nbsp;&lt;div&gt;校验并提交审核&lt;/div&gt;" vertex="1">
+          <mxGeometry height="90" width="90" x="280" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="Zz2eyz3OUut9vN4TaLLg-13" edge="1" parent="1" source="h9V6_YgJIsmkSJOFJR5v-2" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;elbow=vertical;" target="Yq_Ghx6381JR69Cl7Cw4-4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Zz2eyz3OUut9vN4TaLLg-14" connectable="0" parent="Zz2eyz3OUut9vN4TaLLg-13" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="资质申请" vertex="1">
+          <mxGeometry relative="1" x="-0.1358" y="1" as="geometry">
+            <mxPoint x="34" y="6" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="h9V6_YgJIsmkSJOFJR5v-2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="商家" vertex="1">
+          <mxGeometry height="40" width="90" x="280" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="Yq_Ghx6381JR69Cl7Cw4-4" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;aspect=fixed;" value="1.1&lt;div&gt;接收资质申请&lt;/div&gt;" vertex="1">
+          <mxGeometry height="90" width="90" x="280" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="Zz2eyz3OUut9vN4TaLLg-1" parent="1" style="shape=partialRectangle;whiteSpace=wrap;html=1;left=0;right=0;fillColor=none;" value="商家资质表 F1" vertex="1">
+          <mxGeometry height="40" width="120" x="515" y="495" as="geometry" />
+        </mxCell>
+        <mxCell id="Zz2eyz3OUut9vN4TaLLg-2" edge="1" parent="1" source="Yq_Ghx6381JR69Cl7Cw4-4" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.962;exitY=0.66;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;elbow=vertical;exitPerimeter=0;entryX=-0.017;entryY=0.866;entryDx=0;entryDy=0;entryPerimeter=0;" target="Zz2eyz3OUut9vN4TaLLg-1">
+          <mxGeometry relative="1" x="-0.1908" as="geometry">
+            <Array as="points" />
+            <mxPoint x="370.00000000000006" y="535" as="sourcePoint" />
+            <mxPoint x="482.34" y="533.26" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Zz2eyz3OUut9vN4TaLLg-3" connectable="0" parent="Zz2eyz3OUut9vN4TaLLg-2" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="新增待审核资质记录" vertex="1">
+          <mxGeometry relative="1" x="-0.1158" y="1" as="geometry">
+            <mxPoint x="10" y="-13" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Zz2eyz3OUut9vN4TaLLg-7" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;aspect=fixed;" value="1.2&lt;div&gt;查询并展示申请&lt;/div&gt;" vertex="1">
+          <mxGeometry height="90" width="90" x="800" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="Zz2eyz3OUut9vN4TaLLg-8" edge="1" parent="1" source="Zz2eyz3OUut9vN4TaLLg-1" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1.004;exitY=0.266;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.038;entryY=0.285;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;elbow=vertical;" target="Zz2eyz3OUut9vN4TaLLg-7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Zz2eyz3OUut9vN4TaLLg-9" connectable="0" parent="Zz2eyz3OUut9vN4TaLLg-8" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="商家信息及审核状态" vertex="1">
+          <mxGeometry relative="1" x="0.0492" as="geometry">
+            <mxPoint y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Zz2eyz3OUut9vN4TaLLg-10" edge="1" parent="1" source="Zz2eyz3OUut9vN4TaLLg-7" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1.032;entryY=0.727;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;elbow=vertical;" target="Zz2eyz3OUut9vN4TaLLg-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Zz2eyz3OUut9vN4TaLLg-11" connectable="0" parent="Zz2eyz3OUut9vN4TaLLg-10" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="待审申请查询" vertex="1">
+          <mxGeometry relative="1" x="-0.0566" as="geometry">
+            <mxPoint y="10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Zz2eyz3OUut9vN4TaLLg-20" edge="1" parent="1" source="Zz2eyz3OUut9vN4TaLLg-15" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=1.001;entryY=0.327;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;elbow=vertical;entryPerimeter=0;" target="h9V6_YgJIsmkSJOFJR5v-1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="845" y="210" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Zz2eyz3OUut9vN4TaLLg-21" connectable="0" parent="Zz2eyz3OUut9vN4TaLLg-20" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="通过/驳回申请" vertex="1">
+          <mxGeometry relative="1" x="0.1355" y="-1" as="geometry">
+            <mxPoint x="-21" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Zz2eyz3OUut9vN4TaLLg-15" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="平台管理员" vertex="1">
+          <mxGeometry height="40" width="90" x="800" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="Zz2eyz3OUut9vN4TaLLg-16" edge="1" parent="1" source="Zz2eyz3OUut9vN4TaLLg-15" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.372;exitY=1.05;exitDx=0;exitDy=0;entryX=0.366;entryY=0.014;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;elbow=vertical;exitPerimeter=0;" target="Zz2eyz3OUut9vN4TaLLg-7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Zz2eyz3OUut9vN4TaLLg-18" connectable="0" parent="Zz2eyz3OUut9vN4TaLLg-16" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontColor,fontStyle,textOpacity,labelBorderColor,labelBorderWidth,labelPadding;labelPadding=0 4;labelBackgroundColor=none;" value="打开待审核列表" vertex="1">
+          <mxGeometry relative="1" x="-0.1633" y="-2" as="geometry">
+            <mxPoint x="-41" y="6" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Zz2eyz3OUut9vN4TaLLg-17" edge="1" parent="1" source="Zz2eyz3OUut9vN4TaLLg-7" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.635;exitY=0.009;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;elbow=vertical;exitPerimeter=0;entryX=0.627;entryY=1.069;entryDx=0;entryDy=0;entryPerimeter=0;" target="Zz2eyz3OUut9vN4TaLLg-15">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="837.15" y="380" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Zz2eyz3OUut9vN4TaLLg-19" connectable="0" parent="Zz2eyz3OUut9vN4TaLLg-17" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="待审核申请列表" vertex="1">
+          <mxGeometry relative="1" x="0.0918" as="geometry">
+            <mxPoint x="43" y="4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Zz2eyz3OUut9vN4TaLLg-23" edge="1" parent="1" source="h9V6_YgJIsmkSJOFJR5v-1" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1.001;exitY=0.581;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;elbow=vertical;exitPerimeter=0;" target="Zz2eyz3OUut9vN4TaLLg-1">
+          <mxGeometry relative="1" x="0.0016" as="geometry">
+            <Array as="points">
+              <mxPoint x="575" y="232.29000000000002" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Zz2eyz3OUut9vN4TaLLg-24" connectable="0" parent="Zz2eyz3OUut9vN4TaLLg-23" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="资质状态更新" vertex="1">
+          <mxGeometry relative="1" x="0.4044" y="1" as="geometry">
+            <mxPoint x="44" y="-5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="dfd2c" name="2层数据流图-投诉处理">
+    <mxGraphModel dx="1113" dy="704" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="800" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="CoSw7cdK9F-NY-0XcGQP-25" edge="1" parent="1" source="CoSw7cdK9F-NY-0XcGQP-27" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;elbow=vertical;" target="CoSw7cdK9F-NY-0XcGQP-30">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="CoSw7cdK9F-NY-0XcGQP-26" connectable="0" parent="CoSw7cdK9F-NY-0XcGQP-25" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="处理状态" vertex="1">
+          <mxGeometry relative="1" x="0.1103" y="3" as="geometry">
+            <mxPoint x="42" y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CoSw7cdK9F-NY-0XcGQP-27" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;aspect=fixed;" value="3.3&lt;div&gt;更新投诉状态&lt;/div&gt;" vertex="1">
+          <mxGeometry height="90" width="90" x="295" y="205" as="geometry" />
+        </mxCell>
+        <mxCell id="CoSw7cdK9F-NY-0XcGQP-28" edge="1" parent="1" source="CoSw7cdK9F-NY-0XcGQP-30" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;elbow=vertical;" target="CoSw7cdK9F-NY-0XcGQP-31">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="CoSw7cdK9F-NY-0XcGQP-29" connectable="0" parent="CoSw7cdK9F-NY-0XcGQP-28" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="投诉内容" vertex="1">
+          <mxGeometry relative="1" x="-0.1358" y="1" as="geometry">
+            <mxPoint x="34" y="6" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CoSw7cdK9F-NY-0XcGQP-30" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="用户" vertex="1">
+          <mxGeometry height="40" width="90" x="295" y="375" as="geometry" />
+        </mxCell>
+        <mxCell id="CoSw7cdK9F-NY-0XcGQP-31" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;aspect=fixed;" value="3.1&lt;div&gt;接收投诉&lt;/div&gt;" vertex="1">
+          <mxGeometry height="90" width="90" x="295" y="495" as="geometry" />
+        </mxCell>
+        <mxCell id="CoSw7cdK9F-NY-0XcGQP-32" parent="1" style="shape=partialRectangle;whiteSpace=wrap;html=1;left=0;right=0;fillColor=none;" value="投诉记录表 F1" vertex="1">
+          <mxGeometry height="40" width="120" x="530" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="CoSw7cdK9F-NY-0XcGQP-33" edge="1" parent="1" source="CoSw7cdK9F-NY-0XcGQP-31" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.962;exitY=0.66;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;elbow=vertical;exitPerimeter=0;entryX=-0.017;entryY=0.866;entryDx=0;entryDy=0;entryPerimeter=0;" target="CoSw7cdK9F-NY-0XcGQP-32">
+          <mxGeometry relative="1" x="-0.1908" as="geometry">
+            <Array as="points" />
+            <mxPoint x="385" y="560" as="sourcePoint" />
+            <mxPoint x="497.3399999999999" y="558.26" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CoSw7cdK9F-NY-0XcGQP-34" connectable="0" parent="CoSw7cdK9F-NY-0XcGQP-33" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="新增待处理投诉记录" vertex="1">
+          <mxGeometry relative="1" x="-0.1158" y="1" as="geometry">
+            <mxPoint x="10" y="-13" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CoSw7cdK9F-NY-0XcGQP-35" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;aspect=fixed;" value="3.2&lt;div&gt;查询并核查投诉&lt;/div&gt;" vertex="1">
+          <mxGeometry height="90" width="90" x="815" y="505" as="geometry" />
+        </mxCell>
+        <mxCell id="CoSw7cdK9F-NY-0XcGQP-36" edge="1" parent="1" source="CoSw7cdK9F-NY-0XcGQP-32" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1.004;exitY=0.266;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.038;entryY=0.285;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;elbow=vertical;" target="CoSw7cdK9F-NY-0XcGQP-35">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="CoSw7cdK9F-NY-0XcGQP-37" connectable="0" parent="CoSw7cdK9F-NY-0XcGQP-36" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="投诉内容、用户标号及状态" vertex="1">
+          <mxGeometry relative="1" x="0.0492" as="geometry">
+            <mxPoint y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CoSw7cdK9F-NY-0XcGQP-38" edge="1" parent="1" source="CoSw7cdK9F-NY-0XcGQP-35" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1.032;entryY=0.727;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;elbow=vertical;" target="CoSw7cdK9F-NY-0XcGQP-32">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="CoSw7cdK9F-NY-0XcGQP-39" connectable="0" parent="CoSw7cdK9F-NY-0XcGQP-38" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="投诉查询请求" vertex="1">
+          <mxGeometry relative="1" x="-0.0566" as="geometry">
+            <mxPoint y="10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CoSw7cdK9F-NY-0XcGQP-40" edge="1" parent="1" source="CoSw7cdK9F-NY-0XcGQP-42" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=1.001;entryY=0.327;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;elbow=vertical;entryPerimeter=0;" target="CoSw7cdK9F-NY-0XcGQP-27">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="860" y="235" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CoSw7cdK9F-NY-0XcGQP-41" connectable="0" parent="CoSw7cdK9F-NY-0XcGQP-40" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="完成投诉处理" vertex="1">
+          <mxGeometry relative="1" x="0.1355" y="-1" as="geometry">
+            <mxPoint x="-21" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CoSw7cdK9F-NY-0XcGQP-42" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="平台管理员" vertex="1">
+          <mxGeometry height="40" width="90" x="815" y="375" as="geometry" />
+        </mxCell>
+        <mxCell id="CoSw7cdK9F-NY-0XcGQP-43" edge="1" parent="1" source="CoSw7cdK9F-NY-0XcGQP-42" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.372;exitY=1.05;exitDx=0;exitDy=0;entryX=0.366;entryY=0.014;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;elbow=vertical;exitPerimeter=0;" target="CoSw7cdK9F-NY-0XcGQP-35">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="CoSw7cdK9F-NY-0XcGQP-44" connectable="0" parent="CoSw7cdK9F-NY-0XcGQP-43" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontColor,fontStyle,textOpacity,labelBorderColor,labelBorderWidth,labelPadding;labelPadding=0 4;labelBackgroundColor=none;" value="查询投诉信息" vertex="1">
+          <mxGeometry relative="1" x="-0.1633" y="-2" as="geometry">
+            <mxPoint x="-41" y="6" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CoSw7cdK9F-NY-0XcGQP-45" edge="1" parent="1" source="CoSw7cdK9F-NY-0XcGQP-35" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.635;exitY=0.009;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;elbow=vertical;exitPerimeter=0;entryX=0.627;entryY=1.069;entryDx=0;entryDy=0;entryPerimeter=0;" target="CoSw7cdK9F-NY-0XcGQP-42">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="852.15" y="405" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CoSw7cdK9F-NY-0XcGQP-46" connectable="0" parent="CoSw7cdK9F-NY-0XcGQP-45" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="投诉信息" vertex="1">
+          <mxGeometry relative="1" x="0.0918" as="geometry">
+            <mxPoint x="43" y="4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CoSw7cdK9F-NY-0XcGQP-47" edge="1" parent="1" source="CoSw7cdK9F-NY-0XcGQP-27" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1.001;exitY=0.581;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;elbow=vertical;exitPerimeter=0;" target="CoSw7cdK9F-NY-0XcGQP-32">
+          <mxGeometry relative="1" x="0.0016" as="geometry">
+            <Array as="points">
+              <mxPoint x="590" y="257.29" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CoSw7cdK9F-NY-0XcGQP-48" connectable="0" parent="CoSw7cdK9F-NY-0XcGQP-47" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="投诉状态更新" vertex="1">
+          <mxGeometry relative="1" x="0.4044" y="1" as="geometry">
+            <mxPoint x="44" y="-5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="uc" name="用例图">
+    <mxGraphModel dx="1336" dy="845" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="800" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="WcLgqtX1aSTDr6f0yPey-1" edge="1" parent="1" source="WcLgqtX1aSTDr6f0yPey-4" style="edgeStyle=none;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.75;exitY=0.1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=14;" target="WcLgqtX1aSTDr6f0yPey-5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="WcLgqtX1aSTDr6f0yPey-2" edge="1" parent="1" source="WcLgqtX1aSTDr6f0yPey-4" style="edgeStyle=none;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=14;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="WcLgqtX1aSTDr6f0yPey-8" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="335" y="409.9999999999998" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="WcLgqtX1aSTDr6f0yPey-3" edge="1" parent="1" source="WcLgqtX1aSTDr6f0yPey-4" style="edgeStyle=none;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=14;" target="WcLgqtX1aSTDr6f0yPey-9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="WcLgqtX1aSTDr6f0yPey-4" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;spacingTop=5;fontSize=14" value="平台管理员" vertex="1">
+          <mxGeometry height="60" width="30" x="270" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="WcLgqtX1aSTDr6f0yPey-5" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="&lt;font style=&quot;font-size: 14px&quot;&gt;查看运营总览&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="110" x="460" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="WcLgqtX1aSTDr6f0yPey-6" edge="1" parent="1" source="WcLgqtX1aSTDr6f0yPey-8" style="edgeStyle=none;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.954;exitY=0.319;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=14;exitPerimeter=0;dashed=1;startArrow=classic;startFill=1;startSize=8;endArrow=none;endFill=0;" target="WcLgqtX1aSTDr6f0yPey-10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="WcLgqtX1aSTDr6f0yPey-7" connectable="0" parent="WcLgqtX1aSTDr6f0yPey-6" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=14;" value="&amp;lt;&amp;lt;extend&amp;gt;&amp;gt;" vertex="1">
+          <mxGeometry relative="1" x="0.2146" y="-2" as="geometry">
+            <mxPoint x="-25" y="-20" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="WcLgqtX1aSTDr6f0yPey-8" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="&lt;span style=&quot;font-size: 14px&quot;&gt;管理用户&lt;/span&gt;&lt;span style=&quot;color: rgba(0 , 0 , 0 , 0) ; font-family: monospace ; font-size: 0px&quot;&gt;%3CmxGraphModel%3E%3Croot%3E%3CmxCell%20id%3D%220%22%2F%3E%3CmxCell%20id%3D%221%22%20parent%3D%220%22%2F%3E%3CmxCell%20id%3D%222%22%20value%3D%22%26lt%3Bfont%20style%3D%26quot%3Bfont-size%3A%2014px%26quot%3B%26gt%3B%E6%9F%A5%E7%9C%8B%E8%BF%90%E8%90%A5%E6%80%BB%E8%A7%88%26lt%3B%2Ffont%26gt%3B%22%20style%3D%22ellipse%3BwhiteSpace%3Dwrap%3Bhtml%3D1%3B%22%20vertex%3D%221%22%20parent%3D%221%22%3E%3CmxGeometry%20x%3D%22310%22%20y%3D%22330%22%20width%3D%22110%22%20height%3D%2260%22%20as%3D%22geometry%22%2F%3E%3C%2FmxCell%3E%3C%2Froot%3E%3C%2FmxGraphModel%3E&lt;/span&gt;&lt;span style=&quot;font-size: 14px&quot;&gt;账&lt;/span&gt;&lt;span style=&quot;color: rgba(0 , 0 , 0 , 0) ; font-family: monospace ; font-size: 0px&quot;&gt;%3CmxGraphModel%3E%3Croot%3E%3CmxCell%20id%3D%220%22%2F%3E%3CmxCell%20id%3D%221%22%20parent%3D%220%22%2F%3E%3CmxCell%20id%3D%222%22%20value%3D%22%26lt%3Bfont%20style%3D%26quot%3Bfont-size%3A%2014px%26quot%3B%26gt%3B%E6%9F%A5%E7%9C%8B%E8%BF%90%E8%90%A5%E6%80%BB%E8%A7%88%26lt%3B%2Ffont%26gt%3B%22%20style%3D%22ellipse%3BwhiteSpace%3Dwrap%3Bhtml%3D1%3B%22%20vertex%3D%221%22%20parent%3D%221%22%3E%3CmxGeometry%20x%3D%22310%22%20y%3D%22330%22%20width%3D%22110%22%20height%3D%2260%22%20as%3D%22geometry%22%2F%3E%3C%2FmxCell%3E%3C%2Froot%3E%3C%2FmxGraphModel%3E&lt;/span&gt;&lt;span style=&quot;font-size: 14px&quot;&gt;号&lt;/span&gt;" vertex="1">
+          <mxGeometry height="60" width="110" x="460" y="324" as="geometry" />
+        </mxCell>
+        <mxCell id="WcLgqtX1aSTDr6f0yPey-9" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="&lt;span style=&quot;font-size: 14px&quot;&gt;审核商家资质&lt;/span&gt;" vertex="1">
+          <mxGeometry height="60" width="110" x="460" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="WcLgqtX1aSTDr6f0yPey-10" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="&lt;span style=&quot;font-size: 14px&quot;&gt;停用/恢复账号&lt;/span&gt;" vertex="1">
+          <mxGeometry height="60" width="120" x="760" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="WcLgqtX1aSTDr6f0yPey-11" edge="1" parent="1" source="WcLgqtX1aSTDr6f0yPey-13" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;dashed=1;" target="WcLgqtX1aSTDr6f0yPey-8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="WcLgqtX1aSTDr6f0yPey-12" connectable="0" parent="WcLgqtX1aSTDr6f0yPey-11" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="&lt;font style=&quot;font-size: 14px&quot;&gt;&amp;lt;&amp;lt;extend&amp;gt;&amp;gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.0935" y="-1" as="geometry">
+            <mxPoint x="6" y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="WcLgqtX1aSTDr6f0yPey-13" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="&lt;span style=&quot;font-size: 14px&quot;&gt;检索账号&lt;/span&gt;" vertex="1">
+          <mxGeometry height="60" width="120" x="760" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="WcLgqtX1aSTDr6f0yPey-14" edge="1" parent="1" source="WcLgqtX1aSTDr6f0yPey-10" style="edgeStyle=none;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;fontSize=14;" target="WcLgqtX1aSTDr6f0yPey-10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="WcLgqtX1aSTDr6f0yPey-15" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="&lt;span style=&quot;font-size: 14px&quot;&gt;处理投诉&lt;/span&gt;" vertex="1">
+          <mxGeometry height="60" width="110" x="460" y="536" as="geometry" />
+        </mxCell>
+        <mxCell id="WcLgqtX1aSTDr6f0yPey-16" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="WcLgqtX1aSTDr6f0yPey-15" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="285" y="450" as="sourcePoint" />
+            <mxPoint x="460" y="580" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="WcLgqtX1aSTDr6f0yPey-17" edge="1" parent="1" source="WcLgqtX1aSTDr6f0yPey-19" style="edgeStyle=none;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;fontSize=14;startArrow=classic;startFill=1;endArrow=none;endFill=0;endSize=8;startSize=8;" target="WcLgqtX1aSTDr6f0yPey-9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="WcLgqtX1aSTDr6f0yPey-18" connectable="0" parent="WcLgqtX1aSTDr6f0yPey-17" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=14;" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.1488" y="-1" as="geometry">
+            <mxPoint x="-15" y="-19" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="WcLgqtX1aSTDr6f0yPey-19" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="&lt;span style=&quot;font-size: 14px&quot;&gt;通过/驳回资质&lt;/span&gt;" vertex="1">
+          <mxGeometry height="60" width="110" x="770" y="430" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="class" name="类图">
+    <mxGraphModel dx="628" dy="1561" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="800" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="user" parent="1" style="swimlane;html=1;startSize=32;horizontal=1;rounded=0;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#111111;fontColor=#111111;" value="用户&#xa;——&#xa;编号&#xa;账号&#xa;身份&#xa;昵称&#xa;手机号" vertex="1">
+          <mxGeometry height="220" width="190" x="100" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="qual" parent="1" style="swimlane;html=1;startSize=32;horizontal=1;rounded=0;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#111111;fontColor=#111111;" value="商家资质&#xa;——&#xa;编号&#xa;商家编号&#xa;执照号&#xa;审核状态" vertex="1">
+          <mxGeometry height="190" width="220" x="470" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="compl" parent="1" style="swimlane;html=1;startSize=32;horizontal=1;rounded=0;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#111111;fontColor=#111111;" value="投诉&#xa;——&#xa;编号&#xa;用户编号&#xa;投诉内容&#xa;处理状态" vertex="1">
+          <mxGeometry height="190" width="220" x="470" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="order" parent="1" style="swimlane;html=1;startSize=32;horizontal=1;rounded=0;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#111111;fontColor=#111111;" value="订单&#xa;——&#xa;编号&#xa;用户编号&#xa;订单金额&#xa;订单状态" vertex="1">
+          <mxGeometry height="190" width="220" x="850" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" edge="1" parent="1" source="user" style="html=1;endArrow=block;endFill=1;strokeColor=#111111;fontColor=#111111;" target="qual" value="一名商家拥有零到多条资质记录">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="user" style="html=1;endArrow=block;endFill=1;strokeColor=#111111;fontColor=#111111;" target="compl" value="一名用户提交零到多条投诉">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="user" style="html=1;endArrow=block;endFill=1;strokeColor=#111111;fontColor=#111111;" target="order" value="一名用户创建零到多笔订单">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="activity" name="活动图-资质审核">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="1200" pageHeight="800" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="hG97SdBS3NQ9cPZavOzV-30" edge="1" parent="1" source="hG97SdBS3NQ9cPZavOzV-11" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=-4;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;elbow=vertical;" target="hG97SdBS3NQ9cPZavOzV-28">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="hG97SdBS3NQ9cPZavOzV-11" parent="1" style="ellipse;html=1;shape=startState;fillColor=#000000;" value="" vertex="1">
+          <mxGeometry height="30" width="30" x="610" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="hG97SdBS3NQ9cPZavOzV-61" edge="1" parent="1" source="hG97SdBS3NQ9cPZavOzV-28" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;elbow=vertical;" target="hG97SdBS3NQ9cPZavOzV-31">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="hG97SdBS3NQ9cPZavOzV-28" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;arcSize=30;" value="进入资质审核页面" vertex="1">
+          <mxGeometry height="40" width="110" x="570" y="165" as="geometry" />
+        </mxCell>
+        <mxCell id="hG97SdBS3NQ9cPZavOzV-12" parent="1" style="ellipse;html=1;shape=endState;fillColor=#000000;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="30" width="30" x="615" y="650" as="geometry" />
+        </mxCell>
+        <mxCell id="hG97SdBS3NQ9cPZavOzV-48" edge="1" parent="1" source="hG97SdBS3NQ9cPZavOzV-31" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;elbow=vertical;" target="hG97SdBS3NQ9cPZavOzV-46">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="hG97SdBS3NQ9cPZavOzV-31" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;arcSize=30;" value="查看待审核商家资质材料" vertex="1">
+          <mxGeometry height="40" width="150" x="550" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="hG97SdBS3NQ9cPZavOzV-51" edge="1" parent="1" source="hG97SdBS3NQ9cPZavOzV-46" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;elbow=vertical;" target="hG97SdBS3NQ9cPZavOzV-49">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="475" y="370" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hG97SdBS3NQ9cPZavOzV-58" connectable="0" parent="hG97SdBS3NQ9cPZavOzV-51" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="材料不合规&amp;nbsp;" vertex="1">
+          <mxGeometry relative="1" x="-0.102" as="geometry">
+            <mxPoint x="-40" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hG97SdBS3NQ9cPZavOzV-52" edge="1" parent="1" source="hG97SdBS3NQ9cPZavOzV-46" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;elbow=vertical;" target="hG97SdBS3NQ9cPZavOzV-50">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="780" y="370" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hG97SdBS3NQ9cPZavOzV-59" connectable="0" parent="hG97SdBS3NQ9cPZavOzV-52" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="材料合规" vertex="1">
+          <mxGeometry relative="1" x="-0.0823" y="2" as="geometry">
+            <mxPoint x="28" y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hG97SdBS3NQ9cPZavOzV-46" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="材料是否合规？" vertex="1">
+          <mxGeometry height="60" width="130" x="560" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="hG97SdBS3NQ9cPZavOzV-64" edge="1" parent="1" source="hG97SdBS3NQ9cPZavOzV-49" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;elbow=vertical;" target="hG97SdBS3NQ9cPZavOzV-63">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="475" y="550" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hG97SdBS3NQ9cPZavOzV-49" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;arcSize=30;" value="审核不通过，填写驳回理由" vertex="1">
+          <mxGeometry height="40" width="150" x="400" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="hG97SdBS3NQ9cPZavOzV-65" edge="1" parent="1" source="hG97SdBS3NQ9cPZavOzV-50" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;elbow=vertical;" target="hG97SdBS3NQ9cPZavOzV-63">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="780" y="550" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hG97SdBS3NQ9cPZavOzV-50" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;arcSize=30;" value="审核通过" vertex="1">
+          <mxGeometry height="40" width="150" x="705" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="hG97SdBS3NQ9cPZavOzV-67" edge="1" parent="1" source="hG97SdBS3NQ9cPZavOzV-63" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;elbow=vertical;" target="hG97SdBS3NQ9cPZavOzV-12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="hG97SdBS3NQ9cPZavOzV-63" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;arcSize=30;" value="通知商家" vertex="1">
+          <mxGeometry height="40" width="100" x="580" y="530" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="活动图-平台投诉" id="PDlTkioEU3k3O34RjpP6">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="1200" pageHeight="800" math="0" shadow="0">
+      <root>
+        <mxCell id="_cDYV6Juo-F-VpC3vDVn-0" />
+        <mxCell id="_cDYV6Juo-F-VpC3vDVn-1" parent="_cDYV6Juo-F-VpC3vDVn-0" />
+        <mxCell id="_cDYV6Juo-F-VpC3vDVn-2" edge="1" parent="_cDYV6Juo-F-VpC3vDVn-1" source="_cDYV6Juo-F-VpC3vDVn-3" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=-4;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;elbow=vertical;" target="_cDYV6Juo-F-VpC3vDVn-5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="_cDYV6Juo-F-VpC3vDVn-3" parent="_cDYV6Juo-F-VpC3vDVn-1" style="ellipse;html=1;shape=startState;fillColor=#000000;" value="" vertex="1">
+          <mxGeometry height="30" width="30" x="610" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="_cDYV6Juo-F-VpC3vDVn-4" edge="1" parent="_cDYV6Juo-F-VpC3vDVn-1" source="_cDYV6Juo-F-VpC3vDVn-5" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;elbow=vertical;" target="_cDYV6Juo-F-VpC3vDVn-8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="_cDYV6Juo-F-VpC3vDVn-5" parent="_cDYV6Juo-F-VpC3vDVn-1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;arcSize=30;" value="进入投诉处理页面" vertex="1">
+          <mxGeometry height="40" width="110" x="570" y="165" as="geometry" />
+        </mxCell>
+        <mxCell id="_cDYV6Juo-F-VpC3vDVn-6" parent="_cDYV6Juo-F-VpC3vDVn-1" style="ellipse;html=1;shape=endState;fillColor=#000000;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="30" width="30" x="615" y="710" as="geometry" />
+        </mxCell>
+        <mxCell id="_cDYV6Juo-F-VpC3vDVn-7" edge="1" parent="_cDYV6Juo-F-VpC3vDVn-1" source="_cDYV6Juo-F-VpC3vDVn-8" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;elbow=vertical;" target="_cDYV6Juo-F-VpC3vDVn-13">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="_cDYV6Juo-F-VpC3vDVn-8" parent="_cDYV6Juo-F-VpC3vDVn-1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;arcSize=30;" value="查看待审核投诉材料" vertex="1">
+          <mxGeometry height="40" width="150" x="550" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="_cDYV6Juo-F-VpC3vDVn-9" edge="1" parent="_cDYV6Juo-F-VpC3vDVn-1" source="_cDYV6Juo-F-VpC3vDVn-13" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;elbow=vertical;" target="_cDYV6Juo-F-VpC3vDVn-15">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="475" y="370" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="_cDYV6Juo-F-VpC3vDVn-10" connectable="0" parent="_cDYV6Juo-F-VpC3vDVn-9" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="材料不合规&amp;nbsp;" vertex="1">
+          <mxGeometry relative="1" x="-0.102" as="geometry">
+            <mxPoint x="-40" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="_cDYV6Juo-F-VpC3vDVn-11" edge="1" parent="_cDYV6Juo-F-VpC3vDVn-1" source="_cDYV6Juo-F-VpC3vDVn-13" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;elbow=vertical;" target="_cDYV6Juo-F-VpC3vDVn-17">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="780" y="370" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="_cDYV6Juo-F-VpC3vDVn-12" connectable="0" parent="_cDYV6Juo-F-VpC3vDVn-11" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="材料合规" vertex="1">
+          <mxGeometry relative="1" x="-0.0823" y="2" as="geometry">
+            <mxPoint x="28" y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="_cDYV6Juo-F-VpC3vDVn-13" parent="_cDYV6Juo-F-VpC3vDVn-1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="投诉是否正规？" vertex="1">
+          <mxGeometry height="60" width="130" x="560" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="_cDYV6Juo-F-VpC3vDVn-14" edge="1" parent="_cDYV6Juo-F-VpC3vDVn-1" source="_cDYV6Juo-F-VpC3vDVn-15" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;elbow=vertical;" target="_cDYV6Juo-F-VpC3vDVn-19">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="475" y="550" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="_cDYV6Juo-F-VpC3vDVn-15" parent="_cDYV6Juo-F-VpC3vDVn-1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;arcSize=30;" value="投诉不通过" vertex="1">
+          <mxGeometry height="40" width="150" x="400" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="_cDYV6Juo-F-VpC3vDVn-16" edge="1" parent="_cDYV6Juo-F-VpC3vDVn-1" source="_cDYV6Juo-F-VpC3vDVn-17" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;elbow=vertical;" target="_cDYV6Juo-F-VpC3vDVn-19">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="780" y="550" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="_cDYV6Juo-F-VpC3vDVn-17" parent="_cDYV6Juo-F-VpC3vDVn-1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;arcSize=30;" value="投诉通过" vertex="1">
+          <mxGeometry height="40" width="150" x="705" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="AxzhHPlq3f9WIesSiT_O-3" edge="1" parent="_cDYV6Juo-F-VpC3vDVn-1" source="_cDYV6Juo-F-VpC3vDVn-19" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;elbow=vertical;" target="AxzhHPlq3f9WIesSiT_O-0">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="_cDYV6Juo-F-VpC3vDVn-19" parent="_cDYV6Juo-F-VpC3vDVn-1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;arcSize=30;" value="填写理由" vertex="1">
+          <mxGeometry height="40" width="100" x="580" y="530" as="geometry" />
+        </mxCell>
+        <mxCell id="AxzhHPlq3f9WIesSiT_O-4" edge="1" parent="_cDYV6Juo-F-VpC3vDVn-1" source="AxzhHPlq3f9WIesSiT_O-0" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;elbow=vertical;" target="_cDYV6Juo-F-VpC3vDVn-6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="AxzhHPlq3f9WIesSiT_O-0" parent="_cDYV6Juo-F-VpC3vDVn-1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;arcSize=30;" value="通知用户" vertex="1">
+          <mxGeometry height="40" width="100" x="580" y="620" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="stateq" name="状态图-商家资质">
+    <mxGraphModel dx="1610" dy="977" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="800" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="jZqkeUIq60GVSBtFFz41-1" edge="1" parent="1" source="jZqkeUIq60GVSBtFFz41-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;fontSize=14;" target="jZqkeUIq60GVSBtFFz41-11">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="410" y="253" />
+              <mxPoint x="410" y="425" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="jZqkeUIq60GVSBtFFz41-2" connectable="0" parent="jZqkeUIq60GVSBtFFz41-1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=14;" value="管理员审核驳回" vertex="1">
+          <mxGeometry relative="1" x="-0.1052" y="1" as="geometry">
+            <mxPoint x="-61" y="5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="jZqkeUIq60GVSBtFFz41-3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=15;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="70" width="110" x="445" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="jZqkeUIq60GVSBtFFz41-4" edge="1" parent="1" source="jZqkeUIq60GVSBtFFz41-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=14;" target="jZqkeUIq60GVSBtFFz41-16">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="jZqkeUIq60GVSBtFFz41-5" connectable="0" parent="jZqkeUIq60GVSBtFFz41-4" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=14;" value="管理员审核通过" vertex="1">
+          <mxGeometry relative="1" x="-0.3152" as="geometry">
+            <mxPoint y="-15" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="jZqkeUIq60GVSBtFFz41-6" parent="1" style="line;strokeWidth=2;html=1;" value="" vertex="1">
+          <mxGeometry height="10" width="110" x="445" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="jZqkeUIq60GVSBtFFz41-7" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=14" value="待审核" vertex="1">
+          <mxGeometry height="30" width="60" x="470" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="jZqkeUIq60GVSBtFFz41-8" edge="1" parent="1" source="jZqkeUIq60GVSBtFFz41-10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=14;" target="jZqkeUIq60GVSBtFFz41-19">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="jZqkeUIq60GVSBtFFz41-9" connectable="0" parent="jZqkeUIq60GVSBtFFz41-8" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=14;" value="商家放弃申请" vertex="1">
+          <mxGeometry relative="1" x="-0.5256" as="geometry">
+            <mxPoint x="-55" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="jZqkeUIq60GVSBtFFz41-10" parent="1" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=15;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="70" width="110" x="445" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="jZqkeUIq60GVSBtFFz41-11" parent="1" style="line;strokeWidth=2;html=1;" value="" vertex="1">
+          <mxGeometry height="10" width="110" x="445" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="jZqkeUIq60GVSBtFFz41-12" edge="1" parent="1" source="jZqkeUIq60GVSBtFFz41-14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;fontSize=14;" target="jZqkeUIq60GVSBtFFz41-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="jZqkeUIq60GVSBtFFz41-13" connectable="0" parent="jZqkeUIq60GVSBtFFz41-12" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=14;" value="商家重新提交申请" vertex="1">
+          <mxGeometry relative="1" x="-0.1667" y="3" as="geometry">
+            <mxPoint x="73" y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="jZqkeUIq60GVSBtFFz41-14" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=14" value="审核驳回" vertex="1">
+          <mxGeometry height="30" width="60" x="470" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="jZqkeUIq60GVSBtFFz41-15" edge="1" parent="1" source="jZqkeUIq60GVSBtFFz41-16" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;fontSize=14;" target="jZqkeUIq60GVSBtFFz41-19">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="jZqkeUIq60GVSBtFFz41-16" parent="1" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=15;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="70" width="110" x="740" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="jZqkeUIq60GVSBtFFz41-17" parent="1" style="line;strokeWidth=2;html=1;" value="" vertex="1">
+          <mxGeometry height="10" width="110" x="740" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="jZqkeUIq60GVSBtFFz41-18" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=14" value="审核通过" vertex="1">
+          <mxGeometry height="30" width="65" x="762.5" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="jZqkeUIq60GVSBtFFz41-19" parent="1" style="ellipse;html=1;shape=endState;fillColor=#000000;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="30" width="30" x="630" y="530" as="geometry" />
+        </mxCell>
+        <mxCell id="jZqkeUIq60GVSBtFFz41-20" edge="1" parent="1" source="jZqkeUIq60GVSBtFFz41-22" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=14;" target="jZqkeUIq60GVSBtFFz41-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="jZqkeUIq60GVSBtFFz41-21" connectable="0" parent="jZqkeUIq60GVSBtFFz41-20" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=14;" value="商家提交申请" vertex="1">
+          <mxGeometry relative="1" x="-0.2058" as="geometry">
+            <mxPoint x="9" y="-15" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="jZqkeUIq60GVSBtFFz41-22" parent="1" style="ellipse;html=1;shape=startState;fillColor=#000000;" value="" vertex="1">
+          <mxGeometry height="30" width="30" x="300" y="220" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="statec" name="状态图-平台投诉">
+    <mxGraphModel dx="1336" dy="811" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="800" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="46q5ft9V1bRtDvXTFBI5-45" edge="1" parent="1" source="46q5ft9V1bRtDvXTFBI5-25" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;elbow=vertical;" target="46q5ft9V1bRtDvXTFBI5-36">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="46q5ft9V1bRtDvXTFBI5-46" connectable="0" parent="46q5ft9V1bRtDvXTFBI5-45" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;管理员接收投诉&lt;/font&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.1297" y="-1" as="geometry">
+            <mxPoint x="56" y="8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="46q5ft9V1bRtDvXTFBI5-25" parent="1" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=15;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="70" width="110" x="555" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="46q5ft9V1bRtDvXTFBI5-28" parent="1" style="line;strokeWidth=2;html=1;" value="" vertex="1">
+          <mxGeometry height="10" width="110" x="555" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="46q5ft9V1bRtDvXTFBI5-29" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=14" value="待受理" vertex="1">
+          <mxGeometry height="30" width="60" x="580" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="AC8fYacMHYCcKGfuquNN-2" edge="1" parent="1" source="46q5ft9V1bRtDvXTFBI5-32" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;elbow=vertical;" target="46q5ft9V1bRtDvXTFBI5-52">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="805" y="375" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="AC8fYacMHYCcKGfuquNN-3" connectable="0" parent="AC8fYacMHYCcKGfuquNN-2" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;投诉无效/证据不足&lt;/font&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.0561" y="2" as="geometry">
+            <mxPoint x="29" y="-13" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="46q5ft9V1bRtDvXTFBI5-32" parent="1" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=15;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="70" width="110" x="555" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="46q5ft9V1bRtDvXTFBI5-33" parent="1" style="line;strokeWidth=2;html=1;" value="" vertex="1">
+          <mxGeometry height="10" width="110" x="555" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="46q5ft9V1bRtDvXTFBI5-36" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=14" value="核查中" vertex="1">
+          <mxGeometry height="30" width="60" x="580" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="c5lD6MY1D0P72c3sYalG-2" edge="1" parent="1" source="46q5ft9V1bRtDvXTFBI5-38" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;elbow=vertical;" target="c5lD6MY1D0P72c3sYalG-1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="415" y="625" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="46q5ft9V1bRtDvXTFBI5-38" parent="1" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=15;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="70" width="110" x="360" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="46q5ft9V1bRtDvXTFBI5-39" parent="1" style="line;strokeWidth=2;html=1;" value="" vertex="1">
+          <mxGeometry height="10" width="110" x="360" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="46q5ft9V1bRtDvXTFBI5-40" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=14" value="已办结" vertex="1">
+          <mxGeometry height="30" width="65" x="382.5" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="46q5ft9V1bRtDvXTFBI5-48" edge="1" parent="1" source="46q5ft9V1bRtDvXTFBI5-44" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=-4;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;elbow=vertical;" target="46q5ft9V1bRtDvXTFBI5-29">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="46q5ft9V1bRtDvXTFBI5-49" connectable="0" parent="46q5ft9V1bRtDvXTFBI5-48" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;用户提交投诉&lt;/font&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.1074" y="1" as="geometry">
+            <mxPoint x="49" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="46q5ft9V1bRtDvXTFBI5-44" parent="1" style="ellipse;html=1;shape=startState;fillColor=#000000;" value="" vertex="1">
+          <mxGeometry height="30" width="30" x="595" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="c5lD6MY1D0P72c3sYalG-3" edge="1" parent="1" source="46q5ft9V1bRtDvXTFBI5-50" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;elbow=vertical;" target="c5lD6MY1D0P72c3sYalG-1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="805" y="625" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="46q5ft9V1bRtDvXTFBI5-50" parent="1" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=15;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="70" width="110" x="750" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="46q5ft9V1bRtDvXTFBI5-51" parent="1" style="line;strokeWidth=2;html=1;" value="" vertex="1">
+          <mxGeometry height="10" width="110" x="750" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="46q5ft9V1bRtDvXTFBI5-52" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=14" value="已驳回" vertex="1">
+          <mxGeometry height="30" width="65" x="772.5" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="AC8fYacMHYCcKGfuquNN-1" edge="1" parent="1" source="46q5ft9V1bRtDvXTFBI5-32" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;elbow=vertical;" target="46q5ft9V1bRtDvXTFBI5-40" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;核实有效，执行处理&lt;/font&gt;">
+          <mxGeometry relative="1" x="0.1111" y="-15" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="415" y="375" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c5lD6MY1D0P72c3sYalG-1" parent="1" style="ellipse;html=1;shape=endState;fillColor=#000000;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="30" width="30" x="595" y="610" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="seq" name="顺序图-平台审核商家资质">
+    <mxGraphModel dx="1336" dy="845" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1150" pageHeight="500" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="7PqlebnMaIJqOJTNbVeA-95" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fontSize=12;" value="：商家资质记录" vertex="1">
+          <mxGeometry height="750" width="100" x="794" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="7PqlebnMaIJqOJTNbVeA-96" parent="7PqlebnMaIJqOJTNbVeA-95" style="html=1;points=[];perimeter=orthogonalPerimeter;" value="" vertex="1">
+          <mxGeometry height="40" width="10" x="45" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="7PqlebnMaIJqOJTNbVeA-97" parent="7PqlebnMaIJqOJTNbVeA-95" style="html=1;points=[];perimeter=orthogonalPerimeter;" value="" vertex="1">
+          <mxGeometry height="40" width="10" x="45" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="7PqlebnMaIJqOJTNbVeA-98" parent="7PqlebnMaIJqOJTNbVeA-95" style="html=1;points=[];perimeter=orthogonalPerimeter;" value="" vertex="1">
+          <mxGeometry height="40" width="10" x="45" y="590" as="geometry" />
+        </mxCell>
+        <mxCell id="7PqlebnMaIJqOJTNbVeA-99" parent="1" style="shape=umlLifeline;participant=umlActor;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;verticalAlign=top;spacingTop=36;outlineConnect=0;size=40;" value="" vertex="1">
+          <mxGeometry height="760" width="20" x="244" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="7PqlebnMaIJqOJTNbVeA-100" parent="7PqlebnMaIJqOJTNbVeA-99" style="html=1;points=[];perimeter=orthogonalPerimeter;" value="" vertex="1">
+          <mxGeometry height="600" width="10" x="5" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="7PqlebnMaIJqOJTNbVeA-101" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;size=40;" value="：资质审核页面" vertex="1">
+          <mxGeometry height="750" width="100" x="411" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="7PqlebnMaIJqOJTNbVeA-102" parent="7PqlebnMaIJqOJTNbVeA-101" style="html=1;points=[];perimeter=orthogonalPerimeter;" value="" vertex="1">
+          <mxGeometry height="220" width="10" x="46.5" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="7PqlebnMaIJqOJTNbVeA-103" edge="1" parent="7PqlebnMaIJqOJTNbVeA-101" style="endArrow=block;endFill=1;html=1;rounded=0;fontSize=12;" value="">
+          <mxGeometry relative="1" width="160" as="geometry">
+            <mxPoint x="54.9966666666665" y="129.17" as="sourcePoint" />
+            <mxPoint x="245" y="129.17" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="7PqlebnMaIJqOJTNbVeA-104" connectable="0" parent="7PqlebnMaIJqOJTNbVeA-103" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;" value="请求查看待审核申请" vertex="1">
+          <mxGeometry relative="1" x="0.1856" y="1" as="geometry">
+            <mxPoint x="-21" y="-9" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="7PqlebnMaIJqOJTNbVeA-105" parent="7PqlebnMaIJqOJTNbVeA-101" style="html=1;points=[];perimeter=orthogonalPerimeter;startArrow=classic;startFill=1;endArrow=classic;endFill=1;startSize=8;endSize=8;" value="" vertex="1">
+          <mxGeometry height="340" width="10" x="46.5" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="7PqlebnMaIJqOJTNbVeA-106" edge="1" parent="7PqlebnMaIJqOJTNbVeA-101" style="endArrow=none;endFill=0;html=1;rounded=0;fontSize=12;startArrow=classic;startFill=1;startSize=8;dashed=1;entryX=-0.02;entryY=0.993;entryDx=0;entryDy=0;entryPerimeter=0;" target="7PqlebnMaIJqOJTNbVeA-97" value="">
+          <mxGeometry relative="1" width="160" as="geometry">
+            <Array as="points">
+              <mxPoint x="365.33000000000004" y="480" />
+            </Array>
+            <mxPoint x="255" y="480" as="sourcePoint" />
+            <mxPoint x="415" y="479.9999999999998" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="7PqlebnMaIJqOJTNbVeA-107" connectable="0" parent="7PqlebnMaIJqOJTNbVeA-106" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;" value="确认保存成功" vertex="1">
+          <mxGeometry relative="1" x="-0.045" as="geometry">
+            <mxPoint x="6" y="-13" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="7PqlebnMaIJqOJTNbVeA-108" edge="1" parent="7PqlebnMaIJqOJTNbVeA-101" style="endArrow=block;endFill=1;html=1;rounded=0;fontSize=12;startSize=8;entryX=0.033;entryY=0.002;entryDx=0;entryDy=0;entryPerimeter=0;" target="7PqlebnMaIJqOJTNbVeA-97" value="">
+          <mxGeometry relative="1" width="160" as="geometry">
+            <Array as="points">
+              <mxPoint x="330" y="440" />
+            </Array>
+            <mxPoint x="255" y="440" as="sourcePoint" />
+            <mxPoint x="413" y="440" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="7PqlebnMaIJqOJTNbVeA-109" connectable="0" parent="7PqlebnMaIJqOJTNbVeA-108" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;" value="保存审核通过状态" vertex="1">
+          <mxGeometry relative="1" x="-0.2108" y="-2" as="geometry">
+            <mxPoint x="13" y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="7PqlebnMaIJqOJTNbVeA-111" edge="1" parent="7PqlebnMaIJqOJTNbVeA-101" style="endArrow=block;endFill=1;html=1;rounded=0;exitX=1.062;exitY=0.643;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.033;entryY=0.017;entryDx=0;entryDy=0;entryPerimeter=0;" target="7PqlebnMaIJqOJTNbVeA-98" value="">
+          <mxGeometry relative="1" width="160" as="geometry">
+            <Array as="points">
+              <mxPoint x="271.13" y="590" />
+            </Array>
+            <mxPoint x="256.7500000000001" y="590.04" as="sourcePoint" />
+            <mxPoint x="414.13" y="590" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="7PqlebnMaIJqOJTNbVeA-112" connectable="0" parent="7PqlebnMaIJqOJTNbVeA-111" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="更新申请审核状态并保存" vertex="1">
+          <mxGeometry relative="1" x="-0.0353" y="-1" as="geometry">
+            <mxPoint x="3" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="7PqlebnMaIJqOJTNbVeA-113" edge="1" parent="7PqlebnMaIJqOJTNbVeA-101" style="endArrow=none;endFill=0;html=1;rounded=0;fontSize=12;startSize=8;startArrow=classic;startFill=1;dashed=1;exitX=0.887;exitY=0.784;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.02;entryY=0.99;entryDx=0;entryDy=0;entryPerimeter=0;" target="7PqlebnMaIJqOJTNbVeA-98" value="">
+          <mxGeometry relative="1" width="160" as="geometry">
+            <mxPoint x="254.9999999999999" y="629.52" as="sourcePoint" />
+            <mxPoint x="414.13" y="629" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="7PqlebnMaIJqOJTNbVeA-114" connectable="0" parent="7PqlebnMaIJqOJTNbVeA-113" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;" value="确认保存成功" vertex="1">
+          <mxGeometry relative="1" x="0.0818" y="2" as="geometry">
+            <mxPoint x="3" y="-8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="7PqlebnMaIJqOJTNbVeA-115" edge="1" parent="7PqlebnMaIJqOJTNbVeA-101" style="endArrow=none;endFill=0;html=1;rounded=0;fontSize=12;startArrow=classic;startFill=1;startSize=8;dashed=1;" value="">
+          <mxGeometry relative="1" width="160" as="geometry">
+            <Array as="points">
+              <mxPoint x="176.49999999999997" y="268.82" />
+            </Array>
+            <mxPoint x="56.1666666666665" y="268.8200000000002" as="sourcePoint" />
+            <mxPoint x="256.5" y="268.8200000000002" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="7PqlebnMaIJqOJTNbVeA-116" connectable="0" parent="7PqlebnMaIJqOJTNbVeA-115" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;" value="返回待审核申请列表" vertex="1">
+          <mxGeometry relative="1" x="-0.045" as="geometry">
+            <mxPoint y="-13" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="k5131YEw2Jl0uzYLcW23-1" parent="7PqlebnMaIJqOJTNbVeA-101" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;recursiveResize=0;container=1;collapsible=0;width=70;height=30;" value="选择" vertex="1">
+          <mxGeometry height="270" width="431" x="29" y="410" as="geometry" />
+        </mxCell>
+        <mxCell id="k5131YEw2Jl0uzYLcW23-2" parent="k5131YEw2Jl0uzYLcW23-1" style="text;html=1;" value="[决定为通过]" vertex="1">
+          <mxGeometry height="20" relative="1" width="100" as="geometry">
+            <mxPoint x="20" y="40" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="k5131YEw2Jl0uzYLcW23-3" parent="k5131YEw2Jl0uzYLcW23-1" style="line;strokeWidth=1;dashed=1;labelPosition=center;verticalLabelPosition=bottom;align=left;verticalAlign=top;spacingLeft=20;spacingTop=15;html=1;whiteSpace=wrap;labelPerimeter=1;" value="[决定为驳回]" vertex="1">
+          <mxGeometry height="10" width="431" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="7PqlebnMaIJqOJTNbVeA-117" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=14" value="&lt;font style=&quot;font-size: 12px&quot;&gt;：平台管理员&lt;/font&gt;" vertex="1">
+          <mxGeometry height="30" width="88" x="210" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="7PqlebnMaIJqOJTNbVeA-118" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;size=40;" value="：资质审核处理" vertex="1">
+          <mxGeometry height="750" width="103" x="611" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="7PqlebnMaIJqOJTNbVeA-119" parent="7PqlebnMaIJqOJTNbVeA-118" style="html=1;points=[];perimeter=orthogonalPerimeter;" value="" vertex="1">
+          <mxGeometry height="280" width="10" x="46.5" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="7PqlebnMaIJqOJTNbVeA-120" parent="7PqlebnMaIJqOJTNbVeA-118" style="html=1;points=[];perimeter=orthogonalPerimeter;" value="" vertex="1">
+          <mxGeometry height="140" width="10" x="46.5" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="7PqlebnMaIJqOJTNbVeA-121" edge="1" parent="7PqlebnMaIJqOJTNbVeA-118" style="endArrow=none;endFill=0;html=1;rounded=0;fontSize=12;startArrow=classic;startFill=1;startSize=8;dashed=1;" target="7PqlebnMaIJqOJTNbVeA-95" value="">
+          <mxGeometry relative="1" width="160" as="geometry">
+            <Array as="points">
+              <mxPoint x="175.77000000000004" y="200" />
+            </Array>
+            <mxPoint x="55.436666666666554" y="200" as="sourcePoint" />
+            <mxPoint x="225.44" y="200" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="7PqlebnMaIJqOJTNbVeA-122" connectable="0" parent="7PqlebnMaIJqOJTNbVeA-121" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;" value="返回申请资料" vertex="1">
+          <mxGeometry relative="1" x="-0.045" as="geometry">
+            <mxPoint y="-13" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="7PqlebnMaIJqOJTNbVeA-126" edge="1" parent="1" style="endArrow=block;endFill=1;html=1;rounded=0;fontSize=12;entryX=0.064;entryY=0.034;entryDx=0;entryDy=0;entryPerimeter=0;exitX=0.991;exitY=0.086;exitDx=0;exitDy=0;exitPerimeter=0;" value="">
+          <mxGeometry relative="1" width="160" as="geometry">
+            <mxPoint x="466" y="460.04999999999995" as="sourcePoint" />
+            <mxPoint x="656.73" y="459.80999999999995" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="7PqlebnMaIJqOJTNbVeA-127" connectable="0" parent="7PqlebnMaIJqOJTNbVeA-126" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;" value="提交审核决定" vertex="1">
+          <mxGeometry relative="1" x="-0.1093" y="2" as="geometry">
+            <mxPoint y="-8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="7PqlebnMaIJqOJTNbVeA-128" edge="1" parent="1" source="7PqlebnMaIJqOJTNbVeA-120" style="endArrow=block;endFill=1;html=1;rounded=0;fontSize=12;startSize=8;exitX=1.061;exitY=0.217;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.012;entryY=-0.005;entryDx=0;entryDy=0;entryPerimeter=0;" target="7PqlebnMaIJqOJTNbVeA-96" value="">
+          <mxGeometry relative="1" width="160" as="geometry">
+            <Array as="points">
+              <mxPoint x="741.44" y="240" />
+            </Array>
+            <mxPoint x="666.0000000000002" y="240.60000000000002" as="sourcePoint" />
+            <mxPoint x="824" y="240" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="7PqlebnMaIJqOJTNbVeA-129" connectable="0" parent="7PqlebnMaIJqOJTNbVeA-128" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;" value="查询资质及商家信息" vertex="1">
+          <mxGeometry relative="1" x="0.117" y="-2" as="geometry">
+            <mxPoint x="-5" y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="7PqlebnMaIJqOJTNbVeA-130" edge="1" parent="1" style="endArrow=none;endFill=0;html=1;rounded=0;fontSize=12;startArrow=classic;startFill=1;startSize=8;dashed=1;entryX=0.005;entryY=0.858;entryDx=0;entryDy=0;entryPerimeter=0;exitX=0.944;exitY=0.763;exitDx=0;exitDy=0;exitPerimeter=0;" value="">
+          <mxGeometry relative="1" width="160" as="geometry">
+            <Array as="points">
+              <mxPoint x="581.28" y="583.12" />
+            </Array>
+            <mxPoint x="465.3900000000001" y="582.54" as="sourcePoint" />
+            <mxPoint x="656" y="583.3600000000001" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="7PqlebnMaIJqOJTNbVeA-131" connectable="0" parent="7PqlebnMaIJqOJTNbVeA-130" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;" value="返回审核通过结果" vertex="1">
+          <mxGeometry relative="1" x="-0.045" as="geometry">
+            <mxPoint y="-13" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="7PqlebnMaIJqOJTNbVeA-132" edge="1" parent="1" source="7PqlebnMaIJqOJTNbVeA-105" style="endArrow=none;endFill=0;html=1;rounded=0;fontSize=12;startArrow=classic;startFill=1;startSize=8;dashed=1;entryX=-0.056;entryY=1.001;entryDx=0;entryDy=0;entryPerimeter=0;exitX=1.005;exitY=0.883;exitDx=0;exitDy=0;exitPerimeter=0;" target="7PqlebnMaIJqOJTNbVeA-119" value="">
+          <mxGeometry relative="1" width="160" as="geometry">
+            <Array as="points">
+              <mxPoint x="581.3299999999999" y="740" />
+            </Array>
+            <mxPoint x="474" y="740" as="sourcePoint" />
+            <mxPoint x="644" y="740" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="7PqlebnMaIJqOJTNbVeA-133" connectable="0" parent="7PqlebnMaIJqOJTNbVeA-132" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;" value="返回审核驳回结果" vertex="1">
+          <mxGeometry relative="1" x="-0.045" as="geometry">
+            <mxPoint y="-13" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="7PqlebnMaIJqOJTNbVeA-134" edge="1" parent="1" source="7PqlebnMaIJqOJTNbVeA-100" style="endArrow=none;endFill=0;html=1;rounded=0;fontSize=12;startArrow=classic;startFill=1;startSize=8;exitX=0.922;exitY=1.001;exitDx=0;exitDy=0;exitPerimeter=0;" value="">
+          <mxGeometry relative="1" width="160" as="geometry">
+            <Array as="points">
+              <mxPoint x="426.33" y="779.69" />
+            </Array>
+            <mxPoint x="264" y="780" as="sourcePoint" />
+            <mxPoint x="454" y="779.69" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="7PqlebnMaIJqOJTNbVeA-135" connectable="0" parent="7PqlebnMaIJqOJTNbVeA-134" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;" value="显示审核结果并更新列表" vertex="1">
+          <mxGeometry relative="1" x="-0.045" as="geometry">
+            <mxPoint x="12" y="-13" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="7PqlebnMaIJqOJTNbVeA-136" edge="1" parent="1" source="7PqlebnMaIJqOJTNbVeA-100" style="endArrow=block;endFill=1;html=1;rounded=0;entryX=0.06;entryY=0.001;entryDx=0;entryDy=0;entryPerimeter=0;exitX=0.922;exitY=0;exitDx=0;exitDy=0;exitPerimeter=0;" target="7PqlebnMaIJqOJTNbVeA-102" value="">
+          <mxGeometry relative="1" width="160" as="geometry">
+            <mxPoint x="284" y="180" as="sourcePoint" />
+            <mxPoint x="444" y="180" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="7PqlebnMaIJqOJTNbVeA-137" connectable="0" parent="7PqlebnMaIJqOJTNbVeA-136" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="打开资质审核页面" vertex="1">
+          <mxGeometry relative="1" x="-0.0815" y="-2" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="7PqlebnMaIJqOJTNbVeA-138" edge="1" parent="1" style="endArrow=block;endFill=1;html=1;rounded=0;exitX=0.922;exitY=0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=-0.007;entryY=-0.001;entryDx=0;entryDy=0;entryPerimeter=0;" target="7PqlebnMaIJqOJTNbVeA-105" value="">
+          <mxGeometry relative="1" width="160" as="geometry">
+            <mxPoint x="257.6200000000001" y="439.9999999999998" as="sourcePoint" />
+            <mxPoint x="456" y="440" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="7PqlebnMaIJqOJTNbVeA-139" connectable="0" parent="7PqlebnMaIJqOJTNbVeA-138" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="选择通过驳回" vertex="1">
+          <mxGeometry relative="1" x="-0.0815" y="-2" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="7PqlebnMaIJqOJTNbVeA-140" edge="1" parent="1" style="endArrow=none;endFill=0;html=1;rounded=0;fontSize=12;startArrow=classic;startFill=1;startSize=8;" value="">
+          <mxGeometry relative="1" width="160" as="geometry">
+            <Array as="points">
+              <mxPoint x="379.33" y="399.13" />
+            </Array>
+            <mxPoint x="258.99666666666644" y="399.1299999999999" as="sourcePoint" />
+            <mxPoint x="459.3299999999999" y="399.1299999999999" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="7PqlebnMaIJqOJTNbVeA-141" connectable="0" parent="7PqlebnMaIJqOJTNbVeA-140" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;" value="显示待审核申请" vertex="1">
+          <mxGeometry relative="1" x="-0.045" as="geometry">
+            <mxPoint y="-13" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="notes" name="图示说明与建模理由">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="800">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="n1" value="用例图：表示平台管理员可执行的目标功能；账号查询、停用、恢复是管理账号时的可选操作。" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e7f3ff;strokeColor=#438f37;fontColor=#234b24;" vertex="1" parent="1">
+          <mxGeometry x="70" y="50" width="1030" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="n2" value="数据流图：0层界定系统与外部角色；1层拆分核心处理；2层分别展开资质审核和投诉处理。" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e7f3ff;strokeColor=#438f37;fontColor=#234b24;" vertex="1" parent="1">
+          <mxGeometry x="70" y="170" width="1030" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="n3" value="类图：只选取管理端直接读写的用户、商家资质、投诉与订单核心实体及关联。" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e7f3ff;strokeColor=#438f37;fontColor=#234b24;" vertex="1" parent="1">
+          <mxGeometry x="70" y="290" width="1030" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="n4" value="时序图：描述管理员查询申请、提交审核决定、系统保存状态并反馈结果的时间顺序。" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e7f3ff;strokeColor=#438f37;fontColor=#234b24;" vertex="1" parent="1">
+          <mxGeometry x="70" y="410" width="1030" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="n5" value="活动图：突出资质审核中的决定分支与无效决定重试路径。" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e7f3ff;strokeColor=#438f37;fontColor=#234b24;" vertex="1" parent="1">
+          <mxGeometry x="70" y="530" width="1030" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="n6" value="状态图：展示资质和投诉在系统中的状态迁移。资质状态为待审核/通过/驳回；投诉状态为待处理/已处理。" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e7f3ff;strokeColor=#438f37;fontColor=#234b24;" vertex="1" parent="1">
+          <mxGeometry x="70" y="650" width="1030" height="90" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
