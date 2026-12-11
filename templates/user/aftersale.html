@@ -22,7 +22,7 @@
       <div style="font-size:13px;color:#666;margin-bottom:6px;">类型：<span style="color:#333;font-weight:bold;">{{ r.type }}</span><span style="margin-left:12px;color:#999;">{{ r.created_at.strftime('%Y-%m-%d %H:%M') if r.created_at else '' }}</span></div>
       <div style="font-size:13px;color:#666;background:#f9f9f9;padding:10px 12px;border-radius:6px;">申请原因：{{ r.reason }}</div>
       {% if r.status in ('已同意','已拒绝','已完成') %}
-        {% for dispute in disputes %}<div class="user-dispute-result"><b>{{ dispute.side }}投诉：{{ '平台已处理' if dispute.status=='已处理' else '投诉已提交平台，等待处理' }}</b>{% if dispute.resolution %}<p>处理决定：{{ dispute.resolution }}</p>{% endif %}</div>{% endfor %}
+        {% for dispute in disputes %}<div class="user-dispute-result"><b>{{ dispute.side }}投诉 · 投诉类型：{{ dispute.category }} · {{ '平台已处理' if dispute.status=='已处理' else '投诉已提交平台，等待处理' }}</b>{% if dispute.resolution %}<p>处理决定：{{ dispute.resolution }}</p>{% endif %}</div>{% endfor %}
         {% if r.id not in user_dispute_ids %}<button type="button" class="user-dispute-open" data-dispute-url="{{ url_for('user.aftersale_dispute', after_sale_id=r.id) }}">提交平台投诉</button>{% endif %}
       {% endif %}
     </div>

@@ -15,6 +15,7 @@ from datetime import datetime, timedelta
 
 from app.models import db, User, MerchantQualification, Complaint, Order, Fruit
 
+from app.admin.services import complaint_summary
 from app.admin.tests.conftest import login
 
 
@@ -151,3 +152,18 @@ class TestComplaint:
         assert "物流太慢" in html
         html = client.get("/admin/complaints?q=不存在的关键词").get_data(as_text=True)
         assert "物流太慢" not in html
+
+    def test_summary_includes_complaint_category(self):
+        content = ('【售后争议#7】{"售后单号":7,"提交方":"用户",'
+                   '"纠纷分类":"退款金额或进度争议","纠纷详情":"未退款","证据图片":[]}')
+        assert complaint_summary(content)["category"] == "退款金额或进度争议"
+        legacy = "【售后争议#1】用户方申诉；证据/说明：就是不好"
+        assert complaint_summary(legacy)["category"] == "未填写"
+
+    def test_complaint_page_shows_category(self, client, app, users):
+        content = ('【售后争议#9】{"售后单号":9,"提交方":"用户",'
+                   '"纠纷分类":"商品质量问题","纠纷详情":"有坏果","证据图片":[]}')
+        self._make_complaint(app, users["user_id"], content=content)
+        login(client, users["admin_id"], role="admin")
+        html = client.get("/admin/complaints").get_data(as_text=True)
+        assert "投诉类型：商品质量问题" in html

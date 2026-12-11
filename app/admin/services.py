@@ -26,15 +26,25 @@ def complaint_summary(content):
         return {
             "after_sale_id": after_sale_id,
             "side": details.get("提交方") or "用户",
+            "category": details.get("纠纷分类") or "未填写",
             "description": details.get("纠纷详情") or details.get("证据/说明") or "",
             "images": details.get("证据图片") or [],
         }
 
     side = "商家" if "商家方申诉" in payload else "用户"
+    category = "未填写"
+    if "纠纷分类：" in payload:
+        category = payload.split("纠纷分类：", 1)[1].split("；", 1)[0].strip() or "未填写"
     description = payload.split("证据/说明：", 1)[-1].strip() if "证据/说明：" in payload else payload.strip()
     if description.startswith("申诉；"):
         description = description[len("申诉；"):].strip()
-    return {"after_sale_id": after_sale_id, "side": side, "description": description, "images": []}
+    return {
+        "after_sale_id": after_sale_id,
+        "side": side,
+        "category": category,
+        "description": description,
+        "images": [],
+    }
 
 def submit_after_sale_dispute(user_id, after_sale_id, side, evidence):
     """创建与已结束售后相关的争议工单；证据以文字描述保存。"""

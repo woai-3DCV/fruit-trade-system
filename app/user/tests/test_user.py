@@ -19,8 +19,10 @@
 import pytest
 from datetime import datetime, timedelta
 
-from app.models import db, User, Fruit, Cart, Order, Address, Coupon, Favorite, Review, AfterSale
+from app.models import (db, User, Fruit, Cart, Order, Address, Coupon,
+                        Favorite, Review, AfterSale, Complaint)
 
+from app.user.routes import dispute_category
 from app.user.tests.conftest import login
 
 
@@ -557,3 +559,34 @@ class TestOrderDetail:
             oid = order.id
         login(client, users["user_id"])
         assert client.get(f"/user/order/{oid}/detail").status_code == 404
+
+
+# ============================================================
+# 十四、售后投诉分类展示
+# ============================================================
+class TestDisputeCategory:
+    def test_dispute_category_from_payload(self):
+        content = ('【售后争议#3】{"售后单号":3,"提交方":"用户",'
+                   '"纠纷分类":"商家拒绝售后","纠纷详情":"拒绝退款","证据图片":[]}'
+                   '【平台处理】协调退款：全额退款')
+        assert dispute_category(content) == "商家拒绝售后"
+        assert dispute_category("【售后争议#1】用户方申诉；证据/说明：不好") == "未填写"
+
+    def test_aftersale_page_shows_category(self, client, app, fruit, users):
+        with app.app_context():
+            order = Order(user_id=users["user_id"], fruit_id=fruit, quantity=1,
+                          total_price=9.9, status="已完成")
+            db.session.add(order)
+            db.session.commit()
+            record = AfterSale(order_id=order.id, user_id=users["user_id"],
+                               type="退款", reason="水果坏了", status="已完成")
+            db.session.add(record)
+            db.session.commit()
+            content = ('【售后争议#%d】{"售后单号":%d,"提交方":"用户",'
+                       '"纠纷分类":"实物与页面描述不符","纠纷详情":"大小不符","证据图片":[]}'
+                       % (record.id, record.id))
+            db.session.add(Complaint(user_id=users["user_id"], content=content, status="待处理"))
+            db.session.commit()
+        login(client, users["user_id"])
+        html = client.get("/user/aftersale").get_data(as_text=True)
+        assert "投诉类型：实物与页面描述不符" in html

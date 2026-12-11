@@ -10,6 +10,7 @@ app/__init__.py 和 app/models.py 是共享文件，不能修改。
 from flask import Blueprint, current_app, render_template, request, redirect, url_for, flash
 from datetime import datetime, timedelta, date
 from sqlalchemy import func
+import json
 import math
 
 from app.auth import activate_role_session
@@ -37,6 +38,18 @@ SALES_WINDOW_DAYS = 30              # 销量统计窗口
 REPURCHASE_WINDOW_DAYS = 30         # FR-14 复购统计窗口
 REPURCHASE_MIN = 2                  # FR-14 复购判定次数
 REVIEW_REPLY_MARKER = "【商家回复】"  # 评价内商家回复的标记（Review 无回复字段，追加进 content）
+
+
+def dispute_category(content):
+    """从投诉工单内容中取出纠纷分类，兼容早期未保存分类的工单。"""
+    payload = content.split("】", 1)[-1].split("【平台处理】", 1)[0]
+    try:
+        details = json.loads(payload)
+    except (TypeError, ValueError):
+        if "纠纷分类：" in payload:
+            return payload.split("纠纷分类：", 1)[1].split("；", 1)[0].strip() or "未填写"
+        return "未填写"
+    return details.get("纠纷分类") or "未填写"
 
 
 merchant_bp = Blueprint("merchant", __name__, url_prefix="/merchant")
@@ -861,6 +874,7 @@ def aftersale_list():
         if marker.isdigit():
             after_sale_id = int(marker)
             entry = submitted_disputes.setdefault(after_sale_id, {
+                "category": dispute_category(complaint.content),
                 "status": complaint.status,
                 "resolution": complaint.content.partition("【平台处理】")[2],
                 "count": 0,

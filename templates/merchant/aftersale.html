@@ -67,7 +67,7 @@
             <span style="color:var(--text-light);font-size:12px;">已处理</span>
             {% if not dispute or (dispute.status == '已处理' and dispute.count < 2) %}<button type="button" class="dispute-open" data-dispute-url="{{ url_for('merchant.aftersale_dispute', as_id=r.id) }}" data-aftersale-id="{{ r.id }}">提交平台投诉</button>{% endif %}
           </div>
-          {% if dispute %}<div style="margin-top:8px;padding:9px 11px;border:1px solid #e3ecdf;border-radius:8px;background:#fafdf8;color:#536553;font-size:12px;"><b style="color:#438d35;">{{ '平台已处理' if dispute.status=='已处理' else '投诉已提交平台，等待处理' }}</b>{% if dispute.resolution %}<div style="margin-top:5px;line-height:1.5;">处理决定：{{ dispute.resolution }}</div>{% endif %}{% if dispute.status == '已处理' and dispute.count >= 2 %}<div style="margin-top:5px;">该售后已提交两次平台投诉</div>{% endif %}</div>{% endif %}
+          {% if dispute %}<div style="margin-top:8px;padding:9px 11px;border:1px solid #e3ecdf;border-radius:8px;background:#fafdf8;color:#536553;font-size:12px;"><b style="color:#438d35;">投诉类型：{{ dispute.category }} · {{ '平台已处理' if dispute.status=='已处理' else '投诉已提交平台，等待处理' }}</b>{% if dispute.resolution %}<div style="margin-top:5px;line-height:1.5;">处理决定：{{ dispute.resolution }}</div>{% endif %}{% if dispute.status == '已处理' and dispute.count >= 2 %}<div style="margin-top:5px;">该售后已提交两次平台投诉</div>{% endif %}</div>{% endif %}
           {% endif %}
         </td>
       </tr>

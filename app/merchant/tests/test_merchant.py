@@ -14,8 +14,10 @@
 import pytest
 from datetime import datetime, timedelta
 
-from app.models import db, User, Fruit, FruitBatch, Order, AfterSale, Logistics, Message
+from app.models import (db, User, Fruit, FruitBatch, Order, AfterSale,
+                        Logistics, Message, Complaint)
 
+from app.merchant.routes import dispute_category
 from app.merchant.tests.conftest import login
 
 
@@ -289,3 +291,19 @@ class TestAfterSale:
                     follow_redirects=True)
         with app.app_context():
             assert db.session.get(AfterSale, data["as_id"]).status == "已同意"
+
+    def test_aftersale_page_shows_dispute_category(self, client, app, users):
+        data = self._setup_aftersale(app, users["merchant_id"], users["user_id"], "已完成")
+        with app.app_context():
+            record = db.session.get(AfterSale, data["as_id"])
+            record.status = "已完成"
+            content = ('【售后争议#%d】{"售后单号":%d,"提交方":"商家",'
+                       '"纠纷分类":"用户恶意申请售后","纠纷详情":"重复申请","证据图片":[]}'
+                       % (record.id, record.id))
+            db.session.add(Complaint(user_id=users["merchant_id"],
+                                     content=content, status="待处理"))
+            db.session.commit()
+        login(client, users["merchant_id"], role="merchant")
+        html = client.get("/merchant/aftersale").get_data(as_text=True)
+        assert dispute_category(content) == "用户恶意申请售后"
+        assert "投诉类型：用户恶意申请售后" in html

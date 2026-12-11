@@ -5,6 +5,7 @@
 """
 from flask import Blueprint, render_template, request, redirect, url_for, flash
 from datetime import datetime, timedelta
+import json
 from werkzeug.security import generate_password_hash, check_password_hash
 
 from app.auth import activate_role_session
@@ -16,6 +17,18 @@ from app.user import ai_service
 
 # 待支付订单的支付超时时间（分钟），超时自动取消
 PAY_TIMEOUT_MINUTES = 15
+
+
+def dispute_category(content):
+    """从投诉工单内容中取出纠纷分类，兼容早期未保存分类的工单。"""
+    payload = content.split("】", 1)[-1].split("【平台处理】", 1)[0]
+    try:
+        details = json.loads(payload)
+    except (TypeError, ValueError):
+        if "纠纷分类：" in payload:
+            return payload.split("纠纷分类：", 1)[1].split("；", 1)[0].strip() or "未填写"
+        return "未填写"
+    return details.get("纠纷分类") or "未填写"
 
 # 抽奖式优惠券池：(面额, 满减门槛, 券名)。金额从小到大，权重由 random 控制。
 COUPON_POOL = [
@@ -960,6 +973,7 @@ def aftersale_list():
             side = "用户" if complaint.user_id == user.id else "商家"
             dispute_results.setdefault(after_sale_id, []).append({
                 "side": side,
+                "category": dispute_category(complaint.content),
                 "status": complaint.status,
                 "resolution": complaint.content.partition("【平台处理】")[2],
             })
