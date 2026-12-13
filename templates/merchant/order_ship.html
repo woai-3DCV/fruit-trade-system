@@ -59,10 +59,10 @@
   <div class="card-title">确认发货</div>
   <form method="post" style="max-width:400px;">
     <div class="form-group">
-      <label>配送员</label>
-      <input type="text" name="courier" placeholder="如 张师傅">
+      <label>配送员（可留空，由物流端接单后指派）</label>
+      <input type="text" name="courier" placeholder="留空则由物流端指派">
     </div>
-    <button type="submit" class="btn btn-primary" onclick="return confirm('确认发货？发货后将扣减批次库存，订单状态变为运输中');">✅ 确认发货</button>
+    <button type="submit" class="btn btn-primary" onclick="return confirm('确认发货？发货后将扣减批次库存，等待物流端接单后才进入「运输中」');">✅ 确认发货</button>
     <a href="/merchant/orders" class="btn btn-outline">取消</a>
   </form>
 </div>

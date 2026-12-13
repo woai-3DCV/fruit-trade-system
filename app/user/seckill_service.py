@@ -216,6 +216,9 @@ class SeckillService:
             address=addr_snapshot,
         )
         db.session.add(order)
+        # 秒杀同样扣减商品可售库存，保证商品库存与秒杀活动库存口径一致
+        if fruit is not None and (fruit.stock or 0) > 0:
+            fruit.stock -= 1
         db.session.commit()
 
     def start_consumer(self):

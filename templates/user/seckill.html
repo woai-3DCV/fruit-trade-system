@@ -78,7 +78,7 @@
       <div style="flex-shrink:0;">
         {% if status == '进行中' and remaining > 0 %}
         <form method="post" action="/user/seckill/{{ s.id }}/buy" style="margin:0;">
-          <button type="submit" style="background:linear-gradient(90deg,#ff4d4f,#ff7875);color:#fff;font-weight:bold;border:none;border-radius:22px;padding:12px 26px;cursor:pointer;font-size:15px;box-shadow:0 4px 10px rgba(255,77,79,0.35);">立即抢购</button>
+          <button type="submit" style="background:linear-gradient(90deg,#ff4d4f,#ff7875);color:#fff;font-weight:bold;border:none;border-radius:22px;padding:12px 26px;cursor:pointer;font-size:15px;box-shadow:0 4px 10px rgba(255,77,79,0.35);">加入购物车</button>
         </form>
         {% elif remaining <= 0 %}
         <button style="background:#e8e8e8;color:#999;border:none;border-radius:22px;padding:12px 26px;font-size:15px;cursor:not-allowed;">已售罄</button>

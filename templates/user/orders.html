@@ -30,7 +30,7 @@
 
   <!-- 订单状态分类标签 -->
   <div class="order-tabs">
-    {% set tabs = ['全部','待支付','待发货','运输中','已完成','已取消'] %}
+    {% set tabs = ['全部','待支付','待发货','退款中','运输中','已完成','已取消'] %}
     {% for t in tabs %}
     <a href="/user/orders?status={{ t }}" class="order-tab {{ 'active' if current_status==t }}">
       {{ t }}
@@ -40,14 +40,12 @@
   </div>
 
   {% if orders %}
-  <!-- 批量结算表单：勾选多个待支付订单统一支付 -->
-  <form method="post" action="/user/order/batch-pay" id="batch-form">
   {% for o in orders %}
   <div style="background:#fff;border:1px solid #f0f0f0;border-radius:10px;margin-bottom:14px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,0.04);">
     <!-- 订单头部：勾选 + 订单号 + 状态 -->
     <div style="display:flex;align-items:center;gap:12px;padding:12px 18px;background:#fafafa;border-bottom:1px solid #f0f0f0;">
       {% if o.status == '待支付' %}
-      <input type="checkbox" name="order_ids" value="{{ o.id }}" class="order-check" data-price="{{ o.total_price }}" style="width:16px;height:16px;cursor:pointer;">
+      <input type="checkbox" name="order_ids" value="{{ o.id }}" class="order-check" data-price="{{ o.total_price }}" form="batch-form" style="width:16px;height:16px;cursor:pointer;">
       {% endif %}
       <div style="font-size:13px;color:#999;flex:1;">
         订单号 #{{ o.id }}
@@ -58,16 +56,16 @@
         </span>
         {% endif %}
       </div>
-      {% set status_style = {'待支付':'#faad14','待发货':'#1890ff','运输中':'#722ed1','已完成':'#52c41a','已取消':'#999'} %}
+      {% set status_style = {'待支付':'#faad14','待发货':'#1890ff','退款中':'#fa8c16','运输中':'#722ed1','已完成':'#52c41a','已取消':'#999'} %}
       <span style="font-size:14px;font-weight:bold;color:{{ status_style.get(o.status,'#999') }};">{{ o.status }}</span>
       <button type="button" class="btn btn-outline order-detail-btn" data-id="{{ o.id }}" style="padding:4px 10px;font-size:12px;">查看详情</button>
-      {% if o.status in ('已完成','待发货','运输中') %}
+      {% if o.status in ('已完成','运输中') %}
       <button type="button" class="btn btn-outline aftersale-btn" data-id="{{ o.id }}" data-name="{{ o.fruit.name }}" style="padding:4px 10px;font-size:12px;">申请售后</button>
       {% endif %}
     </div>
     <!-- 商品行 -->
     <div style="display:flex;align-items:center;gap:14px;padding:16px 18px;">
-      <div style="width:60px;height:60px;background:#f8f8f8;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:30px;flex-shrink:0;">{{ o.fruit.emoji or '🍓' }}</div>
+      <div style="width:60px;height:60px;background:#f8f8f8;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:30px;flex-shrink:0;overflow:hidden;">{% if o.fruit.image_url %}<img src="{{ o.fruit.image_url }}" style="width:100%;height:100%;object-fit:cover;">{% else %}{{ o.fruit.emoji or '🍓' }}{% endif %}</div>
       <div style="flex:1;min-width:0;">
         <div style="font-weight:bold;font-size:15px;color:#333;">{{ o.fruit.name }}</div>
         <div style="font-size:12px;color:#999;margin-top:2px;">{{ o.fruit.origin }} · ×{{ o.quantity }}</div>
@@ -93,6 +91,17 @@
           </form>
           <a href="/user/order/{{ o.id }}/pay" class="btn btn-primary" style="padding:5px 12px;font-size:12px;">立即支付</a>
         </div>
+        {% elif o.status == '待发货' %}
+        <div style="display:flex;gap:8px;margin-top:8px;justify-content:flex-end;">
+          <form method="post" action="/user/order/{{ o.id }}/cancel" style="margin:0;" onsubmit="return confirm('确定取消该订单吗？将提交退款申请，需商家同意后原路退回');">
+            <button type="submit" class="btn btn-outline" style="padding:5px 12px;font-size:12px;">取消订单</button>
+          </form>
+          <span style="font-size:12px;color:#999;">等待商家发货</span>
+        </div>
+        {% elif o.status == '退款中' %}
+        <div style="display:flex;gap:8px;margin-top:8px;justify-content:flex-end;">
+          <span style="font-size:12px;color:#fa8c16;">⏳ 退款申请处理中，等待商家同意</span>
+        </div>
         {% elif o.status == '运输中' %}
         <div style="display:flex;gap:8px;margin-top:8px;justify-content:flex-end;">
           <form method="post" action="/user/order/{{ o.id }}/confirm" style="margin:0;" onsubmit="return confirm('确认已收到商品吗？');">
@@ -109,15 +118,19 @@
   </div>
   {% endfor %}
 
-  <!-- 底部批量结算栏 -->
+  <!-- 批量结算表单：独立 form（不包裹列表，避免嵌套 form 导致取消/确认按钮失效） -->
+  <form method="post" action="/user/order/batch-pay" id="batch-form" style="display:none;"></form>
+
+  <!-- 底部批量结算栏：仅当存在待支付订单时才渲染，避免无待支付订单时误导 -->
+  {% if has_unpaid %}
   <div id="batch-bar" style="display:none;position:sticky;bottom:0;background:#fff;border:1px solid #e0e0e0;border-radius:10px;padding:14px 18px;margin-top:6px;box-shadow:0 -2px 10px rgba(0,0,0,0.06);align-items:center;justify-content:space-between;">
     <div style="font-size:14px;">
       已选 <span id="selected-count" style="color:#ff4d4f;font-weight:bold;">0</span> 单，
       合计 <span style="color:#ff4d4f;font-size:20px;font-weight:bold;">¥<span id="selected-total">0.00</span></span>
     </div>
-    <button type="submit" class="btn btn-primary" style="padding:10px 24px;">批量结算</button>
+    <button type="submit" class="btn btn-primary" style="padding:10px 24px;" form="batch-form">批量结算</button>
   </div>
-  </form>
+  {% endif %}
   {% else %}
   <div style="text-align:center;padding:60px 20px;color:#999;">
     <div style="font-size:60px;margin-bottom:16px;">📦</div>
@@ -149,8 +162,8 @@
         <div class="form-row">
           <label class="form-label">售后类型</label>
           <select name="type">
-            <option value="退款">退款</option>
-            <option value="退货">退货</option>
+            <option value="仅退款">仅退款</option>
+            <option value="退货退款">退货退款</option>
           </select>
         </div>
         <div class="form-row">

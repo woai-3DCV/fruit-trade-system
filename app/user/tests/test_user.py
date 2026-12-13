@@ -503,10 +503,10 @@ class TestAfterSale:
         oid = self._make_shipped_order(app, fruit, users["user_id"])
         login(client, users["user_id"])
         client.post(f"/user/order/{oid}/aftersale/apply",
-                    data={"type": "退款", "reason": "第一次"})
+                    data={"type": "仅退款", "reason": "第一次"})
         resp = client.post(f"/user/order/{oid}/aftersale/apply",
-                           data={"type": "退款", "reason": "第二次"}, follow_redirects=True)
-        assert "已申请过售后" in resp.get_data(as_text=True)
+                           data={"type": "仅退款", "reason": "第二次"}, follow_redirects=True)
+        assert "已有进行中的售后申请" in resp.get_data(as_text=True)
         with app.app_context():
             assert AfterSale.query.filter_by(order_id=oid).count() == 1
 

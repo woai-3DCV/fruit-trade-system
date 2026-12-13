@@ -33,6 +33,7 @@
     <button type="button" class="m-subtab {% if tab == 'all' %}active{% endif %}" onclick="location.href='/merchant/orders'">全部 ({{ status_counts['全部'] }})</button>
     <button type="button" class="m-subtab {% if tab == 'unpaid' %}active{% endif %}" onclick="location.href='/merchant/orders?tab=unpaid'">待支付 ({{ status_counts['待支付'] }})</button>
     <button type="button" class="m-subtab {% if tab == 'pending' %}active{% endif %}" onclick="location.href='/merchant/orders?tab=pending'">待发货 ({{ status_counts['待发货'] }})</button>
+    <button type="button" class="m-subtab {% if tab == 'refunding' %}active{% endif %}" onclick="location.href='/merchant/orders?tab=refunding'">退款中 ({{ status_counts['退款中'] }})</button>
     <button type="button" class="m-subtab {% if tab == 'timeout' %}active{% endif %}" onclick="location.href='/merchant/orders?tab=timeout'">
       超时预警 {% if status_counts['超时'] > 0 %}<span class="tab-badge" style="background:var(--danger);">{{ status_counts['超时'] }}</span>{% endif %}
     </button>
@@ -74,8 +75,14 @@
           <td>{{ (o.paid_at or o.created_at).strftime('%m-%d %H:%M') }}</td>
           <td>
             {% if o.status == '待支付' %}<span class="badge" style="background:#f5f5f5;color:var(--text-light);">{{ o.status }}</span>
-            {% elif o.status == '待发货' %}<span class="badge badge-orange" style="background:#fff7e6;color:var(--warn);border:1px solid #ffd591;">{{ o.status }}</span>
+            {% elif o.status == '待发货' %}
+              {% if e.has_logistics %}
+              <span class="badge badge-blue" style="background:#e6f7ff;color:var(--primary);border:1px solid #91d5ff;">已发货·待接单</span>
+              {% else %}
+              <span class="badge badge-orange" style="background:#fff7e6;color:var(--warn);border:1px solid #ffd591;">{{ o.status }}</span>
+              {% endif %}
             {% elif o.status == '运输中' %}<span class="badge badge-blue" style="background:#e6f7ff;color:var(--primary);border:1px solid #91d5ff;">{{ o.status }}</span>
+            {% elif o.status == '退款中' %}<span class="badge" style="background:#fff7e6;color:#fa8c16;border:1px solid #ffd591;">{{ o.status }}</span>
             {% elif o.status == '已完成' %}<span class="badge badge-green">{{ o.status }}</span>
             {% elif o.status == '已取消' %}<span class="badge badge-gray" style="background:#f5f5f5;color:var(--text-light);">{{ o.status }}</span>
             {% else %}<span class="badge">{{ o.status }}</span>{% endif %}
@@ -89,9 +96,15 @@
           {% endif %}
           <td style="text-align:right;white-space:nowrap;">
             {% if tab == 'pending' %}
+              {% if e.has_logistics %}
+              <span style="color:var(--primary);font-size:12px;">等待物流接单</span>
+              {% else %}
               <a href="/merchant/orders/{{ o.id }}/ship" class="btn btn-primary" style="padding:4px 10px;font-size:12px;text-decoration:none;">发货</a>
+              {% endif %}
             {% elif tab == 'shipping' %}
               <span style="color:var(--text-light);font-size:12px;">运输中</span>
+            {% elif tab == 'refunding' %}
+              <a href="/merchant/aftersale" class="btn btn-outline" style="padding:4px 10px;font-size:12px;text-decoration:none;">去处理退款</a>
             {% elif tab == 'completed' %}
               <span style="color:var(--text-light);font-size:12px;">已完成</span>
             {% elif tab == 'unpaid' %}

@@ -82,7 +82,9 @@
     <div class="cat-goods">
       {% for f in fruits %}
       <div class="goods-card">
-        <div class="goods-img">{{ f.emoji or '🍓' }}</div>
+        <div class="goods-img">
+          {% if f.image_url %}<img src="{{ f.image_url }}" alt="{{ f.name }}" style="width:100%;height:100%;object-fit:cover;">{% else %}{{ f.emoji or '🍓' }}{% endif %}
+        </div>
         <div class="goods-info">
           <div class="goods-name">{{ f.name }}</div>
           <div class="goods-origin">{{ f.origin }} · {{ f.sub_category }}</div>
@@ -111,7 +113,7 @@
     <div class="rec-grid">
       {% for f in recommends %}
       <div class="rec-card">
-        <div class="rec-img">{{ f.emoji or '🍓' }}</div>
+        <div class="rec-img">{% if f.image_url %}<img src="{{ f.image_url }}" alt="{{ f.name }}" style="width:100%;height:100%;object-fit:cover;">{% else %}{{ f.emoji or '🍓' }}{% endif %}</div>
         <div class="rec-name">{{ f.name }}</div>
         <div class="rec-price">¥{{ f.price }}<small>/斤</small></div>
         <div><span class="rec-hot">热销 {{ f.sales }}+</span></div>

@@ -44,7 +44,7 @@ class Order(db.Model):
     fruit_id = db.Column(db.Integer, db.ForeignKey("fruits.id"), nullable=False)
     quantity = db.Column(db.Integer, default=1)
     total_price = db.Column(db.Float)
-    status = db.Column(db.String(20), default="待支付")  # 待支付/待发货/运输中/已完成/已取消
+    status = db.Column(db.String(20), default="待支付")  # 待支付/待发货/退款中/运输中/已完成/已取消
     is_seckill = db.Column(db.Boolean, default=False)   # 是否秒杀订单
     created_at = db.Column(db.DateTime, default=_now)
     pay_deadline = db.Column(db.DateTime)               # 支付截止时间（超时自动取消）
@@ -70,6 +70,8 @@ class Cart(db.Model):
     user_id = db.Column(db.Integer, db.ForeignKey("users.id"), nullable=False)
     fruit_id = db.Column(db.Integer, db.ForeignKey("fruits.id"), nullable=False)
     quantity = db.Column(db.Integer, default=1)
+    is_seckill = db.Column(db.Boolean, default=False)          # 是否秒杀商品（结算按秒杀价）
+    seckill_activity_id = db.Column(db.Integer, nullable=True)  # 关联的秒杀活动 id（查秒杀价用）
 
     fruit = db.relationship("Fruit", backref="cart_items")
 
@@ -184,6 +186,7 @@ class Fruit(db.Model):
     category = db.Column(db.String(64))          # 大分类（水果/蔬菜/肉禽等）
     sub_category = db.Column(db.String(64))      # 细分类（苹果/柑橘/莓果等）
     emoji = db.Column(db.String(8), default="🍓")  # 商品展示图标
+    image_url = db.Column(db.Text)               # 商品图片（URL 或 base64 data URL，可空则用 emoji）
     price = db.Column(db.Float)
     origin = db.Column(db.String(128))           # 产地
     sales = db.Column(db.Integer, default=0)     # 销量（支撑热销/进度条）

@@ -14,7 +14,7 @@ import math
 
 from app.models import (
     db, User, Fruit, FruitBatch, Order, AfterSale, Logistics, Message,
-    Review, SeckillActivity,
+    Review, SeckillActivity, MerchantQualification,
 )
 
 # ============================================================
@@ -68,6 +68,18 @@ def _require_merchant():
         flash("请先登录商家账号", "error")
         return None
     return mid
+
+
+def _merchant_approved(mid):
+    """判断商家是否已通过资质审核。
+
+    规则：存在状态为「通过」的资质记录视为已审核；
+    若无任何资质记录（历史预置账号），视为已审核，避免破坏现有演示数据。
+    """
+    quals = MerchantQualification.query.filter_by(merchant_id=mid).all()
+    if not quals:
+        return True  # 无记录 = 历史账号，直接放行
+    return any(q.status == "通过" for q in quals)
 
 
 def _now():
@@ -221,11 +233,17 @@ def fruit_new():
     if mid is None:
         return redirect(url_for("auth.login"))
 
+    # 资质审核门槛：注册的商家需平台审核通过后才能上架商品
+    if not _merchant_approved(mid):
+        flash("您的商家资质尚未通过审核，请等待平台管理员审核后再上架商品", "error")
+        return redirect(url_for("merchant.home"))
+
     if request.method == "POST":
         name = (request.form.get("name") or "").strip()
         category = (request.form.get("category") or "").strip()
         sub_category = (request.form.get("sub_category") or "").strip()
         emoji = (request.form.get("emoji") or "🍎").strip()
+        image_url = (request.form.get("image_url") or "").strip()
         origin = (request.form.get("origin") or "").strip()
         try:
             price = float(request.form.get("price") or 0)
@@ -247,7 +265,8 @@ def fruit_new():
         else:
             fruit = Fruit(
                 name=name, category=category, sub_category=sub_category,
-                emoji=emoji, origin=origin, price=price, stock=stock,
+                emoji=emoji, image_url=image_url or None,
+                origin=origin, price=price, stock=stock,
                 is_on_sale=is_on_sale, merchant_id=mid,
             )
             db.session.add(fruit)
@@ -274,6 +293,7 @@ def fruit_edit(fruit_id):
         category = (request.form.get("category") or "").strip()
         sub_category = (request.form.get("sub_category") or "").strip()
         emoji = (request.form.get("emoji") or "🍎").strip()
+        image_url = (request.form.get("image_url") or "").strip()
         origin = (request.form.get("origin") or "").strip()
         try:
             price = float(request.form.get("price") or 0)
@@ -296,6 +316,7 @@ def fruit_edit(fruit_id):
             fruit.category = category
             fruit.sub_category = sub_category
             fruit.emoji = emoji
+            fruit.image_url = image_url or None
             fruit.origin = origin
             fruit.price = price
             fruit.stock = stock
@@ -564,6 +585,8 @@ def orders_list():
     # tab 过滤
     if tab == "pending":
         q = base_q.filter(Order.status == "待发货")
+    elif tab == "refunding":
+        q = base_q.filter(Order.status == "退款中")
     elif tab == "shipping":
         q = base_q.filter(Order.status == "运输中")
     elif tab == "completed":
@@ -581,7 +604,8 @@ def orders_list():
             if wait_hours >= SHIP_TIMEOUT_GENERAL_HOURS:
                 level = "严重超时" if wait_hours >= SHIP_TIMEOUT_SEVERE_HOURS else "一般超时"
                 enriched_all.append({"order": o, "wait_hours": round(wait_hours, 1), "level": level,
-                                     "timeout_flag": True})
+                                     "timeout_flag": True,
+                                     "has_logistics": Logistics.query.filter_by(order_id=o.id).first() is not None})
         # 聚合 aftersale
         _attach_aftersale(enriched_all, mid)
         return render_template(
@@ -600,7 +624,8 @@ def orders_list():
     # 给每个订单统一挂 enrich 字段
     enriched = []
     for o in orders:
-        e = {"order": o, "wait_hours": 0, "level": "-", "timeout_flag": False}
+        e = {"order": o, "wait_hours": 0, "level": "-", "timeout_flag": False,
+             "has_logistics": Logistics.query.filter_by(order_id=o.id).first() is not None}
         if o.status == "待发货":
             wait_hours = (now - (o.paid_at or o.created_at)).total_seconds() / 3600
             e["wait_hours"] = round(wait_hours, 1)
@@ -628,7 +653,7 @@ def _count_statuses(mid, now):
     """商家各状态订单计数（tab 上显示用）。"""
     base_q = Order.query.join(Fruit).filter(Fruit.merchant_id == mid)
     counts = {}
-    for s in ["待支付", "待发货", "运输中", "已完成", "已取消"]:
+    for s in ["待支付", "待发货", "退款中", "运输中", "已完成", "已取消"]:
         counts[s] = base_q.filter(Order.status == s).count()
     # 超时 = 待发货且等待时长 ≥ 阈值
     pending_all = base_q.filter(Order.status == "待发货").all()
@@ -638,7 +663,7 @@ def _count_statuses(mid, now):
         if wait_hours >= SHIP_TIMEOUT_GENERAL_HOURS:
             timeout_cnt += 1
     counts["超时"] = timeout_cnt
-    counts["全部"] = sum(counts[s] for s in ["待支付", "待发货", "运输中", "已完成", "已取消"])
+    counts["全部"] = sum(counts[s] for s in ["待支付", "待发货", "退款中", "运输中", "已完成", "已取消"])
     return counts
 
 
@@ -699,7 +724,12 @@ def order_ship(order_id):
             flash(f"批次库存不足（可用 {total_batch_stock}，需 {order.quantity}），无法发货", "error")
             return redirect(url_for("merchant.order_ship", order_id=order.id))
 
-        courier = (request.form.get("courier") or "配送员").strip()
+        # 防重复发货：该订单已有物流单（待接单/运输中）则不允许再次发货
+        if Logistics.query.filter_by(order_id=order.id).first() is not None:
+            flash(f"订单 #{order.id} 已发货，请勿重复操作（等待物流接单）", "error")
+            return redirect(url_for("merchant.orders_list", tab="pending"))
+
+        courier = (request.form.get("courier") or "").strip() or None
         need = order.quantity
         for b in fifo_batches:
             if need <= 0:
@@ -708,14 +738,14 @@ def order_ship(order_id):
             b.stock -= take
             need -= take
 
-        order.status = "运输中"
         order.paid_at = order.paid_at or _now()
-        # 物流单初始状态为「待发货」（语义 = 待配送员接单，非「待商家发货」），
-        # 后续由物流端执行「接单→运输中→完成配送」，完成时同步订单为「已完成」。
+        # 商家发货：订单保持「待发货」（语义 = 等待物流接单），
+        # 物流单初始状态为「待发货」（= 待配送员接单），配送员留空由物流端接单后指派。
+        # 订单状态流转：待发货 --物流接单--> 运输中 --用户确认收货--> 已完成
         logi = Logistics(order_id=order.id, status="待发货", courier=courier)
         db.session.add(logi)
         db.session.commit()
-        flash(f"订单 #{order.id} 已发货 ✅", "success")
+        flash(f"订单 #{order.id} 已发货 ✅，等待物流接单", "success")
         return redirect(url_for("merchant.orders_list", tab="pending"))
 
     return render_template(
@@ -802,6 +832,11 @@ def orders_batch_ship():
             failed.append((oid, "订单不存在或状态不符"))
             continue
 
+        # 防重复发货
+        if Logistics.query.filter_by(order_id=order.id).first() is not None:
+            failed.append((oid, "已发货，勿重复操作"))
+            continue
+
         fifo_batches = (FruitBatch.query
             .filter_by(fruit_id=order.fruit.id)
             .filter(FruitBatch.stock > 0)
@@ -820,10 +855,9 @@ def orders_batch_ship():
             b.stock -= take
             need -= take
 
-        order.status = "运输中"
         order.paid_at = order.paid_at or _now()
-        courier = request.form.get("courier") or "批量配送员"
-        # 同上：物流单「待发货」= 待接单，由物流端接单后进入运输中
+        courier = (request.form.get("courier") or "").strip() or None
+        # 同上：商家发货保持订单「待发货」，物流单「待发货」= 待接单，配送员留空由物流端指派
         logi = Logistics(order_id=order.id, status="待发货", courier=courier)
         db.session.add(logi)
         success += 1
@@ -886,11 +920,12 @@ def aftersale_approve(as_id):
 
     record.status = "已同意"
 
-    # 待发货订单退款通过：取消订单并回补商品库存
-    # （下单时已扣 Fruit.stock，尚未发货所以没有扣批次库存）
+    # 退款通过：取消订单并回补商品库存
+    # （「退款中」= 用户申请取消订单；「待发货」= 用户对未发货订单申请仅退款。
+    #   两者下单时都已扣 Fruit.stock，尚未发货所以没有扣批次库存）
     order = record.order
     cancelled = False
-    if order and order.status == "待发货":
+    if order and order.status in ("退款中", "待发货"):
         order.status = "已取消"
         cancelled = True
         if order.fruit:
@@ -926,6 +961,9 @@ def aftersale_reject(as_id):
             flash("请填写拒绝理由", "error")
         else:
             record.status = "已拒绝"
+            # 若订单因「退款中」被拒绝，恢复为「待发货」（用户取消申请被驳回）
+            if record.order and record.order.status == "退款中":
+                record.order.status = "待发货"
             # 复用 Message 表通知用户：AfterSale 无商家回复字段
             msg = Message(
                 user_id=record.user_id,

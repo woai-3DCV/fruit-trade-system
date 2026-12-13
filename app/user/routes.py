@@ -6,6 +6,7 @@
 from flask import Blueprint, render_template, request, redirect, url_for, session, flash
 from datetime import datetime, timedelta
 from werkzeug.security import generate_password_hash, check_password_hash
+import re
 
 from app.models import db, User, Fruit, Cart, Order, SeckillActivity, BrowseHistory, Address, Message, AfterSale, Review, Favorite, Coupon
 from app.user.seckill_service import seckill_service
@@ -14,6 +15,23 @@ from app.user import ai_service
 
 # 待支付订单的支付超时时间（分钟），超时自动取消
 PAY_TIMEOUT_MINUTES = 15
+
+# 中国大陆手机号：1 开头 + 10 位数字
+_PHONE_RE = re.compile(r"^1\d{10}$")
+
+
+def _valid_phone(phone: str) -> bool:
+    """校验中国大陆手机号格式（11 位，1 开头）。"""
+    return bool(phone) and _PHONE_RE.match(phone.strip()) is not None
+
+
+def _cart_item_price(item):
+    """购物车条目实付单价：秒杀商品按秒杀价，否则按商品原价。"""
+    if getattr(item, "is_seckill", False) and item.seckill_activity_id:
+        act = SeckillActivity.query.get(item.seckill_activity_id)
+        if act and act.seckill_price is not None:
+            return float(act.seckill_price)
+    return float(item.fruit.price or 0) if item.fruit else 0.0
 
 # 抽奖式优惠券池：(面额, 满减门槛, 券名)。金额从小到大，权重由 random 控制。
 COUPON_POOL = [
@@ -107,7 +125,7 @@ def seckill():
 
 @user_bp.route("/seckill/<int:activity_id>/buy", methods=["POST"])
 def seckill_buy(activity_id):
-    """抢购接口。"""
+    """秒杀抢购：加入购物车（按秒杀价，限购 1 件），由用户在购物车统一结算。"""
     if current_user_id() is None:
         flash("请先登录", "error")
         return redirect(url_for("auth.login"))
@@ -122,19 +140,44 @@ def seckill_buy(activity_id):
         flash("该秒杀活动" + ("尚未开始" if status == "未开始" else "已结束"), "error")
         return redirect(url_for("user.seckill"))
 
-    result = seckill_service.seckill(activity_id, current_user_id())
+    # 商品库存校验：秒杀同样需要商品有可售库存，不能凭空抢
+    fruit = activity.fruit
+    if fruit is None or (fruit.stock or 0) <= 0:
+        flash("该商品已无库存，无法秒杀", "error")
+        return redirect(url_for("user.seckill"))
 
-    if result == "SUCCESS":
-        # 抢购成功：订单已入队异步生成，无需在此同步建单
-        flash("🎉 抢购成功！订单正在生成，请到「我的订单」查看并尽快支付", "success")
-    elif result == "REPEAT_BUY":
-        flash("你已抢过该商品（限购）", "error")
-    elif result == "LIMITED":
-        flash("当前抢购人数过多，请稍后再试", "error")
-    else:
+    # 秒杀活动剩余库存校验
+    remaining = seckill_service.get_remaining_stock(activity_id)
+    if remaining <= 0:
         flash("手慢了，已售罄", "error")
+        return redirect(url_for("user.seckill"))
 
-    return redirect(url_for("user.seckill"))
+    # 限购：同一用户同一活动只允许加购一次（购物车中已有则拒绝）
+    already = Cart.query.filter_by(
+        user_id=current_user_id(), is_seckill=True, seckill_activity_id=activity_id
+    ).first()
+    if already:
+        flash("该秒杀商品已在购物车中（限购 1 件）", "error")
+        return redirect(url_for("user.cart"))
+
+    # 原子扣减秒杀活动库存（防超卖）
+    if not seckill_service._decr_stock_atomic(activity_id):
+        flash("手慢了，已售罄", "error")
+        return redirect(url_for("user.seckill"))
+
+    # 写入购物车（秒杀标记 + 关联活动，结算时按秒杀价）
+    item = Cart(
+        user_id=current_user_id(),
+        fruit_id=activity.fruit_id,
+        quantity=1,
+        is_seckill=True,
+        seckill_activity_id=activity_id,
+    )
+    db.session.add(item)
+    db.session.commit()
+
+    flash("🎉 已抢到秒杀价，请到购物车结算", "success")
+    return redirect(url_for("user.cart"))
 
 
 # ---------------- 商品浏览与详情 ----------------
@@ -320,8 +363,14 @@ def cart():
     items = Cart.query.filter_by(user_id=current_user_id()).all() if current_user_id() else []
     # 过滤掉商品已下架/删除的条目，只统计有效商品
     valid_items = [i for i in items if i.fruit and i.fruit.is_on_sale]
-    total = sum(i.fruit.price * i.quantity for i in valid_items)
-    return render_template("user/cart.html", items=valid_items, total=total)
+    # 计算每件商品的实付单价（秒杀商品用秒杀价，否则原价）
+    prices = {}
+    total = 0.0
+    for i in valid_items:
+        p = _cart_item_price(i)
+        prices[i.id] = p
+        total += p * i.quantity
+    return render_template("user/cart.html", items=valid_items, total=total, prices=prices)
 
 
 @user_bp.route("/cart/add/<int:fruit_id>", methods=["POST"])
@@ -344,8 +393,9 @@ def cart_add(fruit_id):
         return redirect(request.referrer or url_for("user.cart"))
     existing = Cart.query.filter_by(user_id=current_user_id(), fruit_id=fruit_id).first()
     already = existing.quantity if existing else 0
-    if already + quantity > (fruit.stock or 0):
-        flash(f"「{fruit.name}」库存不足（仅剩 {fruit.stock or 0} 件，购物车已有 {already} 件）", "error")
+    stock = int(fruit.stock or 0)
+    if already + quantity > stock:
+        flash(f"「{fruit.name}」库存不足（仅剩 {stock} 件，购物车已有 {already} 件）", "error")
         return redirect(request.referrer or url_for("user.cart"))
 
     if existing:
@@ -402,7 +452,8 @@ def checkout():
         if not items:
             flash("购物车是空的", "error")
             return redirect(url_for("user.cart"))
-        total = sum(item.fruit.price * item.quantity for item in items)
+        total = sum(_cart_item_price(item) * item.quantity for item in items)
+        prices = {item.id: _cart_item_price(item) for item in items}
         addresses = Address.query.filter_by(user_id=current_user_id()).order_by(Address.is_default.desc(), Address.id.desc()).all()
         # 可用优惠券（未使用 + 未过期 + 满足满减门槛）
         _refresh_coupon_status(current_user_id())
@@ -413,7 +464,7 @@ def checkout():
         ).order_by(Coupon.amount.desc()).all()
         return render_template(
             "user/checkout.html", items=items, total=total,
-            addresses=addresses, coupons=usable,
+            prices=prices, addresses=addresses, coupons=usable,
         )
 
     # POST：下单
@@ -447,7 +498,7 @@ def checkout():
             return redirect(url_for("user.cart"))
 
     # 计算总额，解析优惠券
-    total = sum(i.fruit.price * i.quantity for i in items)
+    total = sum(_cart_item_price(i) * i.quantity for i in items)
     coupon = None
     coupon_id = request.form.get("coupon_id")
     if coupon_id:
@@ -463,16 +514,18 @@ def checkout():
 
     for idx, item in enumerate(items):
         fruit = Fruit.query.get(item.fruit_id)
+        unit_price = _cart_item_price(item)
         # 优惠券只抵扣第一笔订单（简化：整单一张券，均摊到首个商品）
         order_discount = discount if idx == 0 else 0.0
         order = Order(
             user_id=current_user_id(),
             fruit_id=item.fruit_id,
             quantity=item.quantity,
-            total_price=fruit.price * item.quantity,
+            total_price=unit_price * item.quantity,
             discount=order_discount,
             coupon_id=coupon.id if (coupon and idx == 0) else None,
             status="待支付",
+            is_seckill=bool(getattr(item, "is_seckill", False)),
             pay_deadline=datetime.now() + timedelta(minutes=PAY_TIMEOUT_MINUTES),
             address=address_snapshot,
         )
@@ -531,7 +584,7 @@ def orders():
 
     # 各状态数量（用于标签页显示）
     status_counts = {}
-    for s in ["全部", "待支付", "待发货", "运输中", "已完成", "已取消"]:
+    for s in ["全部", "待支付", "待发货", "退款中", "运输中", "已完成", "已取消"]:
         if s == "全部":
             status_counts[s] = Order.query.filter_by(user_id=current_user_id()).count()
         else:
@@ -543,22 +596,47 @@ def orders():
         current_status=status,
         status_counts=status_counts,
         timeout_minutes=PAY_TIMEOUT_MINUTES,
+        has_unpaid=status_counts.get("待支付", 0) > 0,
     )
 
 
 @user_bp.route("/order/<int:order_id>/cancel", methods=["POST"])
 def order_cancel(order_id):
-    """取消订单（仅待支付可取消）。"""
+    """申请取消订单（仅待发货可申请，走售后退款流程，需商家同意后真正退款）。
+
+    待支付：直接取消（未付款，无需商家介入）。
+    待发货：提交「仅退款」售后申请，订单置为「退款中」，等商家同意后变「已取消」并回补库存。
+    其他状态（运输中/已完成/已取消/退款中）：不允许取消。
+    """
     if current_user_id() is None:
         return redirect(url_for("auth.login"))
     order = Order.query.filter_by(id=order_id, user_id=current_user_id()).first()
-    if order and order.status == "待支付":
+    if not order:
+        flash("订单不存在", "error")
+        return redirect(url_for("user.orders"))
+
+    if order.status == "待支付":
+        # 未支付订单直接取消，回补预扣库存
         order.status = "已取消"
-        _refund_stock(order)  # 回补预扣库存
+        _refund_stock(order)
         db.session.commit()
         flash("订单已取消", "success")
+    elif order.status == "待发货":
+        # 已支付未发货：提交「仅退款」售后申请，需商家同意后才真正退款取消
+        existing = AfterSale.query.filter_by(order_id=order.id).order_by(AfterSale.id.desc()).first()
+        if existing and existing.status in ("待处理", "已同意", "已完成"):
+            flash("该订单已有进行中的售后申请，请勿重复提交", "error")
+            return redirect(url_for("user.aftersale_list"))
+        record = AfterSale(
+            order_id=order.id, user_id=current_user_id(),
+            type="仅退款", reason="用户申请取消订单",
+        )
+        db.session.add(record)
+        order.status = "退款中"
+        db.session.commit()
+        flash("取消申请已提交，等待商家同意退款", "success")
     else:
-        flash("该订单无法取消", "error")
+        flash("该订单当前状态无法取消（已发货请走售后）", "error")
     return redirect(url_for("user.orders"))
 
 
@@ -698,8 +776,13 @@ def profile_update():
     user = _require_login()
     if user is None:
         return redirect(url_for("auth.login"))
+    new_phone = request.form.get("phone", "").strip()
+    # 手机号校验：留空允许，非空则必须是合法手机号
+    if new_phone and not _valid_phone(new_phone):
+        flash("手机号格式不正确（应为 11 位、1 开头）", "error")
+        return redirect(url_for("user.profile"))
     user.nickname = request.form.get("nickname", "").strip() or user.username
-    user.phone = request.form.get("phone", "").strip()
+    user.phone = new_phone
     user.gender = request.form.get("gender", "保密")
     db.session.commit()
     flash("资料已更新", "success")
@@ -758,6 +841,9 @@ def address_add():
     detail = request.form.get("detail", "").strip()
     if not (receiver and phone and detail):
         flash("请填写完整的收货信息", "error")
+        return redirect(url_for("user.profile"))
+    if not _valid_phone(phone):
+        flash("收货手机号格式不正确（应为 11 位、1 开头）", "error")
         return redirect(url_for("user.profile"))
     addr = Address(user_id=user.id, receiver=receiver, phone=phone, detail=detail,
                    is_default=(Address.query.filter_by(user_id=user.id).count() == 0))
@@ -944,18 +1030,21 @@ def aftersale_apply(order_id):
         flash("订单不存在", "error")
         return redirect(url_for("user.orders"))
 
-    # 只允许对已支付/已完成/待发货等非取消订单申请售后
-    if order.status in ("已取消", "待支付"):
+    # 只允许对已支付/已完成等非取消、非退款中订单申请售后；
+    # 待发货订单的「仅退款」统一走「申请退款」入口（order_cancel）
+    if order.status in ("已取消", "待支付", "退款中"):
         flash("该订单状态无法申请售后", "error")
         return redirect(url_for("user.orders"))
 
-    # 已申请过则拒绝重复
-    existing = AfterSale.query.filter_by(order_id=order.id).first()
-    if existing:
-        flash("该订单已申请过售后", "error")
+    # 已申请过且未被拒绝的，拒绝重复申请；被拒绝后可重新申请
+    existing = AfterSale.query.filter_by(order_id=order.id).order_by(AfterSale.id.desc()).first()
+    if existing and existing.status in ("待处理", "已同意", "已完成"):
+        flash("该订单已有进行中的售后申请，请勿重复提交", "error")
         return redirect(url_for("user.aftersale_list"))
 
-    atype = request.form.get("type", "退款")
+    atype = request.form.get("type", "仅退款")
+    if atype not in ("仅退款", "退货退款"):
+        atype = "仅退款"
     reason = (request.form.get("reason") or "").strip()
     if not reason:
         flash("请填写申请原因", "error")

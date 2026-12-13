@@ -141,8 +141,11 @@ def start_shipping(logistics_id):
 
     try:
         task.status = target
-        # 默认不同步 Order.status：写入需组长确认后启用
-        # 【需组长确认后启用】order.status = "运输中"
+        # 物流接单（待发货→运输中）时同步订单状态为「运输中」，
+        # 保证商家发货后订单仍为「待发货」，直到配送员真正接单才进入运输中。
+        order = services.get_order(task.order_id)
+        if order is not None and order.status == "待发货":
+            order.status = "运输中"
         db.session.commit()
     except Exception:
         db.session.rollback()
@@ -234,17 +237,11 @@ def complete_delivery(logistics_id):
 
     try:
         task.status = rules.STATUS_FINISHED
-        # 【组长确认启用】配送完成时同步订单状态为「已完成」，
-        # 使物流端、商家端、用户端三端状态一致（否则用户端订单会一直停在「运输中」）。
-        # 用户端「确认收货」仍保留，作为用户手动确认的兜底（已完成后幂等，不重复累加销量）。
-        order = services.get_order(task.order_id)
-        if order is not None and order.status != "已完成":
-            order.status = "已完成"
-            if order.completed_at is None:
-                order.completed_at = datetime.now()
-            # 与用户端「确认收货」保持一致：订单首次完成时累加商品销量（支撑热销榜/推荐）
-            if order.fruit is not None:
-                order.fruit.sales = (order.fruit.sales or 0) + order.quantity
+        # 配送完成：仅将物流单置为「已完成」，订单保持「运输中」，
+        # 由用户端手动「确认收货」后才变为「已完成」。
+        # 这样符合真实购物流程：快递送达后由买家确认收货（有一周左右时限），
+        # 买家迟迟不确认，系统才自动确认。这里保留用户手动确认环节，
+        # 销量累加统一在用户端「确认收货」时进行，避免重复累加。
         db.session.commit()
     except Exception:
         db.session.rollback()

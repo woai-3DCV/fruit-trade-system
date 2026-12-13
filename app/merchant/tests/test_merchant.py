@@ -179,14 +179,15 @@ class TestShip:
         assert "已发货" in resp.get_data(as_text=True)
         with app.app_context():
             order = db.session.get(Order, data["order_id"])
-            assert order.status == "运输中"
+            # 商家发货后订单保持「待发货」，待物流接单才进入「运输中」
+            assert order.status == "待发货"
             # FIFO：先扣早到期的 b1(2)，再扣 b2(1)
             assert db.session.get(FruitBatch, data["b1_id"]).stock == 0
             assert db.session.get(FruitBatch, data["b2_id"]).stock == 9
-            # 生成物流单
+            # 生成物流单（初始「待发货」= 待接单，配送员留空由物流端指派）
             logi = Logistics.query.filter_by(order_id=data["order_id"]).first()
             assert logi is not None
-            assert logi.courier == "顺丰"
+            assert logi.status == "待发货"
 
     def test_ship_insufficient_batch_stock(self, client, app, users):
         data = self._setup_order_and_batches(app, users["merchant_id"], users["user_id"], qty=50)

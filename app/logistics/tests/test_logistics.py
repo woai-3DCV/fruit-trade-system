@@ -380,10 +380,10 @@ class TestCompleteDelivery:
         assert task_snapshot(app, task_id)["status"] == "已完成"
 
     def test_complete_syncs_order_status(self, app, client, sample):
-        """完成配送时同步订单状态为「已完成」并记录完成时间（组长已确认启用）。
+        """完成配送仅将物流单置为「已完成」，订单保持「运输中」。
 
-        这是四端联动的关键：否则用户端订单会一直停在「运输中」。
-        用户端「确认收货」仍保留为兜底，且已完成订单幂等、不重复累加销量。
+        按真实购物流程，快递送达后由买家手动「确认收货」，
+        买家迟迟不确认系统才自动确认。销量累加统一在用户端「确认收货」时进行。
         """
         login(client, "logistics")
         task_id = sample["task_shipping"]
@@ -392,8 +392,8 @@ class TestCompleteDelivery:
         assert before["status"] == "运输中"          # 前置条件：订单当前在运输中
         client.post(f"/logistics/task/{task_id}/complete")
         after = order_snapshot(app, order_id)
-        assert after["status"] == "已完成"           # 状态已同步
-        assert after["completed_at"] is not None     # 完成时间已记录
+        assert after["status"] == "运输中"           # 订单保持运输中，等用户手动确认收货
+        assert after["completed_at"] is None         # 不自动记录完成时间
 
     def test_finished_task_cannot_restart(self, client, app, sample):
         login(client, "logistics")
