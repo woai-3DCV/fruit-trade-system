@@ -76,8 +76,14 @@ class SeckillService:
         self._redis = None
         if _HAS_REDIS:
             try:
-                self._redis = redis.Redis(host="127.0.0.1", port=6379, db=0, decode_responses=True)
-                self._redis.ping()  # 测试连接
+                from redis.backoff import NoBackoff
+                from redis.retry import Retry
+                self._redis = redis.Redis(
+                    host="127.0.0.1", port=6379, db=0, decode_responses=True,
+                    socket_connect_timeout=1, socket_timeout=1, retry_on_timeout=False,
+                    retry=Retry(NoBackoff(), 0),  # 禁用重试，无 Redis 时立即降级
+                )
+                self._redis.ping()  # 测试连接（无 Redis 时 1 秒内失败并降级）
             except Exception:
                 self._redis = None  # 连不上就降级到数据库原子扣减
 
