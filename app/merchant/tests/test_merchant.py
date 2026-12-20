@@ -25,22 +25,25 @@ from app.merchant.tests.conftest import login
 # 一、角色权限
 # ============================================================
 class TestPermission:
+    @staticmethod
     @pytest.mark.parametrize("url", [
         "/merchant/", "/merchant/fruits", "/merchant/orders",
         "/merchant/aftersale", "/merchant/report",
     ])
-    def test_get_requires_login(self, client, url):
+    def test_get_requires_login(client, url):
         resp = client.get(url)
         assert resp.status_code == 302
         assert "/login" in resp.headers["Location"]
 
-    def test_non_merchant_redirects_to_login(self, client, users):
+    @staticmethod
+    def test_non_merchant_redirects_to_login(client, users):
         login(client, users["user_id"], role="user")
         resp = client.get("/merchant/")
         assert resp.status_code == 302
         assert "/login" in resp.headers["Location"]
 
-    def test_merchant_can_access_home(self, client, users):
+    @staticmethod
+    def test_merchant_can_access_home(client, users):
         login(client, users["merchant_id"], role="merchant")
         assert client.get("/merchant/").status_code == 200
 
@@ -49,7 +52,8 @@ class TestPermission:
 # 二、商品管理
 # ============================================================
 class TestFruitManage:
-    def test_new_fruit(self, client, app, users):
+    @staticmethod
+    def test_new_fruit(client, app, users):
         login(client, users["merchant_id"], role="merchant")
         resp = client.post("/merchant/fruits/new", data={
             "name": "赣南脐橙", "category": "水果", "sub_category": "柑橘",
@@ -65,7 +69,8 @@ class TestFruitManage:
             assert f.is_on_sale is True
             assert f.merchant_id == users["merchant_id"]
 
-    def test_new_fruit_name_required(self, client, app, users):
+    @staticmethod
+    def test_new_fruit_name_required(client, app, users):
         login(client, users["merchant_id"], role="merchant")
         client.post("/merchant/fruits/new", data={
             "name": "", "price": "10", "stock": "10",
@@ -73,7 +78,8 @@ class TestFruitManage:
         with app.app_context():
             assert Fruit.query.count() == 0
 
-    def test_new_fruit_price_positive(self, client, app, users):
+    @staticmethod
+    def test_new_fruit_price_positive(client, app, users):
         login(client, users["merchant_id"], role="merchant")
         client.post("/merchant/fruits/new", data={
             "name": "苹果", "price": "0", "stock": "10",
@@ -81,7 +87,8 @@ class TestFruitManage:
         with app.app_context():
             assert Fruit.query.count() == 0
 
-    def test_new_fruit_stock_non_negative(self, client, app, users):
+    @staticmethod
+    def test_new_fruit_stock_non_negative(client, app, users):
         login(client, users["merchant_id"], role="merchant")
         client.post("/merchant/fruits/new", data={
             "name": "苹果", "price": "10", "stock": "-5",
@@ -89,7 +96,8 @@ class TestFruitManage:
         with app.app_context():
             assert Fruit.query.count() == 0
 
-    def test_edit_fruit(self, client, app, users):
+    @staticmethod
+    def test_edit_fruit(client, app, users):
         with app.app_context():
             f = Fruit(name="苹果", price=10, stock=20, merchant_id=users["merchant_id"])
             db.session.add(f)
@@ -106,7 +114,8 @@ class TestFruitManage:
             assert f.price == 15
             assert f.stock == 30
 
-    def test_toggle_on_sale(self, client, app, users):
+    @staticmethod
+    def test_toggle_on_sale(client, app, users):
         with app.app_context():
             f = Fruit(name="苹果", price=10, stock=20, merchant_id=users["merchant_id"],
                       is_on_sale=True)
@@ -121,7 +130,8 @@ class TestFruitManage:
         with app.app_context():
             assert db.session.get(Fruit, fid).is_on_sale is True
 
-    def test_fruit_isolation_between_merchants(self, client, app, users):
+    @staticmethod
+    def test_fruit_isolation_between_merchants(client, app, users):
         """商家 A 不能编辑/上下架商家 B 的商品。"""
         with app.app_context():
             other = User(username="merchant2", password_hash="x", role="merchant")
@@ -149,7 +159,8 @@ class TestFruitManage:
 # 三、发货（FIFO 批次扣减）
 # ============================================================
 class TestShip:
-    def _setup_order_and_batches(self, app, merchant_id, user_id, qty=3):
+    @staticmethod
+    def _setup_order_and_batches(app, merchant_id, user_id, qty=3):
         """创建待发货订单 + FIFO 批次。"""
         with app.app_context():
             f = Fruit(name="苹果", price=10, stock=100, merchant_id=merchant_id)
@@ -201,7 +212,8 @@ class TestShip:
             assert db.session.get(Order, data["order_id"]).status == "待发货"
             assert Logistics.query.filter_by(order_id=data["order_id"]).count() == 0
 
-    def test_ship_non_pending_order_rejected(self, client, app, users):
+    @staticmethod
+    def test_ship_non_pending_order_rejected(client, app, users):
         with app.app_context():
             f = Fruit(name="苹果", price=10, stock=100, merchant_id=users["merchant_id"])
             db.session.add(f)
@@ -220,12 +232,14 @@ class TestShip:
 # 四、批量发货
 # ============================================================
 class TestBatchShip:
-    def test_batch_ship_empty_ids(self, client, users):
+    @staticmethod
+    def test_batch_ship_empty_ids(client, users):
         login(client, users["merchant_id"], role="merchant")
         resp = client.get("/merchant/orders/batch-ship", follow_redirects=True)
         assert "请先勾选要批量发货的订单" in resp.get_data(as_text=True)
 
-    def test_batch_ship_over_limit(self, client, users):
+    @staticmethod
+    def test_batch_ship_over_limit(client, users):
         login(client, users["merchant_id"], role="merchant")
         ids = ",".join(str(i) for i in range(1, 60))
         resp = client.get(f"/merchant/orders/batch-ship?ids={ids}", follow_redirects=True)
@@ -236,7 +250,8 @@ class TestBatchShip:
 # 五、售后审核
 # ============================================================
 class TestAfterSale:
-    def _setup_aftersale(self, app, merchant_id, user_id, order_status="待发货"):
+    @staticmethod
+    def _setup_aftersale(app, merchant_id, user_id, order_status="待发货"):
         with app.app_context():
             f = Fruit(name="苹果", price=10, stock=100, merchant_id=merchant_id)
             db.session.add(f)

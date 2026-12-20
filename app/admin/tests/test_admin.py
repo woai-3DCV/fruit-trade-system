@@ -23,17 +23,19 @@ from app.admin.tests.conftest import login
 # 一、权限校验
 # ============================================================
 class TestPermission:
+    @staticmethod
     @pytest.mark.parametrize("url", [
         "/admin/", "/admin/dashboard", "/admin/qualifications",
         "/admin/users", "/admin/complaints",
     ])
-    def test_non_admin_forbidden(self, client, users, url):
+    def test_non_admin_forbidden(client, users, url):
         login(client, users["user_id"], role="user")
         # 当前 auth 会将会话切回已登录的用户身份并重定向到登录页（302），
         # 不再直接返回 403；两种写法都表示非管理员无法访问。
         assert client.get(url).status_code in (302, 403)
 
-    def test_admin_can_access_home(self, client, users):
+    @staticmethod
+    def test_admin_can_access_home(client, users):
         login(client, users["admin_id"], role="admin")
         assert client.get("/admin/").status_code == 200
 
@@ -42,7 +44,8 @@ class TestPermission:
 # 二、运营概览统计
 # ============================================================
 class TestDashboard:
-    def test_stats_counts(self, client, app, users):
+    @staticmethod
+    def test_stats_counts(client, app, users):
         with app.app_context():
             # 一条待审核资质 + 一条待处理投诉
             db.session.add(MerchantQualification(
@@ -54,7 +57,8 @@ class TestDashboard:
         # 统计数字应体现在页面上（用户数 1、商家数 1）
         assert "普通用户" in html or "1" in html
 
-    def test_dashboard_route(self, client, users):
+    @staticmethod
+    def test_dashboard_route(client, users):
         login(client, users["admin_id"], role="admin")
         assert client.get("/admin/dashboard").status_code == 200
 
@@ -63,7 +67,8 @@ class TestDashboard:
 # 三、资质审核
 # ============================================================
 class TestQualification:
-    def _make_qualification(self, app, merchant_id, status="待审核"):
+    @staticmethod
+    def _make_qualification(app, merchant_id, status="待审核"):
         with app.app_context():
             q = MerchantQualification(merchant_id=merchant_id, license_no="LIC001", status=status)
             db.session.add(q)
@@ -105,24 +110,28 @@ class TestQualification:
 # 四、账号管理
 # ============================================================
 class TestUsers:
-    def test_users_list_excludes_admin(self, client, users):
+    @staticmethod
+    def test_users_list_excludes_admin(client, users):
         login(client, users["admin_id"], role="admin")
         html = client.get("/admin/users").get_data(as_text=True)
         # 普通用户和商家都在列表中，管理员自身不在
         assert "普通用户" in html
         assert "商家" in html
 
-    def test_users_filter_by_role(self, client, users):
+    @staticmethod
+    def test_users_filter_by_role(client, users):
         login(client, users["admin_id"], role="admin")
         html = client.get("/admin/users?role=merchant").get_data(as_text=True)
         assert "商家" in html
 
-    def test_toggle_admin_forbidden(self, client, app, users):
+    @staticmethod
+    def test_toggle_admin_forbidden(client, app, users):
         login(client, users["admin_id"], role="admin")
         resp = client.post(f"/admin/users/{users['admin_id']}/toggle")
         assert resp.status_code == 403
 
-    def test_toggle_normal_user(self, client, users):
+    @staticmethod
+    def test_toggle_normal_user(client, users):
         login(client, users["admin_id"], role="admin")
         # 停用/恢复普通用户不报错（用 session 标记演示，不断言内部状态）
         resp = client.post(f"/admin/users/{users['user_id']}/toggle", follow_redirects=True)
@@ -133,7 +142,8 @@ class TestUsers:
 # 五、投诉处理
 # ============================================================
 class TestComplaint:
-    def _make_complaint(self, app, user_id, content="商品质量差", status="待处理"):
+    @staticmethod
+    def _make_complaint(app, user_id, content="商品质量差", status="待处理"):
         with app.app_context():
             c = Complaint(user_id=user_id, content=content, status=status)
             db.session.add(c)
@@ -159,7 +169,8 @@ class TestComplaint:
         html = client.get("/admin/complaints?q=不存在的关键词").get_data(as_text=True)
         assert "物流太慢" not in html
 
-    def test_summary_includes_complaint_category(self):
+    @staticmethod
+    def test_summary_includes_complaint_category():
         content = ('【售后争议#7】{"售后单号":7,"提交方":"用户",'
                    '"纠纷分类":"退款金额或进度争议","纠纷详情":"未退款","证据图片":[]}')
         assert complaint_summary(content)["category"] == "退款金额或进度争议"

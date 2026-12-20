@@ -30,25 +30,28 @@ from app.user.tests.conftest import login
 # 一、登录拦截（未登录访问受保护页面跳登录）
 # ============================================================
 class TestAuthRedirect:
+    @staticmethod
     @pytest.mark.parametrize("url", [
         "/user/orders", "/user/favorites", "/user/coupons",
         "/user/profile", "/user/aftersale", "/user/chat",
     ])
-    def test_get_requires_login(self, client, url):
+    def test_get_requires_login(client, url):
         resp = client.get(url)
         assert resp.status_code == 302
         assert "/login" in resp.headers["Location"]
 
-    def test_cart_page_open_without_login_shows_empty(self, client):
+    @staticmethod
+    def test_cart_page_open_without_login_shows_empty(client):
         """购物车页允许未登录访问（仅展示空车，加购仍会拦截）。"""
         resp = client.get("/user/cart")
         assert resp.status_code == 200
 
+    @staticmethod
     @pytest.mark.parametrize("url", [
         "/user/favorite/toggle/1", "/user/cart/add/1", "/user/cart/remove/1",
         "/user/checkout", "/user/order/1/cancel", "/user/address/add",
     ])
-    def test_post_requires_login(self, client, url):
+    def test_post_requires_login(client, url):
         resp = client.post(url)
         assert resp.status_code == 302
         assert "/login" in resp.headers["Location"]
@@ -58,12 +61,14 @@ class TestAuthRedirect:
 # 二、商品浏览（首页分类/搜索 + 详情 + 浏览历史）
 # ============================================================
 class TestBrowse:
-    def test_home_lists_on_sale_fruits(self, client, fruit, users):
+    @staticmethod
+    def test_home_lists_on_sale_fruits(client, fruit, users):
         login(client, users["user_id"])
         html = client.get("/user/").get_data(as_text=True)
         assert "红富士苹果" in html
 
-    def test_home_hides_off_sale(self, client, app, fruit, users):
+    @staticmethod
+    def test_home_hides_off_sale(client, app, fruit, users):
         with app.app_context():
             f = db.session.get(Fruit, fruit)
             f.is_on_sale = False
@@ -72,12 +77,14 @@ class TestBrowse:
         html = client.get("/user/").get_data(as_text=True)
         assert "红富士苹果" not in html
 
-    def test_home_filter_by_sub_category(self, client, fruit, users):
+    @staticmethod
+    def test_home_filter_by_sub_category(client, fruit, users):
         login(client, users["user_id"])
         html = client.get("/user/?sub=苹果").get_data(as_text=True)
         assert "红富士苹果" in html
 
-    def test_home_keyword_search(self, client, fruit, users):
+    @staticmethod
+    def test_home_keyword_search(client, fruit, users):
         login(client, users["user_id"])
         html = client.get("/user/?q=烟台").get_data(as_text=True)
         assert "红富士苹果" in html
@@ -85,7 +92,8 @@ class TestBrowse:
         html = client.get("/user/?q=不存在的水果").get_data(as_text=True)
         assert "该分类暂无商品" in html
 
-    def test_fruit_detail_records_browse_history(self, client, app, fruit, users):
+    @staticmethod
+    def test_fruit_detail_records_browse_history(client, app, fruit, users):
         login(client, users["user_id"])
         client.get(f"/user/fruit/{fruit}")
         with app.app_context():
@@ -94,7 +102,8 @@ class TestBrowse:
                 user_id=users["user_id"], fruit_id=fruit
             ).count() == 1
 
-    def test_fruit_detail_404(self, client, users):
+    @staticmethod
+    def test_fruit_detail_404(client, users):
         login(client, users["user_id"])
         assert client.get("/user/fruit/999999").status_code == 404
 
@@ -103,7 +112,8 @@ class TestBrowse:
 # 三、购物车
 # ============================================================
 class TestCart:
-    def test_add_to_cart(self, client, app, fruit, users):
+    @staticmethod
+    def test_add_to_cart(client, app, fruit, users):
         login(client, users["user_id"])
         client.post(f"/user/cart/add/{fruit}", data={"quantity": "2"},
                     follow_redirects=True)
@@ -112,7 +122,8 @@ class TestCart:
             assert item is not None
             assert item.quantity == 2
 
-    def test_add_accumulates_existing(self, client, app, fruit, users):
+    @staticmethod
+    def test_add_accumulates_existing(client, app, fruit, users):
         login(client, users["user_id"])
         client.post(f"/user/cart/add/{fruit}", data={"quantity": "2"})
         client.post(f"/user/cart/add/{fruit}", data={"quantity": "3"})
@@ -120,7 +131,8 @@ class TestCart:
             item = Cart.query.filter_by(user_id=users["user_id"], fruit_id=fruit).first()
             assert item.quantity == 5
 
-    def test_add_beyond_stock_rejected(self, client, app, fruit, users):
+    @staticmethod
+    def test_add_beyond_stock_rejected(client, app, fruit, users):
         login(client, users["user_id"])
         resp = client.post(f"/user/cart/add/{fruit}", data={"quantity": "999"},
                            follow_redirects=True)
@@ -128,7 +140,8 @@ class TestCart:
         with app.app_context():
             assert Cart.query.filter_by(user_id=users["user_id"]).count() == 0
 
-    def test_add_off_sale_rejected(self, client, app, fruit, users):
+    @staticmethod
+    def test_add_off_sale_rejected(client, app, fruit, users):
         with app.app_context():
             f = db.session.get(Fruit, fruit)
             f.is_on_sale = False
@@ -137,7 +150,8 @@ class TestCart:
         resp = client.post(f"/user/cart/add/{fruit}", follow_redirects=True)
         assert "已下架" in resp.get_data(as_text=True)
 
-    def test_update_inc_dec_and_delete(self, client, app, fruit, users):
+    @staticmethod
+    def test_update_inc_dec_and_delete(client, app, fruit, users):
         login(client, users["user_id"])
         client.post(f"/user/cart/add/{fruit}", data={"quantity": "2"})
         with app.app_context():
@@ -154,7 +168,8 @@ class TestCart:
         with app.app_context():
             assert db.session.get(Cart, item_id) is None
 
-    def test_dec_to_zero_deletes(self, client, app, fruit, users):
+    @staticmethod
+    def test_dec_to_zero_deletes(client, app, fruit, users):
         login(client, users["user_id"])
         client.post(f"/user/cart/add/{fruit}", data={"quantity": "1"})
         with app.app_context():
@@ -168,19 +183,22 @@ class TestCart:
 # 四、下单与支付
 # ============================================================
 class TestCheckout:
-    def _add_default_address(self, app, user_id):
+    @staticmethod
+    def _add_default_address(app, user_id):
         with app.app_context():
             addr = Address(user_id=user_id, receiver="张三", phone="13800000000",
                            detail="北京市朝阳区某街道 1 号", is_default=True)
             db.session.add(addr)
             db.session.commit()
 
-    def test_checkout_empty_cart(self, client, users):
+    @staticmethod
+    def test_checkout_empty_cart(client, users):
         login(client, users["user_id"])
         resp = client.get("/user/checkout", follow_redirects=True)
         assert "购物车是空的" in resp.get_data(as_text=True)
 
-    def test_checkout_requires_address(self, client, fruit, users):
+    @staticmethod
+    def test_checkout_requires_address(client, fruit, users):
         login(client, users["user_id"])
         client.post(f"/user/cart/add/{fruit}")
         resp = client.post("/user/checkout", follow_redirects=True)
@@ -238,7 +256,8 @@ class TestCheckout:
 # 五、订单状态流转（支付/取消/确认收货/超时）
 # ============================================================
 class TestOrderFlow:
-    def _make_pending_order(self, app, fruit, user_id, qty=2):
+    @staticmethod
+    def _make_pending_order(app, fruit, user_id, qty=2):
         with app.app_context():
             f = db.session.get(Fruit, fruit)
             order = Order(user_id=user_id, fruit_id=fruit, quantity=qty,
@@ -273,7 +292,8 @@ class TestOrderFlow:
             assert db.session.get(Order, oid).status == "已取消"
             assert db.session.get(Fruit, fruit).stock == stock_before
 
-    def test_confirm_receipt_adds_sales(self, client, app, fruit, users):
+    @staticmethod
+    def test_confirm_receipt_adds_sales(client, app, fruit, users):
         with app.app_context():
             f = db.session.get(Fruit, fruit)
             f.sales = 0
@@ -300,7 +320,8 @@ class TestOrderFlow:
         with app.app_context():
             assert db.session.get(Order, oid).status == "待支付"
 
-    def test_expired_order_auto_cancel(self, client, app, fruit, users):
+    @staticmethod
+    def test_expired_order_auto_cancel(client, app, fruit, users):
         with app.app_context():
             f = db.session.get(Fruit, fruit)
             stock_before = f.stock
@@ -344,7 +365,8 @@ class TestOrderFlow:
 # 六、优惠券
 # ============================================================
 class TestCoupon:
-    def test_lottery_grants_coupon_once_per_day(self, client, app, users):
+    @staticmethod
+    def test_lottery_grants_coupon_once_per_day(client, app, users):
         login(client, users["user_id"])
         resp = client.post("/user/coupon/lottery")
         assert resp.status_code == 200
@@ -361,11 +383,13 @@ class TestCoupon:
         with app.app_context():
             assert Coupon.query.filter_by(user_id=users["user_id"]).count() == 1
 
-    def test_lottery_requires_login(self, client):
+    @staticmethod
+    def test_lottery_requires_login(client):
         resp = client.post("/user/coupon/lottery")
         assert resp.status_code == 401
 
-    def test_coupon_list_refreshes_expired(self, client, app, users):
+    @staticmethod
+    def test_coupon_list_refreshes_expired(client, app, users):
         with app.app_context():
             db.session.add(Coupon(user_id=users["user_id"], amount=5, threshold=0,
                                   name="过期券", status="未使用",
@@ -382,7 +406,8 @@ class TestCoupon:
 # 七、收藏
 # ============================================================
 class TestFavorite:
-    def test_toggle_favorite(self, client, app, fruit, users):
+    @staticmethod
+    def test_toggle_favorite(client, app, fruit, users):
         login(client, users["user_id"])
         client.post(f"/user/favorite/toggle/{fruit}", follow_redirects=True)
         with app.app_context():
@@ -391,7 +416,8 @@ class TestFavorite:
         with app.app_context():
             assert Favorite.query.filter_by(user_id=users["user_id"], fruit_id=fruit).count() == 0
 
-    def test_favorites_page(self, client, app, fruit, users):
+    @staticmethod
+    def test_favorites_page(client, app, fruit, users):
         with app.app_context():
             db.session.add(Favorite(user_id=users["user_id"], fruit_id=fruit))
             db.session.commit()
@@ -404,7 +430,8 @@ class TestFavorite:
 # 八、收货地址
 # ============================================================
 class TestAddress:
-    def test_add_first_address_is_default(self, client, app, users):
+    @staticmethod
+    def test_add_first_address_is_default(client, app, users):
         login(client, users["user_id"])
         client.post("/user/address/add",
                     data={"receiver": "张三", "phone": "13800000000",
@@ -414,7 +441,8 @@ class TestAddress:
             assert addr is not None
             assert addr.is_default is True
 
-    def test_add_incomplete_rejected(self, client, app, users):
+    @staticmethod
+    def test_add_incomplete_rejected(client, app, users):
         login(client, users["user_id"])
         resp = client.post("/user/address/add", data={"receiver": "", "phone": "", "detail": ""},
                            follow_redirects=True)
@@ -422,7 +450,8 @@ class TestAddress:
         with app.app_context():
             assert Address.query.count() == 0
 
-    def test_set_default(self, client, app, users):
+    @staticmethod
+    def test_set_default(client, app, users):
         login(client, users["user_id"])
         client.post("/user/address/add",
                     data={"receiver": "张三", "phone": "13800000000", "detail": "地址A"})
@@ -436,7 +465,8 @@ class TestAddress:
             assert db.session.get(Address, a_id).is_default is True
             assert Address.query.filter_by(user_id=users["user_id"], is_default=True).count() == 1
 
-    def test_delete_default_reassigns(self, client, app, users):
+    @staticmethod
+    def test_delete_default_reassigns(client, app, users):
         login(client, users["user_id"])
         client.post("/user/address/add",
                     data={"receiver": "张三", "phone": "13800000000", "detail": "地址A"})
@@ -453,7 +483,8 @@ class TestAddress:
 # 九、评价
 # ============================================================
 class TestReview:
-    def test_review_rating_clamped(self, client, app, fruit, users):
+    @staticmethod
+    def test_review_rating_clamped(client, app, fruit, users):
         login(client, users["user_id"])
         client.post(f"/user/fruit/{fruit}/review",
                     data={"rating": "99", "content": "很好"}, follow_redirects=True)
@@ -462,7 +493,8 @@ class TestReview:
             assert review.rating == 5
             assert review.content == "很好"
 
-    def test_review_rating_min(self, client, app, fruit, users):
+    @staticmethod
+    def test_review_rating_min(client, app, fruit, users):
         login(client, users["user_id"])
         client.post(f"/user/fruit/{fruit}/review",
                     data={"rating": "-3", "content": "差"}, follow_redirects=True)
@@ -475,7 +507,8 @@ class TestReview:
 # 十、售后
 # ============================================================
 class TestAfterSale:
-    def _make_shipped_order(self, app, fruit, user_id):
+    @staticmethod
+    def _make_shipped_order(app, fruit, user_id):
         with app.app_context():
             order = Order(user_id=user_id, fruit_id=fruit, quantity=1,
                           total_price=9.9, status="待发货",
@@ -512,7 +545,8 @@ class TestAfterSale:
         with app.app_context():
             assert AfterSale.query.filter_by(order_id=oid).count() == 1
 
-    def test_apply_on_pending_order_rejected(self, client, app, fruit, users):
+    @staticmethod
+    def test_apply_on_pending_order_rejected(client, app, fruit, users):
         with app.app_context():
             order = Order(user_id=users["user_id"], fruit_id=fruit, quantity=1,
                           total_price=9.9, status="待支付",
@@ -530,7 +564,8 @@ class TestAfterSale:
 # 十一、订单详情 JSON
 # ============================================================
 class TestOrderDetail:
-    def test_detail_json(self, client, app, fruit, users):
+    @staticmethod
+    def test_detail_json(client, app, fruit, users):
         with app.app_context():
             order = Order(user_id=users["user_id"], fruit_id=fruit, quantity=2,
                           total_price=19.8, status="运输中", payment_method="余额",
@@ -547,7 +582,8 @@ class TestOrderDetail:
         assert data["quantity"] == 2
         assert data["total_price"] == 19.8
 
-    def test_detail_unauthorized_404(self, client, app, fruit, users):
+    @staticmethod
+    def test_detail_unauthorized_404(client, app, fruit, users):
         with app.app_context():
             other = User(username="other", password_hash="x", role="user")
             db.session.add(other)
@@ -565,14 +601,16 @@ class TestOrderDetail:
 # 十四、售后投诉分类展示
 # ============================================================
 class TestDisputeCategory:
-    def test_dispute_category_from_payload(self):
+    @staticmethod
+    def test_dispute_category_from_payload():
         content = ('【售后争议#3】{"售后单号":3,"提交方":"用户",'
                    '"纠纷分类":"商家拒绝售后","纠纷详情":"拒绝退款","证据图片":[]}'
                    '【平台处理】协调退款：全额退款')
         assert dispute_category(content) == "商家拒绝售后"
         assert dispute_category("【售后争议#1】用户方申诉；证据/说明：不好") == "未填写"
 
-    def test_aftersale_page_shows_category(self, client, app, fruit, users):
+    @staticmethod
+    def test_aftersale_page_shows_category(client, app, fruit, users):
         with app.app_context():
             order = Order(user_id=users["user_id"], fruit_id=fruit, quantity=1,
                           total_price=9.9, status="已完成")

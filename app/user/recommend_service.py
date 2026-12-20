@@ -14,7 +14,8 @@ from collections import defaultdict
 class RecommendService:
     """推荐服务。"""
 
-    def recommend_for_user(self, user_id, limit=6):
+    @staticmethod
+    def recommend_for_user(user_id, limit=6):
         """
         为用户推荐商品。策略（由强到弱）：
         1. 用户浏览过某细分类 → 优先推荐同细分类的商品
@@ -96,7 +97,8 @@ class RecommendService:
 
         return result[:limit]
 
-    def recommend_by_association(self, user_history, all_orders):
+    @staticmethod
+    def recommend_by_association(user_history, all_orders):
         """
         基于关联规则的推荐。
         :param user_history: 用户买过/浏览过的 fruit_id 列表

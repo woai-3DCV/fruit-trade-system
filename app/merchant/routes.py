@@ -376,21 +376,21 @@ def fruit_detail(fruit_id):
         flash("商品不存在或不属于本店", "error")
         return redirect(url_for("merchant.fruits_list"))
 
-    reviews = (Review.query.filter_by(fruit_id=fruit.id)
-               .order_by(Review.created_at.desc()).all())
-    total = len(reviews)
-    avg_rating = round(sum(r.rating or 0 for r in reviews) / total, 1) if total else 0
-    rating_dist = {n: sum(1 for r in reviews if (r.rating or 0) == n) for n in [5, 4, 3, 2, 1]}
+    review_list = (Review.query.filter_by(fruit_id=fruit.id)
+                   .order_by(Review.created_at.desc()).all())
+    total = len(review_list)
+    avg_rating = round(sum(r.rating or 0 for r in review_list) / total, 1) if total else 0
+    rating_dist = {n: sum(1 for r in review_list if (r.rating or 0) == n) for n in [5, 4, 3, 2, 1]}
 
-    user_ids = {r.user_id for r in reviews}
+    user_ids = {r.user_id for r in review_list}
     u_map = {u.id: u for u in User.query.filter(User.id.in_(user_ids)).all()} if user_ids else {}
-    for r in reviews:
+    for r in review_list:
         r._u = u_map.get(r.user_id)
         _split_review_content(r)
 
     return render_template(
         "merchant/fruit_detail.html",
-        fruit=fruit, reviews=reviews,
+        fruit=fruit, reviews=review_list,
         total=total, avg_rating=avg_rating, rating_dist=rating_dist,
     )
 

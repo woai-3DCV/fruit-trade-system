@@ -73,6 +73,8 @@ class SeckillService:
         # 异步下单队列 + 消费线程
         self._order_queue = deque()
         self._queue_lock = threading.Lock()
+        self._mem_users = {}  # 无 Redis 时的进程内限购标记：{activity_id: {user_id, ...}}
+        self._consumer_started = False
         self._redis = None
         if _HAS_REDIS:
             try:
@@ -106,7 +108,8 @@ class SeckillService:
         activity = SeckillActivity.query.get(activity_id)
         return activity.stock if activity else 0
 
-    def get_status(self, activity) -> str:
+    @staticmethod
+    def get_status(activity) -> str:
         """动态计算活动状态（不依赖写死的 status 字段）。
 
         根据 start_time / end_time 与当前时间实时判断，避免活动过期后
@@ -146,7 +149,6 @@ class SeckillService:
             return self._redis.sismember(key, user_id)
         else:
             with self._lock:
-                self._mem_users = getattr(self, "_mem_users", {})
                 return user_id in self._mem_users.get(activity_id, set())
 
     def mark_bought(self, activity_id: int, user_id: int):
@@ -156,10 +158,10 @@ class SeckillService:
             self._redis.sadd(key, user_id)
         else:
             with self._lock:
-                self._mem_users = getattr(self, "_mem_users", {})
                 self._mem_users.setdefault(activity_id, set()).add(user_id)
 
-    def _has_order_in_db(self, activity_id: int, user_id: int) -> bool:
+    @staticmethod
+    def _has_order_in_db(activity_id: int, user_id: int) -> bool:
         """数据库兜底：该用户是否已有此活动的秒杀订单（防止进程重启后内存限购失效）。"""
         from app.models import SeckillActivity, Order
         activity = SeckillActivity.query.get(activity_id)
@@ -201,7 +203,8 @@ class SeckillService:
                 except Exception:
                     pass  # 建单失败不阻塞队列
 
-    def _build_order(self, activity_id: int, user_id: int):
+    @staticmethod
+    def _build_order(activity_id: int, user_id: int):
         """真正生成秒杀订单（消费线程里执行）。"""
         from app.models import db, SeckillActivity, Fruit, Order, Address
         from datetime import datetime, timedelta
@@ -229,7 +232,7 @@ class SeckillService:
 
     def start_consumer(self):
         """启动异步下单消费线程（应用启动时调用一次）。"""
-        if not getattr(self, "_consumer_started", False):
+        if not self._consumer_started:
             self._consumer_started = True
             t = threading.Thread(target=self._consume_orders, daemon=True)
             t.start()
